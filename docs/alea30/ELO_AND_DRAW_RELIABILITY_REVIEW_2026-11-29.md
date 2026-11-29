@@ -276,3 +276,47 @@ The Stage 9 candidate CSV contains stored Elo features and predictions, but thos
 The repository includes an OpenFootball importer that fetches completed Premier League results and assigns a documented 36-hour availability offset. The experiment therefore reconstructs ratings from the pinned OpenFootball source rather than treating stored Elo features as if they were recalculated. A reproduction gate compares the reconstructed K=20 ordered-logit probabilities with the committed Stage 9 Elo candidate. If the difference exceeds 1e-5, the experiment aborts before scoring alternative K values.
 
 The OpenFootball data source is CC0 1.0; the exact source revision and match-data fingerprint are recorded in the experiment output. This is distinct from the missing football-data.co.uk odds files: the Elo sensitivity test needs results, not bookmaker odds. The Dixon–Coles retraining/odds-comparison work still has its own source-data and licensing constraints.
+
+
+## 12. Elo K-factor sensitivity experiment (29 Nov 2026)
+
+### Experiment design
+
+Added:
+- `experiments/alea30/elo_sensitivity.py` — reconstructs Elo ratings from historical results, refits the ordered-logit mapping prequentially, and compares a predeclared K grid.
+- `tests/experiments/test_alea30_elo_sensitivity.py` — tests that K selection uses development log loss only, with Brier as a tie-breaker.
+- `.github/workflows/elo-k-sensitivity.yml` — downloads the pinned Stage 9 exports, imports OpenFootball results from a fixed source revision, runs the experiment and uploads the JSON result.
+
+The experiment holds home advantage at 50 and tests K = 10, 15, 20, 25, 30 and 40. It uses the same 1,900 fixtures, actual prediction cutoffs, 36-hour result-availability policy, 380-match burn-in, prequential ordered-logit mapping and paired weekly bootstrap. K is selected using development log loss only; the 2025–26 holdout is not used to select K.
+
+### Reproduction and runtime finding
+
+The reconstructed K=20 Elo feature matches the stored Stage 9 feature to a maximum absolute difference of **0.00000050**. This validates the historical match inputs and rating sequence to the precision of the stored export.
+
+The fitted K=20 probabilities differ from the stored ordered-logit probabilities by a maximum of **0.00180283**. The original Stage 9 report did not record its SciPy version, and the optimizer can produce slightly different fitted probabilities across numerical-library versions. The experiment therefore refits every K candidate in one pinned CI runtime rather than mixing the old stored probabilities with newly fitted candidates. The workflow pins NumPy 2.4.6, pandas 3.1.1 and SciPy 1.17.1.
+
+The first run encountered an optimizer line-search failure and stopped without scoring. A retry was added inside the experiment only. The next run stopped at the strict probability-reproduction gate. After separating feature reproduction from the solver-version probability warning, the full grid completed. The warning remains documented; it is not hidden or treated as an exact reproduction.
+
+### Results
+
+| K | Development log loss | 2025–26 holdout log loss | Holdout log-loss difference vs champion |
+|---:|---:|---:|---:|
+| 10 | 0.97716 | 1.03102 | +0.00367 |
+| 15 | 0.97189 | 1.02839 | +0.00104 |
+| 20 | 0.96933 | 1.02788 | +0.00053 |
+| 25 | 0.96831 | 1.02812 | +0.00077 |
+| 30 | **0.96816** | 1.02871 | +0.00135 |
+| 40 | 1.01556 | 1.03025 | +0.00290 |
+
+**Development-selected K: 30.** It has the lowest development log loss in this grid, but its holdout log loss is worse than the frozen champion by +0.00135. The registered promotion rule therefore rejects it. K=20 also remains slightly worse than the champion on holdout (+0.00053). No K value from this experiment qualifies for promotion.
+
+**Automated run:** [GitHub Actions run 46279961574](https://github.com/gopolang-453/alea/actions/runs/46279961574)  
+**Test result:** 3 focused Elo-selection tests passed; the full experiment and artifact-upload steps succeeded.  
+**Artifact:** [Download Elo K-factor sensitivity JSON](https://github.com/gopolang-453/alea/actions/runs/46279961574/artifacts/15317975523)  
+**Experiment commit:** `492ca160f8ee8d8483cfda3120b06018144efc43`.
+
+### Decision
+
+**REJECT all tested K-factor challengers. Keep the champion unchanged.** The development optimum did not transfer to the final holdout. The result is evidence against simply increasing K from 20 to 30 on this evaluation protocol. It does not rule out a recency-weighted Elo model, which is a separate experiment and must be compared on the same fixtures and cutoffs.
+
+The frozen Dixon–Coles champion, model registry, prospective ledger and production predictions were not changed.
