@@ -206,7 +206,7 @@ For the champion, 320 of 380 predictions fall in the 20–30% draw-probability b
 
 - Five focused unit tests were added.
 - The JSON diagnostic was computed from the published prediction CSV and saved on this report branch.
-- The Python test suite has **not** been executed in the repository's CI or a local clone as part of this change. The tests are authored but not yet marked as passing.
+- The initial five-test run was followed by a successful GitHub Actions run documented in Section 9. The later multi-season extension also passed its focused tests; see Section 10.
 - No model code, champion parameters, registry entry, prospective ledger or deployment workflow was changed.
 
 ### Follow-up
@@ -233,3 +233,46 @@ The stored JSON result was also aligned with the diagnostic script's output sche
 ### Current test boundary
 
 This successful run verifies the new diagnostic's five unit tests only. It is **not** a full ALEA 3.0 integration test, a full Stage 9 historical backtest, or evidence that the model's predictive performance has improved. Those remain separate tasks.
+
+
+## 10. Multi-season draw-reliability audit (29 Nov 2026)
+
+### Implementation and test execution
+
+Added:
+- `experiments/alea30/draw_reliability_seasons.py` — runs the existing reliability calculation separately for each season.
+- `tests/experiments/test_alea30_draw_reliability_seasons.py` — tests season separation, missing season metadata and six-decimal probability-export rounding.
+- `.github/workflows/multi-season-draw-reliability.yml` — downloads the Stage 9 prediction export from a pinned repository commit, runs the tests and diagnostic, and uploads the JSON result as a workflow artifact.
+
+The stored Stage 9 CSV has probabilities rounded to six decimal places. The first integration attempt failed because a strict 1e-6 row-sum tolerance rejected a legitimate floating-point boundary case. The export's maximum observed triplet deviation was 1.00000000014e-6. The diagnostic tolerance was adjusted to 2e-6, still far below any material probability error, and a regression test was added.
+
+**Successful run:** [GitHub Actions run 46279105071](https://github.com/gopolang-453/alea/actions/runs/46279105071)  
+**Commit:** `991c326b0e398586769e30778b225c226f463bdb`  
+**Focused tests:** 8 passed  
+**Diagnostic:** SUCCESS — 1,900 prediction rows, five seasons, 380 rows per season.  
+**Artifact:** [Download season-by-season JSON result](https://github.com/gopolang-453/alea/actions/runs/46279105071/artifacts/15317019453)  
+**Prediction source commit:** `f13874be72583ca20bdeaaf1e0db17383fbcd45f` on `dev/alea-3.0`.
+
+### Champion draw-rate results by season
+
+| Season | Matches | Mean predicted draw | Observed draw rate | Gap (predicted − observed) |
+|---|---:|---:|---:|---:|
+| 2021–22 | 380 | 23.58% | 23.16% | +0.42 pp |
+| 2022–23 | 380 | 23.56% | 22.89% | +0.67 pp |
+| 2023–24 | 380 | 21.88% | 21.58% | +0.30 pp |
+| 2024–25 | 380 | 22.76% | 24.47% | −1.71 pp |
+| 2025–26 | 380 | 24.43% | 27.37% | −2.94 pp |
+
+### Interpretation and limits
+
+The champion's aggregate draw-rate alignment is close in the first three seasons, then shifts to underprediction in the last two seasons. The underprediction is larger in 2025–26 than in 2024–25. This is evidence of season-to-season variation, not a reason to apply a fixed draw uplift. The complete JSON artifact contains bin-level counts, Wilson intervals and diagnostics for every model in every season.
+
+This experiment audits stored prequential predictions. It does not refit the Dixon–Coles champion, retrain Elo, fit a calibration layer, or prove a prospective improvement. No model was promoted and the champion remains frozen.
+
+## 11. Data availability clarification for Elo experiments
+
+The Stage 9 candidate CSV contains stored Elo features and predictions, but those cannot be used to test a new K-factor: changing K changes the entire rating history. A fresh chronological reconstruction is required.
+
+The repository includes an OpenFootball importer that fetches completed Premier League results and assigns a documented 36-hour availability offset. The experiment therefore reconstructs ratings from the pinned OpenFootball source rather than treating stored Elo features as if they were recalculated. A reproduction gate compares the reconstructed K=20 ordered-logit probabilities with the committed Stage 9 Elo candidate. If the difference exceeds 1e-5, the experiment aborts before scoring alternative K values.
+
+The OpenFootball data source is CC0 1.0; the exact source revision and match-data fingerprint are recorded in the experiment output. This is distinct from the missing football-data.co.uk odds files: the Elo sensitivity test needs results, not bookmaker odds. The Dixon–Coles retraining/odds-comparison work still has its own source-data and licensing constraints.
