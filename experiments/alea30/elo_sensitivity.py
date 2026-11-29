@@ -305,6 +305,10 @@ def main() -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("K=20 reproduction:", report["reproduction_gate"])
+    if report.get("status") != "COMPLETED":
+        print("Experiment status:", report.get("status"))
+        print("Decision:", report.get("decision"))
+        return 0
     print("Selected K from development:", report["selected_k_from_development"])
     print("Selected K holdout decision:", report["selected_k_decision"])
     for k, result in report["grid"].items():
