@@ -1,0 +1,953 @@
+{
+  "period": "final_holdout_2025-26",
+  "n_matches": 380,
+  "bins": 10,
+  "source": "results/stage9_candidates/predictions.csv on dev/alea-3.0",
+  "models": {
+    "dc_champion": {
+      "mean_predicted_draw": 0.24428116315789455,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.029403047368421253,
+      "draw_brier_component": 0.1987498048822421,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 43,
+          "mean_predicted_draw": 0.17695574418604657,
+          "observed_draw_rate": 0.20930232558139536,
+          "wilson_95": [
+            0.11422834220995602,
+            0.3520564271073644
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 320,
+          "mean_predicted_draw": 0.24974898124999972,
+          "observed_draw_rate": 0.284375,
+          "wilson_95": [
+            0.2377335802881249,
+            0.3361319757078774
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 17,
+          "mean_predicted_draw": 0.31165123529411765,
+          "observed_draw_rate": 0.23529411764705882,
+          "wilson_95": [
+            0.09555044322080117,
+            0.4726179811956498
+          ]
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "dc_elo_equal_average": {
+      "mean_predicted_draw": 0.23706725526315792,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.03661695526315789,
+      "draw_brier_component": 0.19959284227828158,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 55,
+          "mean_predicted_draw": 0.17005854545454546,
+          "observed_draw_rate": 0.2,
+          "wilson_95": [
+            0.11552214909761245,
+            0.32364879157263937
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 324,
+          "mean_predicted_draw": 0.2482384537037038,
+          "observed_draw_rate": 0.28703703703703703,
+          "wilson_95": [
+            0.24050017221398437,
+            0.3385646584013645
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 1,
+          "mean_predicted_draw": 0.303078,
+          "observed_draw_rate": 0,
+          "wilson_95": [
+            0,
+            0.7934506856227626
+          ]
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "dc_plus_elo_form_stack": {
+      "mean_predicted_draw": 0.23395420263157896,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.03973000789473685,
+      "draw_brier_component": 0.20001978546317642,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 35,
+          "mean_predicted_draw": 0.1749886285714285,
+          "observed_draw_rate": 0.17142857142857143,
+          "wilson_95": [
+            0.08102640053701589,
+            0.3268228229904496
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 345,
+          "mean_predicted_draw": 0.23993621739130436,
+          "observed_draw_rate": 0.28405797101449276,
+          "wilson_95": [
+            0.23905277018411136,
+            0.3338190997372141
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "dc_plus_elo_stack": {
+      "mean_predicted_draw": 0.23383121315789493,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.03985299736842088,
+      "draw_brier_component": 0.1997234022261605,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 37,
+          "mean_predicted_draw": 0.17691924324324323,
+          "observed_draw_rate": 0.16216216216216217,
+          "wilson_95": [
+            0.07651207234011151,
+            0.3113648370093497
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 343,
+          "mean_predicted_draw": 0.23997040524781357,
+          "observed_draw_rate": 0.2857142857142857,
+          "wilson_95": [
+            0.240485638413016,
+            0.3356895959438598
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "dc_restack_control": {
+      "mean_predicted_draw": 0.23652207368421038,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.037162136842105425,
+      "draw_brier_component": 0.19901668766634728,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 27,
+          "mean_predicted_draw": 0.18119522222222226,
+          "observed_draw_rate": 0.18518518518518517,
+          "wilson_95": [
+            0.08180707142976529,
+            0.3669868361854843
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 353,
+          "mean_predicted_draw": 0.24075387252124628,
+          "observed_draw_rate": 0.2804532577903683,
+          "wilson_95": [
+            0.2361477876507115,
+            0.32948564375535033
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "dc_rolling_temperature": {
+      "mean_predicted_draw": 0.24598498947368413,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.027699221052631673,
+      "draw_brier_component": 0.1987229561386421,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 37,
+          "mean_predicted_draw": 0.17617389189189192,
+          "observed_draw_rate": 0.21621621621621623,
+          "wilson_95": [
+            0.11386511993385592,
+            0.3719514839196916
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 326,
+          "mean_predicted_draw": 0.2504538527607362,
+          "observed_draw_rate": 0.2822085889570552,
+          "wilson_95": [
+            0.23610758737229706,
+            0.3333825534132099
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 17,
+          "mean_predicted_draw": 0.3122297647058823,
+          "observed_draw_rate": 0.23529411764705882,
+          "wilson_95": [
+            0.09555044322080117,
+            0.4726179811956498
+          ]
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "elo_ordered_logit": {
+      "mean_predicted_draw": 0.22985328684210535,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.04383092368421046,
+      "draw_brier_component": 0.20091014412103939,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 4,
+          "mean_predicted_draw": 0.08866275,
+          "observed_draw_rate": 0.25,
+          "wilson_95": [
+            0.04558726080970055,
+            0.6993581574175981
+          ]
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 77,
+          "mean_predicted_draw": 0.16870764935064939,
+          "observed_draw_rate": 0.22077922077922077,
+          "wilson_95": [
+            0.14266403041098702,
+            0.32543067461686576
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 299,
+          "mean_predicted_draw": 0.24748865886287622,
+          "observed_draw_rate": 0.28762541806020064,
+          "wilson_95": [
+            0.23926721435312148,
+            0.341371445576218
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "form_ordered_logit": {
+      "mean_predicted_draw": 0.23174147894736857,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.041942731578947234,
+      "draw_brier_component": 0.2024506877278788,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 33,
+          "mean_predicted_draw": 0.18310893939393943,
+          "observed_draw_rate": 0.45454545454545453,
+          "wilson_95": [
+            0.29842938513876116,
+            0.6201406146378254
+          ]
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 347,
+          "mean_predicted_draw": 0.2363664755043229,
+          "observed_draw_rate": 0.2564841498559078,
+          "wilson_95": [
+            0.2133778166199572,
+            0.3049231260107384
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    },
+    "rate_baseline": {
+      "mean_predicted_draw": 0.23197216052631603,
+      "observed_draw_rate": 0.2736842105263158,
+      "aggregate_gap_predicted_minus_observed": -0.04171204999999978,
+      "draw_brier_component": 0.2005327524772552,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "lower": 0,
+          "upper": 0.1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 1,
+          "lower": 0.1,
+          "upper": 0.2,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 2,
+          "lower": 0.2,
+          "upper": 0.3,
+          "n": 380,
+          "mean_predicted_draw": 0.23197216052631603,
+          "observed_draw_rate": 0.2736842105263158,
+          "wilson_95": [
+            0.23128913453223138,
+            0.3206091921142729
+          ]
+        },
+        {
+          "bin": 3,
+          "lower": 0.3,
+          "upper": 0.4,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 4,
+          "lower": 0.4,
+          "upper": 0.5,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 5,
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 6,
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 7,
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 8,
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        },
+        {
+          "bin": 9,
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "mean_predicted_draw": null,
+          "observed_draw_rate": null,
+          "wilson_95": null
+        }
+      ]
+    }
+  }
+}
