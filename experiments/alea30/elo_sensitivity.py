@@ -147,8 +147,10 @@ def run_experiment(
 
     grid: dict[str, dict[str, Any]] = {}
     predictions: dict[str, np.ndarray] = {}
-    for k in K_FACTORS:
-        print(f"Fitting Elo K={k}", flush=True)
+    stored_features = rows["elo_diff"].to_numpy(dtype=float)
+    stored = rows[["elo_ordered_logit_H", "elo_ordered_logit_D", "elo_ordered_logit_A"]].to_numpy(dtype=float)
+
+    def feature_frames(k: float) -> tuple[pd.DataFrame, pd.DataFrame]:
         config = EloConfig(k_factor=k, home_advantage=HOME_ADVANTAGE)
         row_features = pre_match_features(results, rows, elo=config)
         pool_features = pre_match_features(results, pool_base, elo=config)
@@ -156,22 +158,79 @@ def run_experiment(
         model_pool = pool_base.copy()
         model_rows["elo_diff"] = row_features["elo_diff"].to_numpy()
         model_pool["elo_diff"] = pool_features["elo_diff"].to_numpy()
-        p = _ordered_predictions(model_rows, model_pool, k)
-        predictions[str(k)] = p
-        grid[str(k)] = {"development": {}, "final_holdout": {}}
+        return model_rows, model_pool
 
-    # Reproduction gate: current K=20 must recreate the committed Stage 9 Elo challenger.
-    stored = rows[["elo_ordered_logit_H", "elo_ordered_logit_D", "elo_ordered_logit_A"]].to_numpy(dtype=float)
-    reproduced = predictions["20.0"]
-    finite = np.all(np.isfinite(reproduced), axis=1) & np.all(np.isfinite(stored), axis=1)
+    # Verify the reconstructed feature itself before spending time fitting a grid.
+    print("Reconstructing baseline Elo features at K=20", flush=True)
+    baseline_rows, baseline_pool = feature_frames(20.0)
+    feature_error = float(np.max(np.abs(
+        baseline_rows["elo_diff"].to_numpy(dtype=float) - stored_features
+    )))
+    if feature_error > 1e-5:
+        return {
+            "experiment": "E1 Elo K-factor sensitivity; home advantage fixed at 50",
+            "status": "BLOCKED_REPRODUCTION",
+            "source": {"openfootball_commit": OPENFOOTBALL_COMMIT,
+                       "repository_dev_commit": DEV_COMMIT,
+                       "seasons": SEASONS, "store_fingerprint": fingerprint,
+                       "source_rows": int(len(results))},
+            "reproduction_gate": {
+                "status": "FAIL",
+                "feature_max_abs_error": feature_error,
+                "required_max_abs_error": 1e-5,
+                "reason": "Rebuilt K=20 Elo features do not reproduce stored Stage 9 elo_diff values.",
+            },
+            "grid": {},
+            "decision": "NO K-FACTOR RESULTS SCORED",
+        }
+
+    print("Fitting baseline Elo K=20", flush=True)
+    baseline_prediction = _ordered_predictions(baseline_rows, baseline_pool, 20.0)
+    finite = np.all(np.isfinite(baseline_prediction), axis=1) & np.all(np.isfinite(stored), axis=1)
     if not finite.all():
-        raise RuntimeError("K=20 reproduction has missing predictions; refusing to score the grid")
-    max_abs_error = float(np.max(np.abs(reproduced - stored)))
+        return {
+            "experiment": "E1 Elo K-factor sensitivity; home advantage fixed at 50",
+            "status": "BLOCKED_REPRODUCTION",
+            "source": {"openfootball_commit": OPENFOOTBALL_COMMIT,
+                       "repository_dev_commit": DEV_COMMIT,
+                       "seasons": SEASONS, "store_fingerprint": fingerprint,
+                       "source_rows": int(len(results))},
+            "reproduction_gate": {
+                "status": "FAIL", "feature_max_abs_error": feature_error,
+                "reason": "K=20 baseline produced missing probabilities.",
+            },
+            "grid": {},
+            "decision": "NO K-FACTOR RESULTS SCORED",
+        }
+    max_abs_error = float(np.max(np.abs(baseline_prediction - stored)))
     if max_abs_error > 1e-5:
-        raise RuntimeError(
-            "K=20 reproduction gate failed: max probability difference "
-            + str(max_abs_error) + " exceeds 1e-5; refusing to score alternative K values"
-        )
+        return {
+            "experiment": "E1 Elo K-factor sensitivity; home advantage fixed at 50",
+            "status": "BLOCKED_REPRODUCTION",
+            "source": {"openfootball_commit": OPENFOOTBALL_COMMIT,
+                       "repository_dev_commit": DEV_COMMIT,
+                       "seasons": SEASONS, "store_fingerprint": fingerprint,
+                       "source_rows": int(len(results))},
+            "reproduction_gate": {
+                "status": "FAIL",
+                "feature_max_abs_error": feature_error,
+                "probability_max_abs_error": max_abs_error,
+                "required_max_abs_error": 1e-5,
+                "reason": "K=20 ordered-logit probabilities do not reproduce stored Stage 9 predictions.",
+            },
+            "grid": {},
+            "decision": "NO K-FACTOR RESULTS SCORED",
+        }
+
+    predictions["20.0"] = baseline_prediction
+    grid["20.0"] = {"development": {}, "final_holdout": {}}
+    for k in K_FACTORS:
+        if k == 20.0:
+            continue
+        print(f"Fitting Elo K={k}", flush=True)
+        model_rows, model_pool = feature_frames(k)
+        predictions[str(k)] = _ordered_predictions(model_rows, model_pool, k)
+        grid[str(k)] = {"development": {}, "final_holdout": {}}
 
     champion_p = rows[["dc_champion_H", "dc_champion_D", "dc_champion_A"]].to_numpy(dtype=float)
     outcomes = rows["actual"].to_numpy()
@@ -216,9 +275,11 @@ def run_experiment(
         "reproduction_gate": {
             "status": "PASS",
             "baseline_k": 20.0,
+            "feature_max_abs_error": feature_error,
             "max_absolute_probability_difference_vs_stored_elo_candidate": max_abs_error,
             "fixtures": int(len(rows)),
         },
+        "status": "COMPLETED",
         "selected_k_from_development": selected_k,
         "selected_k_holdout_vs_champion": holdout_diff,
         "selected_k_decision": "ACCEPT" if accepted else "REJECT",
