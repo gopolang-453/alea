@@ -8,6 +8,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+import scipy
 from scipy.optimize import minimize
 
 from scripts import fetch_openfootball
@@ -247,7 +248,7 @@ def run_experiment(
             "store_fingerprint": fingerprint,
             "source_rows": int(len(results)),
         },
-        "runtime": {"numpy": np.__version__, "pandas": pd.__version__},
+        "runtime": {"numpy": np.__version__, "pandas": pd.__version__, "scipy": scipy.__version__},
         "protocol": {
             "k_factors": K_FACTORS,
             "home_advantage": HOME_ADVANTAGE,
@@ -298,6 +299,7 @@ def main() -> int:
         return 0
     print("Selected K from development:", report["selected_k_from_development"])
     print("Selected K holdout decision:", report["selected_k_decision"])
+    print("Selected K holdout comparison:", json.dumps(report["selected_k_holdout_vs_champion"], sort_keys=True))
     for k, result in report["grid"].items():
         print(
             f"K={k}: development LL={result['development']['log_loss']:.5f}, "
