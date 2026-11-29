@@ -1,0 +1,29 @@
+name: ALEA 3.0 draw reliability tests
+
+on:
+  push:
+    branches:
+      - "reports/elo-draw-reliability-audit-2026-11-29"
+    paths:
+      - "experiments/alea30/draw_reliability.py"
+      - "tests/experiments/test_alea30_draw_reliability.py"
+      - ".github/workflows/draw-reliability-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draw-reliability-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install project and test dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements-dev.txt
+      - name: Run draw reliability tests
+        run: python -m pytest -q tests/experiments/test_alea30_draw_reliability.py
