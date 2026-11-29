@@ -35,3 +35,10 @@ def test_season_diagnostic_rejects_missing_season_values():
     data.loc[0, "season"] = None
     with pytest.raises(ValueError, match="must not be missing"):
         draw_reliability_by_season(data)
+
+
+def test_season_diagnostic_accepts_six_decimal_export_rounding():
+    data = _frame()
+    data.loc[0, ["dc_champion_H", "dc_champion_D", "dc_champion_A"]] = [0.284684, 0.218410, 0.496905]
+    result = draw_reliability_by_season(data)
+    assert result["seasons"]["2023-24"]["n_matches"] == 4
