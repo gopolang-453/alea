@@ -8,6 +8,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import minimize
 
 from scripts import fetch_openfootball
 from scripts.run_stage9_candidate_evaluation import load_results
@@ -64,8 +65,38 @@ def _import_openfootball(database: Path, data_dir: Path) -> tuple[pd.DataFrame, 
 
 def _ordered_predictions(rows: pd.DataFrame, pool: pd.DataFrame, k_factor: float) -> np.ndarray:
     def fit_predict(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
-        model = OrderedLogit(0.001).fit(train["elo_diff"].to_numpy(), train["actual"].to_numpy())
-        return model.predict(test["elo_diff"].to_numpy())
+        x = train["elo_diff"].to_numpy(dtype=float)
+        labels = train["actual"].to_numpy()
+        y = np.asarray([{"H": 0, "D": 1, "A": 2}[label] for label in labels], dtype=int)
+        def loss(theta: np.ndarray) -> float:
+            p = OrderedLogit._probs(theta, x)
+            return float(-np.mean(np.log(np.clip(p[np.arange(len(y)), y], 1e-12, 1.0)))
+                         + 0.001 * theta[0] ** 2)
+        # First use the repository's exact optimizer settings for reproducibility.
+        model = OrderedLogit(0.001)
+        try:
+            model.fit(x, labels)
+        except RuntimeError:
+            # SciPy can report an abnormal line search despite a finite, useful
+            # iterate. Retry with explicit line-search/iteration limits.
+            retry = minimize(
+                loss, x0=np.array([0.5, -0.5, 0.0]), method="L-BFGS-B",
+                options={"maxiter": 3000, "maxls": 50, "ftol": 1e-12, "gtol": 1e-8},
+            )
+            if not np.all(np.isfinite(retry.x)):
+                raise RuntimeError(f"ordered logit retry failed for K={k_factor}")
+            if not retry.success and np.linalg.norm(retry.jac, ord=np.inf) > 1e-5:
+                retry2 = minimize(
+                    loss, x0=retry.x, method="BFGS",
+                    options={"maxiter": 3000, "gtol": 1e-8},
+                )
+                if not np.all(np.isfinite(retry2.x)) or (
+                    not retry2.success and np.linalg.norm(retry2.jac, ord=np.inf) > 1e-5
+                ):
+                    raise RuntimeError(f"ordered logit retry did not converge for K={k_factor}")
+                retry = retry2
+            model.params = retry.x
+        return model.predict(test["elo_diff"].to_numpy(dtype=float))
     return prequential(rows, fit_predict, min_training_rows=BURN_IN, training_pool=pool)
 
 
@@ -117,6 +148,7 @@ def run_experiment(
     grid: dict[str, dict[str, Any]] = {}
     predictions: dict[str, np.ndarray] = {}
     for k in K_FACTORS:
+        print(f"Fitting Elo K={k}", flush=True)
         config = EloConfig(k_factor=k, home_advantage=HOME_ADVANTAGE)
         row_features = pre_match_features(results, rows, elo=config)
         pool_features = pre_match_features(results, pool_base, elo=config)
