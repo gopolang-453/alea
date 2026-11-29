@@ -1,0 +1,42 @@
+name: ALEA 3.0 multi-season draw reliability
+
+on:
+  push:
+    branches:
+      - "reports/elo-draw-reliability-audit-2026-11-29"
+    paths:
+      - "experiments/alea30/draw_reliability.py"
+      - "experiments/alea30/draw_reliability_seasons.py"
+      - "tests/experiments/test_alea30_draw_reliability.py"
+      - "tests/experiments/test_alea30_draw_reliability_seasons.py"
+      - ".github/workflows/draw-reliability-tests.yml"
+      - ".github/workflows/multi-season-draw-reliability.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  multi-season-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install project and test dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements-dev.txt
+      - name: Run focused diagnostic tests
+        run: python -m pytest -q tests/experiments/test_alea30_draw_reliability.py tests/experiments/test_alea30_draw_reliability_seasons.py
+      - name: Download pinned Stage 9 prediction export
+        run: curl --fail --location --silent --show-error https://raw.githubusercontent.com/gopolang-453/alea/f13874be72583ca20bdeaaf1e0db17383fbcd45f/results/stage9_candidates/predictions.csv --output /tmp/alea-stage9-predictions.csv
+      - name: Run season-by-season diagnostic
+        run: python -m experiments.alea30.draw_reliability_seasons --predictions /tmp/alea-stage9-predictions.csv --out results/alea30/draw_reliability_by_season.json
+      - name: Upload diagnostic result
+        uses: actions/upload-artifact@v4
+        with:
+          name: alea-draw-reliability-by-season
+          path: results/alea30/draw_reliability_by_season.json
+          if-no-files-found: error
