@@ -26,7 +26,7 @@ def _wilson_interval(successes: int, total: int, z: float = 1.959963984540054) -
 def draw_reliability(
     predictions: pd.DataFrame,
     *,
-    period: str = "final_holdout_2025-26",
+    period: str | None = "final_holdout_2025-26",
     bins: int = 10,
 ) -> dict[str, Any]:
     """Summarise draw calibration for each H/D/A model triplet in one period."""
@@ -37,7 +37,7 @@ def draw_reliability(
     if missing:
         raise ValueError(f"predictions missing columns: {sorted(missing)}")
 
-    frame = predictions.loc[predictions["period"] == period].copy()
+    frame = predictions.copy() if period is None else predictions.loc[predictions["period"] == period].copy()
     if frame.empty:
         raise ValueError(f"no prediction rows found for period {period!r}")
     if not set(frame["actual"].dropna().unique()).issubset({"H", "D", "A"}):
