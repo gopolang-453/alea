@@ -26,7 +26,7 @@ def _wilson_interval(successes: int, total: int, z: float = 1.959963984540054) -
 def draw_reliability(
     predictions: pd.DataFrame,
     *,
-    period: str = "final_holdout",
+    period: str = "final_holdout_2025-26",
     bins: int = 10,
 ) -> dict[str, Any]:
     """Summarise draw calibration for each H/D/A model triplet in one period."""
@@ -134,7 +134,7 @@ def draw_reliability(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--predictions", type=Path, required=True)
-    parser.add_argument("--period", default="final_holdout")
+    parser.add_argument("--period", default="final_holdout_2025-26")
     parser.add_argument("--bins", type=int, default=10)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
