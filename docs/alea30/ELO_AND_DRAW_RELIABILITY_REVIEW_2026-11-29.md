@@ -320,3 +320,48 @@ The first run encountered an optimizer line-search failure and stopped without s
 **REJECT all tested K-factor challengers. Keep the champion unchanged.** The development optimum did not transfer to the final holdout. The result is evidence against simply increasing K from 20 to 30 on this evaluation protocol. It does not rule out a recency-weighted Elo model, which is a separate experiment and must be compared on the same fixtures and cutoffs.
 
 The frozen Dixon–Coles champion, model registry, prospective ledger and production predictions were not changed.
+
+
+## 13. Recency-aware Elo experiment (29 Nov 2026)
+
+### Design
+
+Added:
+- `experiments/alea30/recency_elo.py` — an isolated Elo feature implementation with exponential regression of each team's rating deviation toward the 1500 prior.
+- `tests/experiments/test_alea30_recency_elo.py` — tests no-decay equivalence with standard Elo, rating decay after inactivity, result-availability cutoffs, invalid half-life handling and development-only selection.
+- `.github/workflows/recency-elo.yml` — runs the tests and the historical experiment in the pinned numerical runtime.
+
+The decay rule is:
+
+[
+R_t = 1500 + (R_{last}-1500),2^{-\Delta days / h}
+]
+
+where (h) is the half-life in days. K was held at 20 and home advantage at 50. The tested half-lives were no decay, 365, 730 and 1,095 days. This isolates rating-age treatment from K-factor changes. Same-date batching and result availability cutoffs are preserved.
+
+### Results
+
+| Rating treatment | Development log loss | 2025–26 holdout log loss | Holdout log-loss difference vs champion |
+|---|---:|---:|---:|
+| No decay | **0.96933** | 1.02788 | +0.00053 |
+| 365-day half-life | 0.99371 | 1.02977 | +0.00242 |
+| 730-day half-life | 0.97070 | 1.02730 | −0.00005 |
+| 1,095-day half-life | 0.96998 | **1.02681** | −0.00055 |
+
+The development-only selection rule chooses **no decay**. The 730-day and 1,095-day variants have slightly better holdout point estimates, but both are worse on development log loss than no decay. Selecting either because of its holdout result would use the holdout to tune the model, so neither is selected.
+
+For the development-selected no-decay baseline, the holdout log-loss difference is **+0.000531**, with 95% paired weekly-bootstrap CI **[−0.015176, +0.016650]**. Its Brier difference is **+0.002070** (worse), with 95% CI **[−0.008960, +0.012945]**. It fails the promotion rule. No recency variant is promoted.
+
+### Verification
+
+**GitHub Actions run:** [46280316570](https://github.com/gopolang-453/alea/actions/runs/46280316570)  
+**Focused tests:** 5 passed in 0.82 seconds.  
+**Full experiment:** SUCCESS; no-decay feature reproduction gate passed; JSON artifact uploaded.  
+**Artifact:** [Download recency-aware Elo JSON](https://github.com/gopolang-453/alea/actions/runs/46280316570/artifacts/15317762662)  
+**Experiment commit:** `f65fb18ec83e5250603e7dcf6a97fdcd4173c014`.
+
+### Decision
+
+**REJECT recency weighting for promotion on this evidence.** The development-selected model is standard Elo without decay, and it does not beat the frozen Dixon–Coles champion under the registered holdout criteria. The longer half-lives are exploratory observations only; they must not be selected from their holdout point estimates.
+
+The experiment changed no production code, champion parameters, model registry, prospective ledger or deployment configuration.
