@@ -7,7 +7,7 @@ from experiments.alea30.draw_reliability import draw_reliability
 
 def _frame():
     return pd.DataFrame({
-        "period": ["final_holdout"] * 4 + ["development_walk_forward"],
+        "period": ["final_holdout_2025-26"] * 4 + ["development_walk_forward"],
         "actual": ["D", "H", "D", "A", "D"],
         "dc_champion_H": [0.3, 0.5, 0.2, 0.4, 0.3],
         "dc_champion_D": [0.4, 0.2, 0.7, 0.3, 0.4],
