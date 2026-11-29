@@ -333,11 +333,9 @@ Added:
 
 The decay rule is:
 
-[
-R_t = 1500 + (R_{last}-1500),2^{-\Delta days / h}
-]
+`R_t = 1500 + (R_last - 1500) × 2^(-elapsed_days / h)`
 
-where (h) is the half-life in days. K was held at 20 and home advantage at 50. The tested half-lives were no decay, 365, 730 and 1,095 days. This isolates rating-age treatment from K-factor changes. Same-date batching and result availability cutoffs are preserved.
+where `h` is the half-life in days. K was held at 20 and home advantage at 50. The tested half-lives were no decay, 365, 730 and 1,095 days. This isolates rating-age treatment from K-factor changes. Same-date batching and result availability cutoffs are preserved.
 
 ### Results
 
