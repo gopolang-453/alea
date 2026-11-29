@@ -110,7 +110,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.03623500000000022,
+      "n": 380
     },
     "dc_elo_equal_average": {
       "mean_predicted_draw": 0.23706725526315792,
@@ -218,7 +219,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.03821210263157887,
+      "n": 380
     },
     "dc_plus_elo_form_stack": {
       "mean_predicted_draw": 0.23395420263157896,
@@ -323,7 +325,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.040385807894736836,
+      "n": 380
     },
     "dc_plus_elo_stack": {
       "mean_predicted_draw": 0.23383121315789493,
@@ -428,7 +431,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.04272674473684195,
+      "n": 380
     },
     "dc_restack_control": {
       "mean_predicted_draw": 0.23652207368421038,
@@ -533,7 +537,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.03716213684210544,
+      "n": 380
     },
     "dc_rolling_temperature": {
       "mean_predicted_draw": 0.24598498947368413,
@@ -641,7 +646,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.03458293684210526,
+      "n": 380
     },
     "elo_ordered_logit": {
       "mean_predicted_draw": 0.22985328684210535,
@@ -749,7 +755,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.04383092368421053,
+      "n": 380
     },
     "form_ordered_logit": {
       "mean_predicted_draw": 0.23174147894736857,
@@ -854,7 +861,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.04194273157894724,
+      "n": 380
     },
     "rate_baseline": {
       "mean_predicted_draw": 0.23197216052631603,
@@ -956,7 +964,8 @@
           "observed_draw_rate_wilson_95": null
         }
       ],
-      "reliability_weighted_absolute_gap": null
+      "reliability_weighted_absolute_gap": 0.04171204999999978,
+      "n": 380
     }
   }
 }
