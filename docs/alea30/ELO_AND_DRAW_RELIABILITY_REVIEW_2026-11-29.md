@@ -212,3 +212,24 @@ For the champion, 320 of 380 predictions fall in the 20–30% draw-probability b
 ### Follow-up
 
 Run the new tests in the repository environment, then use the same diagnostic on multiple walk-forward seasons. Any proposed calibration mapping must be fitted on development-only out-of-fold predictions and evaluated on an untouched holdout before consideration for promotion.
+
+
+## 9. Automated test execution and result (29 Nov 2026)
+
+A dedicated GitHub Actions workflow was added at `.github/workflows/draw-reliability-tests.yml`. It runs only for changes on this isolated report branch (or manual dispatch), installs the repository's `requirements-dev.txt`, and executes:
+
+```bash
+python -m pytest -q tests/experiments/test_alea30_draw_reliability.py
+```
+
+**Run:** [GitHub Actions run #1](https://github.com/gopolang-453/alea/actions/runs/46278598759)  
+**Commit tested:** `2f85267f72a6881c19534b76de59c288488d89e8`  
+**Result:** **SUCCESS** — dependency installation and the focused draw-reliability test step both completed successfully. The test file contains five tests; pytest returned exit code 0.
+
+During review, one test was found to be using the old period label `final_holdout`. It was corrected to the exact CSV label `final_holdout_2025-26` before the workflow run. This is why the passing run is the authoritative test result, not the earlier unexecuted test draft.
+
+The stored JSON result was also aligned with the diagnostic script's output schema: Wilson interval keys now use `observed_draw_rate_wilson_95`, and the weighted absolute reliability gap is included. This is a schema consistency correction; it does not change the underlying predictions or observed outcomes.
+
+### Current test boundary
+
+This successful run verifies the new diagnostic's five unit tests only. It is **not** a full ALEA 3.0 integration test, a full Stage 9 historical backtest, or evidence that the model's predictive performance has improved. Those remain separate tasks.
