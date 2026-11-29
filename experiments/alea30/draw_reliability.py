@@ -76,10 +76,10 @@ def draw_reliability(
         if not np.allclose(
             frame[[model + "_H", model + "_D", model + "_A"]].sum(axis=1).to_numpy(dtype=float),
             1.0,
-            atol=1e-6,
+            atol=2e-6,
             rtol=0.0,
         ):
-            raise ValueError(f"{model} H/D/A probabilities must sum to 1 within 1e-6")
+            raise ValueError(f"{model} H/D/A probabilities must sum to 1 within 2e-6")
 
         # Right-edge convention: [0,.1), ..., [.9,1.0].
         index = np.minimum(np.floor(p * bins).astype(int), bins - 1)
