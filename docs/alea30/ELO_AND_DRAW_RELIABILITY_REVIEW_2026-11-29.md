@@ -308,12 +308,12 @@ The first run encountered an optimizer line-search failure and stopped without s
 | 30 | **0.96816** | 1.02871 | +0.00135 |
 | 40 | 1.01556 | 1.03025 | +0.00290 |
 
-**Development-selected K: 30.** It has the lowest development log loss in this grid, but its holdout log loss is worse than the frozen champion by +0.00135. The registered promotion rule therefore rejects it. K=20 also remains slightly worse than the champion on holdout (+0.00053). No K value from this experiment qualifies for promotion.
+**Development-selected K: 30.** It has the lowest development log loss in this grid, but its holdout log loss is worse than the frozen champion by +0.00135. The registered promotion rule therefore rejects it. Its paired holdout log-loss difference is **+0.001353**, with 95% weekly-bootstrap CI **[−0.015321, +0.017593]**; the interval includes zero. Its Brier difference is **+0.002622** (worse), with 95% CI **[−0.009089, +0.013855]**. K=20 also remains slightly worse than the champion on holdout (+0.00053). No K value from this experiment qualifies for promotion.
 
-**Automated run:** [GitHub Actions run 46279961574](https://github.com/gopolang-453/alea/actions/runs/46279961574)  
+**Automated run:** [GitHub Actions run 46280104661](https://github.com/gopolang-453/alea/actions/runs/46280104661)  
 **Test result:** 3 focused Elo-selection tests passed; the full experiment and artifact-upload steps succeeded.  
-**Artifact:** [Download Elo K-factor sensitivity JSON](https://github.com/gopolang-453/alea/actions/runs/46279961574/artifacts/15317975523)  
-**Experiment commit:** `492ca160f8ee8d8483cfda3120b06018144efc43`.
+**Artifact:** [Download Elo K-factor sensitivity JSON](https://github.com/gopolang-453/alea/actions/runs/46280104661/artifacts/15317453192)  
+**Experiment commit:** `26c26858a7b368c4248eddfaddc1552f285a0731`.
 
 ### Decision
 
