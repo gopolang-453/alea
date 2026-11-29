@@ -175,3 +175,40 @@ The Stage 9 report itself rejects every listed challenger. The current evidence 
 ---
 
 *Prepared as a documentation-only technical review. No model code, model registry, prospective ledger, production champion or deployment configuration is changed by this report.*
+
+
+## 8. Implementation update — draw reliability diagnostic (29 Nov 2026)
+
+### What was added and why
+
+- Added `experiments/alea30/draw_reliability.py`, an analysis-only diagnostic for the existing Stage 9 prediction export.
+- Added `tests/experiments/test_alea30_draw_reliability.py` to cover period filtering, empty bins, invalid probability triplets and invalid bin counts.
+- Added `results/alea30/draw_reliability_2025-26.json`, generated from the 380-row final holdout in `results/stage9_candidates/predictions.csv`.
+
+**Reason for the change:** the original candidate report exposed only each model's average predicted draw probability. That single average cannot show whether a model is calibrated in low-, medium- or high-draw-probability groups. The diagnostic adds fixed-width reliability bins, observed draw-rate Wilson 95% intervals, aggregate draw-probability gap and the draw-class Brier component. It does not fit a calibrator and does not change any prediction.
+
+### Verified holdout findings
+
+The source CSV labels its holdout period `final_holdout_2025-26`. The diagnostic uses that exact label and includes all 380 rows.
+
+| Model | Mean predicted draw | Observed draw rate | Predicted − observed |
+|---|---:|---:|---:|
+| Dixon–Coles champion | 24.43% | 27.37% | −2.94 pp |
+| Elo ordered logit | 22.99% | 27.37% | −4.38 pp |
+| DC + Elo stack | 23.38% | 27.37% | −3.99 pp |
+| DC + Elo equal average | 23.71% | 27.37% | −3.66 pp |
+
+For the champion, 320 of 380 predictions fall in the 20–30% draw-probability bin. Their mean predicted draw probability is 24.97%, while the observed draw frequency in that bin is 28.44%. The 95% Wilson interval for the observed rate is approximately 23.77%–33.61%. Only 17 champion predictions fall in the 30–40% bin, so that bin is too small for a strong conclusion.
+
+**Interpretation:** the 2025–26 holdout has an aggregate draw underprediction signal, concentrated in the large 20–30% probability bin. This is a diagnostic, not proof that a constant draw uplift is appropriate. No calibration correction is applied.
+
+### Test and execution status
+
+- Five focused unit tests were added.
+- The JSON diagnostic was computed from the published prediction CSV and saved on this report branch.
+- The Python test suite has **not** been executed in the repository's CI or a local clone as part of this change. The tests are authored but not yet marked as passing.
+- No model code, champion parameters, registry entry, prospective ledger or deployment workflow was changed.
+
+### Follow-up
+
+Run the new tests in the repository environment, then use the same diagnostic on multiple walk-forward seasons. Any proposed calibration mapping must be fitted on development-only out-of-fold predictions and evaluated on an untouched holdout before consideration for promotion.
