@@ -363,3 +363,20 @@ For the development-selected no-decay baseline, the holdout log-loss difference 
 **REJECT recency weighting for promotion on this evidence.** The development-selected model is standard Elo without decay, and it does not beat the frozen Dixon–Coles champion under the registered holdout criteria. The longer half-lives are exploratory observations only; they must not be selected from their holdout point estimates.
 
 The experiment changed no production code, champion parameters, model registry, prospective ledger or deployment configuration.
+
+
+## 14. Home-advantage sensitivity experiment (29 Nov 2026)
+
+### Scope and controls
+
+Added `experiments/alea30/home_advantage.py`, `tests/experiments/test_alea30_home_advantage.py` and `.github/workflows/home-advantage-sensitivity.yml`.
+
+This experiment tests Elo home-advantage values **25, 40, 50, 60 and 75 rating points**, while holding K fixed at 20. It uses the same pinned Stage 9 candidate and champion exports, the same historical result source revision, prediction cutoffs, 36-hour result-availability policy, prequential ordered-logit mapping and paired weekly bootstrap. The baseline feature reconstruction at K=20 and home advantage=50 must pass before alternatives are scored. Selection uses development log loss, with development Brier as tie-breaker; the final holdout is reserved for confirmation.
+
+### Automated verification status
+
+GitHub Actions run [46280862883](https://github.com/gopolang-453/alea/actions/runs/46280862883) was triggered by the workflow file commit. Dependency installation and all three focused unit tests completed successfully. The two pinned prediction exports downloaded successfully. At the time of this report update, the historical experiment step was still running; therefore no home-advantage metrics or promotion decision are claimed here. The run link is the authoritative place to inspect its eventual completion or failure.
+
+### Current decision
+
+**NO PROMOTION DECISION YET — historical run pending.** The champion remains frozen. If the experiment fails its baseline reproduction gate or the runtime cannot complete it, preserve the failure and logs as a blocker rather than interpreting incomplete results. If it completes, append the full grid, confidence intervals, artifact link and development-selected holdout decision here.
