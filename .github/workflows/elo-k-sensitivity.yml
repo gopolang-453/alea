@@ -1,0 +1,41 @@
+name: ALEA 3.0 Elo K-factor sensitivity
+
+on:
+  push:
+    branches:
+      - "reports/elo-draw-reliability-audit-2026-11-29"
+    paths:
+      - "experiments/alea30/elo_sensitivity.py"
+      - "tests/experiments/test_alea30_elo_sensitivity.py"
+      - ".github/workflows/elo-k-sensitivity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  elo-k-sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install project and test dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements-dev.txt
+      - name: Run Elo experiment unit tests
+        run: python -m pytest -q tests/experiments/test_alea30_elo_sensitivity.py
+      - name: Download pinned Stage 9 candidate predictions
+        run: curl --fail --location --silent --show-error https://raw.githubusercontent.com/gopolang-453/alea/f13874be72583ca20bdeaaf1e0db17383fbcd45f/results/stage9_candidates/predictions.csv --output /tmp/alea-candidates.csv
+      - name: Download pinned Stage 9 champion predictions and cutoffs
+        run: curl --fail --location --silent --show-error https://raw.githubusercontent.com/gopolang-453/alea/f13874be72583ca20bdeaaf1e0db17383fbcd45f/results/stage9_mle/predictions.csv --output /tmp/alea-champion-predictions.csv
+      - name: Run leakage-safe Elo K-factor experiment
+        run: python -m experiments.alea30.elo_sensitivity --candidate-predictions /tmp/alea-candidates.csv --champion-predictions /tmp/alea-champion-predictions.csv --out results/alea30/elo_k_sensitivity.json
+      - name: Upload Elo sensitivity results
+        uses: actions/upload-artifact@v4
+        with:
+          name: alea-elo-k-sensitivity
+          path: results/alea30/elo_k_sensitivity.json
+          if-no-files-found: error
