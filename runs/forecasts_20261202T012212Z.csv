@@ -1,0 +1,11 @@
+fixture_key,kickoff_utc,home,away,p_home,p_draw,p_away,prior_only,status
+2026-12-05|tottenham|arsenal,2026-12-05T15:00:00+00:00,tottenham,arsenal,0.1923,0.2525,0.5551,False,recorded
+2026-12-05|manchester united|coventry city,2026-12-05T15:00:00+00:00,manchester united,coventry city,0.5861,0.2149,0.199,False,recorded
+2026-12-05|leeds united|ipswich town,2026-12-05T15:00:00+00:00,leeds united,ipswich town,0.6372,0.2088,0.154,False,recorded
+2026-12-05|newcastle united|sunderland,2026-12-05T15:00:00+00:00,newcastle united,sunderland,0.538,0.26,0.202,False,recorded
+2026-12-05|chelsea|liverpool,2026-12-05T15:00:00+00:00,chelsea,liverpool,0.3304,0.2425,0.4271,False,recorded
+2026-12-05|brentford|manchester city,2026-12-05T15:00:00+00:00,brentford,manchester city,0.2891,0.248,0.463,False,recorded
+2026-12-05|bournemouth|hull city,2026-12-05T15:00:00+00:00,bournemouth,hull city,0.3969,0.285,0.3181,False,recorded
+2026-12-05|aston villa|crystal palace,2026-12-05T15:00:00+00:00,aston villa,crystal palace,0.5497,0.237,0.2133,False,recorded
+2026-12-05|nottingham forest|brighton and hove albion,2026-12-05T15:00:00+00:00,nottingham forest,brighton and hove albion,0.3249,0.2753,0.3998,False,recorded
+2026-12-05|everton|fulham,2026-12-05T15:00:00+00:00,everton,fulham,0.3897,0.3063,0.304,False,recorded

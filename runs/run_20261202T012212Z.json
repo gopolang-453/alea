@@ -1,0 +1,209 @@
+{
+  "run_id": "20261202T012212Z",
+  "run_at_utc": "2026-12-02T01:22:12.355311+00:00",
+  "status": "ok",
+  "champion": "alea-dc-v2.4.1",
+  "code_sha": "ca76091c7e38bc3fcf0675a70ba601a907caf633",
+  "parameters": {
+    "horizon_days": 7.0,
+    "min_lead_hours": 48.0,
+    "grace_hours": 60.0,
+    "max_age_hours": 240.0
+  },
+  "ledger_before": {
+    "ok": true,
+    "champion_forecasts": 20,
+    "outcomes": 0,
+    "fingerprint": "8faad40a20bf0ffc8f5d0392555d99e1e4f5f24818fe51ff7321dea71c52a401"
+  },
+  "sources": {
+    "fixtures": {
+      "name": "OpenFootball football.json (CC0)",
+      "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
+      "retrieved_at": "2026-12-02T01:22:11.447976+00:00",
+      "retrieved_at_basis": "local file modification time"
+    },
+    "results": {
+      "name": "Wikipedia (CC BY-SA 4.0)",
+      "title": "2026\u201327 Premier League",
+      "revid": 1389111670,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389111670",
+      "retrieved_at": "2026-12-02T01:22:12.484888+00:00",
+      "revision_timestamp": "2026-12-01T22:03:21Z",
+      "update_parameter": "1 December 2026",
+      "content_sha256": "c53e2ec7948a89b474b61ce859b891002dc3c5d307d246c9607dd4da64811397",
+      "results": 121
+    },
+    "wikipedia_attribution": "Results from Wikipedia, '2026\u201327 Premier League' (revision 1389111670), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1389111670"
+  },
+  "outcomes_settled": [
+    "2026-11-28|arsenal|manchester city",
+    "2026-11-28|brighton and hove albion|newcastle united",
+    "2026-11-28|crystal palace|hull city",
+    "2026-11-28|everton|liverpool",
+    "2026-11-28|fulham|bournemouth",
+    "2026-11-28|ipswich town|aston villa",
+    "2026-11-28|leeds united|coventry city",
+    "2026-11-28|manchester united|brentford",
+    "2026-11-28|nottingham forest|chelsea",
+    "2026-11-28|sunderland|tottenham",
+    "2026-12-02|coventry city|ipswich town"
+  ],
+  "settlement_conflicts": [],
+  "gates": {
+    "fixtures_due": 120,
+    "due_without_result": [],
+    "suspected_postponed": [],
+    "cross_checks": {
+      "openfootball": {
+        "compared": 50,
+        "disagreements": [],
+        "results_only_in_crosscheck": []
+      }
+    },
+    "cross_checked_results": 50,
+    "cross_check_disagreements": [],
+    "freshness": {
+      "status": "fresh",
+      "age_hours": 0.0,
+      "max_age_hours": 240.0,
+      "latest_result_available_at": "2026-12-02T01:22:12.355311+00:00"
+    }
+  },
+  "too_close_to_kickoff": [
+    "2026-12-02|tottenham|fulham",
+    "2026-12-02|liverpool|sunderland",
+    "2026-12-02|hull city|nottingham forest",
+    "2026-12-02|chelsea|crystal palace",
+    "2026-12-02|aston villa|everton",
+    "2026-12-02|brentford|arsenal",
+    "2026-12-02|manchester city|leeds united",
+    "2026-12-02|newcastle united|manchester united",
+    "2026-12-02|bournemouth|brighton and hove albion"
+  ],
+  "training_matches": 2781,
+  "training_data_sha256": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+  "forecasts_recorded": 10,
+  "forecasts_already_in_ledger": 0,
+  "challenger_forecasts_recorded": 20,
+  "forecasts": [
+    {
+      "fixture_key": "2026-12-05|tottenham|arsenal",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "tottenham",
+      "away": "arsenal",
+      "p_home": 0.1923,
+      "p_draw": 0.2525,
+      "p_away": 0.5551,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|manchester united|coventry city",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "manchester united",
+      "away": "coventry city",
+      "p_home": 0.5861,
+      "p_draw": 0.2149,
+      "p_away": 0.199,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|leeds united|ipswich town",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "leeds united",
+      "away": "ipswich town",
+      "p_home": 0.6372,
+      "p_draw": 0.2088,
+      "p_away": 0.154,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|newcastle united|sunderland",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "newcastle united",
+      "away": "sunderland",
+      "p_home": 0.538,
+      "p_draw": 0.26,
+      "p_away": 0.202,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|chelsea|liverpool",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "chelsea",
+      "away": "liverpool",
+      "p_home": 0.3304,
+      "p_draw": 0.2425,
+      "p_away": 0.4271,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|brentford|manchester city",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "brentford",
+      "away": "manchester city",
+      "p_home": 0.2891,
+      "p_draw": 0.248,
+      "p_away": 0.463,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|bournemouth|hull city",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "bournemouth",
+      "away": "hull city",
+      "p_home": 0.3969,
+      "p_draw": 0.285,
+      "p_away": 0.3181,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|aston villa|crystal palace",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "aston villa",
+      "away": "crystal palace",
+      "p_home": 0.5497,
+      "p_draw": 0.237,
+      "p_away": 0.2133,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|nottingham forest|brighton and hove albion",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "nottingham forest",
+      "away": "brighton and hove albion",
+      "p_home": 0.3249,
+      "p_draw": 0.2753,
+      "p_away": 0.3998,
+      "prior_only": false,
+      "status": "recorded"
+    },
+    {
+      "fixture_key": "2026-12-05|everton|fulham",
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "home": "everton",
+      "away": "fulham",
+      "p_home": 0.3897,
+      "p_draw": 0.3063,
+      "p_away": 0.304,
+      "prior_only": false,
+      "status": "recorded"
+    }
+  ],
+  "ledger_after": {
+    "ok": true,
+    "champion_forecasts": 30,
+    "outcomes": 11,
+    "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
+    "challenger_fingerprint": "aba644012168d7d7aaf84c8884d4d0d438c100a74950a968b049d8fbb9bc89f0"
+  }
+}
