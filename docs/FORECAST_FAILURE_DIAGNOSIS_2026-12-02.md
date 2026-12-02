@@ -1,0 +1,161 @@
+# ALEA forecast-failure diagnosis and repair plan
+
+**Prepared:** 2 December 2026  
+**Model under review:** frozen champion `alea-dc-v2.4.1`  
+**Scope:** diagnose the eight incorrect settled forecasts from 28 November 2026 before changing the model.
+
+> This is a forensic engineering report, not a broad backtest and not a proposal to make a draw-only model. The project owner should not need to calculate anything by hand. Do not change the champion, historical forecasts, or prospective ledger during diagnosis.
+
+## 1. Executive finding
+
+The prospective ledger currently contains 11 settled champion forecasts: 3 correct and 8 incorrect (27.27% accuracy). This is a very small sample. It is a warning that deserves investigation, but it does not identify the cause and should not be treated as a stable estimate of ALEA's true accuracy.
+
+**No confirmed defect has yet been established in the core Dixon–Coles probability equations.** Source inspection shows that production code:
+- builds a joint scoreline distribution from home and away Poisson goal rates;
+- applies the standard Dixon–Coles correction to 0-0, 0-1, 1-0 and 1-1;
+- calculates home, draw and away probabilities from the full distribution using Skellam probabilities plus the corresponding cell corrections;
+- constrains rho to keep correction factors positive;
+- uses a strict training cutoff and validates played-match rows before fitting.
+
+This is code inspection, not a completed independent numerical execution. It is therefore too early to declare the mathematics correct in every implementation path.
+
+**The largest immediate blocker is reproducibility.** The original 28 November run record preserves the code hash, parameter settings, training-data hash, source hashes and final H/D/A probabilities, but it does not preserve the fitted team attack/defence parameters, home advantage, fitted rho, each fixture's lambda/mu, or the full pre-match scoreline distribution. Without those values, an agent cannot yet replay each failed forecast exactly and isolate whether the error entered through the data, fitting calculation, prediction code or model assumptions.
+
+## 2. Evidence from the eight failed fixtures
+
+Original forecast probabilities and final results are from the prospective ledger and the 24 November 2026 run record.
+
+| Fixture | ALEA H / D / A | Actual score | What the forecast indicates |
+|---|---:|---:|---|
+| Arsenal – Man City | 46.01% / 27.68% / 26.31% | 2-2 | Home was favoured, but the outcome was not high-confidence |
+| Brighton – Newcastle | 50.28% / 24.02% / 25.70% | 0-1 | Home was only a narrow favourite; away win was still assigned 25.7% |
+| Everton – Liverpool | 25.27% / 26.98% / 47.75% | 1-1 | Away was favoured, but draw probability was substantial |
+| Fulham – Bournemouth | 37.39% / 27.96% / 34.65% | 1-2 | Near-balanced three-way forecast |
+| Ipswich – Aston Villa | 23.27% / 22.79% / 53.94% | 2-2 | Away was the strongest forecast, but not a certainty |
+| Man United – Brentford | 39.88% / 25.11% / 35.01% | 0-4 | Home was only a slight favourite; away had a 35.0% probability |
+| Nottingham Forest – Chelsea | 36.24% / 26.73% / 37.03% | 3-2 | Essentially a three-way near-even forecast |
+| Sunderland – Tottenham | 35.43% / 29.54% / 35.03% | 0-2 | Essentially a three-way near-even forecast |
+
+The three correct fixtures were Crystal Palace–Hull (2-3), Leeds–Coventry (3-0), and Coventry–Ipswich (2-0, settled 2 December).
+
+These results show several different failure shapes: close forecasts that went the other way, draws, and a high-scoring away win. They do not point to one single cause. Accuracy also treats a 35/33/32 forecast and a 90/5/5 forecast as equally wrong when the less likely class happens; proper probability scores and the underlying inputs must be inspected.
+
+## 3. What the run provenance confirms — and what it does not
+
+The original run record is `results/prospective/run_20261124T143611Z.json`.
+
+It records:
+- model v2.4.1;
+- `xi = 0.0018` and `reg = 1.0`;
+- 2,770 training matches;
+- training-data SHA-256 `3768d90f115ce4bdd4d39155b9d128033a10dbcbcfa97dbe43b12cea1cface50`;
+- code SHA `a9b812a84132965310cff0e2c9ada94581105359`;
+- fixture-source SHA-256 `bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2`;
+- results-source SHA-256 `21d2b96792bd0bc8a324123ae68eaf60b981c5a016c538d086e8d8a5cbedd95a`;
+- no prior-only teams among the ten forecasts;
+- 50 cross-checked results and no disagreements reported by that gate.
+
+The later 2 December ledger report contains 11 settled results and reports no recorded data-quality issues. Those are useful controls, but they are not proof that every one of the 2,770 training results was independently checked against an authoritative source. A clean structural validation report cannot prove that every historical score, date, team identity or season record is factually correct.
+
+The original run manifest does not preserve the fitted parameter vector or fixture-level model inputs. The agents must first determine whether those can be recovered from the exact code/data snapshot and repository history. If not, mark the affected forecast as not exactly reproducible. Do not silently reconstruct missing inputs from current data or post-match information.
+
+## 4. Diagnostic decision tree
+
+Every failed fixture must be checked in this order. Do not start by changing rho, adding features or replacing the model.
+
+### A. Data and fixture integrity
+
+For each of the eight fixtures:
+- [ ] Verify the exact home team, away team, competition, fixture date and final score.
+- [ ] Verify that the prediction was generated before kickoff and that no post-cutoff result entered training.
+- [ ] Reconstruct the exact 2,770-row training set from the recorded source hashes, or document why it cannot be reconstructed.
+- [ ] Check duplicate fixtures, missing rows, conflicting scores, wrong dates, team aliases and home/away reversals.
+- [ ] Check whether promoted/relegated teams, renamed teams or season transitions were mapped correctly.
+- [ ] Check the latest available result at the time of prediction, not the latest result available today.
+- [ ] Check whether the 50-result cross-check covered the relevant training rows; do not generalise that result to all rows.
+- [ ] Confirm that all features used were genuinely available at the forecast timestamp.
+
+**Required output:** a row-level data audit with source, original value, verified value, discrepancy and effect on the fixture's training history. If the original data snapshot is missing, report that as a reproducibility failure.
+
+### B. Model-fit mathematics and parameters
+
+For each replayable run:
+- [ ] Recover the fitted attack, defence, home-advantage and rho parameters.
+- [ ] Recover each fixture's expected home goals (lambda) and expected away goals (mu).
+- [ ] Independently recompute the observed-score likelihood and the time-decay weights used in fitting.
+- [ ] Check identifiability constraints, regularisation, optimiser convergence and boundary solutions.
+- [ ] Verify that the fitted rho lies inside the valid interval and all four correction factors are positive for the relevant pair.
+- [ ] Compare the fitted parameters and lambda/mu values with an independent reference implementation.
+- [ ] Check whether one or more team parameters are extreme or unstable because of sparse or stale team history.
+
+**Required output:** per-run and per-fixture parameter table, independent numerical comparison, optimiser status and a clear PASS/FAIL/NOT REPRODUCIBLE decision.
+
+### C. Prediction-code implementation
+
+- [ ] Replay the original prediction using the original code SHA and exact parameters.
+- [ ] Independently calculate the scoreline probabilities from lambda, mu and rho without importing the production probability functions.
+- [ ] Independently sum all home-win, draw and away-win scorelines and compare them with production H/D/A.
+- [ ] Verify home/away orientation, score-matrix indexing, correction-cell indexing and probability normalisation.
+- [ ] Verify that displayed/rounded probabilities match the full-precision values stored in the ledger.
+- [ ] Compare production code with `stages/stage2/dixon_coles.py`; test parity over varied valid inputs, including asymmetric teams and boundary cases.
+- [ ] Check whether any service, API, serialization or UI layer changes the values after the model returns them.
+
+**Required output:** exact replay log, independent calculation, numerical tolerances and a minimal failing test for every confirmed implementation defect.
+
+### D. Model assumptions and omitted information
+
+Only after A–C pass:
+- [ ] Inspect residuals and scoreline errors to see whether the independent-Poisson goal assumption is inadequate.
+- [ ] Determine whether team strength based only on historical goals is missing meaningful information.
+- [ ] Assess whether injuries, suspensions, lineups, rest, congestion, managerial changes or other context were unavailable at the prediction cutoff.
+- [ ] Check whether the time-decay and regularisation settings make team strengths too slow or too reactive.
+- [ ] Compare alternatives only when a specific diagnosed limitation justifies them.
+
+**Required output:** a ranked list of evidenced model limitations, the fixtures affected, the expected mechanism and the smallest proposed correction. Do not add a feature merely because it sounds useful.
+
+## 5. Work to do now — no broad backtest
+
+The immediate work is a **targeted forensic replay of these eight fixtures**, not a new full-season backtest.
+
+1. Freeze the champion and ledger; record current hashes.
+2. Recover the original run's exact code, data and fitted parameters.
+3. Determine which of the eight forecasts can be reproduced exactly.
+4. Audit the training rows and cutoff for each replayable forecast.
+5. Independently recompute the fit and prediction calculations.
+6. Classify each miss as data defect, fitting/math defect, prediction-code defect, model limitation, ordinary probabilistic miss, or not reproducible.
+7. Fix only confirmed defects on an isolated branch.
+8. Add regression tests that fail before the fix and pass after it.
+9. Produce a concise before/after diagnostic showing which defects were corrected and which forecasts are affected.
+
+Do not run a broad backtest now. Once a confirmed fix exists, a small targeted regression check is required to prove the fix works. A broader chronological evaluation can be scheduled later, after the forensic work, before any champion promotion.
+
+## 6. Required agent deliverables
+
+Agents should work independently where possible, then reconcile their findings:
+
+| Workstream | Responsibility | Deliverable |
+|---|---|---|
+| Data audit | Recover and validate exact historical inputs | Eight-fixture data provenance and discrepancy report |
+| Mathematics audit | Independently reproduce fitting and probability equations | Formula derivation, numerical checks and parameter report |
+| Code audit | Trace original code path and compare independent output | Reproduction report and regression tests |
+| Model diagnosis | Explain errors remaining after data/math/code pass | Evidence-ranked model limitations and minimal fixes |
+| Integration/review | Reconcile evidence without changing champion prematurely | Final root-cause matrix and proposed repair PR |
+
+Every finding must include: evidence, file/function/line, affected fixture(s), reproducible test or calculation, severity, proposed correction and acceptance test. Separate confirmed defects from hypotheses.
+
+## 7. Acceptance criteria
+
+- [ ] Each of the eight failed fixtures is either exactly reproduced or explicitly marked not reproducible, with the missing evidence named.
+- [ ] Data, fit, prediction implementation and model-assumption causes are assessed separately.
+- [ ] Every confirmed defect has a failing-before/passing-after regression test.
+- [ ] Independent H/D/A and scoreline calculations agree with the repaired implementation within declared numerical tolerance.
+- [ ] No future information is used in the reconstructed training set.
+- [ ] The original champion, historical predictions and prospective ledger remain unchanged until the owner reviews a documented candidate.
+- [ ] No model change is accepted solely because it improves these same eight cases.
+
+## 8. Instructions to the implementing agents
+
+Treat this report as the task specification. Do not focus exclusively on draws. Do not start with a new model, a feature expansion or a broad backtest. First recover and replay the eight failed forecasts, then identify whether the source of error is data, fitting mathematics, prediction code or model assumptions. Do not guess missing historical inputs. Do not alter the frozen champion or rewrite the ledger. Return a root-cause matrix, reproducible evidence, regression tests for confirmed defects, and a separate proposed repair pull request.
+
+---
+**Current decision:** diagnosis is open. No confirmed core Dixon–Coles formula defect has been demonstrated from source inspection alone. The next priority is exact replay and input provenance, not parameter tweaking.
