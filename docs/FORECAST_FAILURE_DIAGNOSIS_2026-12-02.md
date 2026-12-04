@@ -427,3 +427,39 @@ Scope: direct read of `main/alea_predictor_v2_4_1.py`, cross-checked against `do
 6. Add regression tests for each confirmed issue before any candidate can be considered for promotion.
 
 **Audit conclusion:** this inspection found two high-priority, source-verifiable issues in the research/backtest machinery (zero-regularisation candidate exposure and IID-vs-block bootstrap mismatch), plus several medium-priority reliability risks. It did not establish that any of these caused the eight November forecast misses. The frozen champion and historical records remain unchanged.
+
+
+## 15. Explicit engineering-agent handoff — problems to address (4 December 2026)
+
+This section consolidates the actionable work requested for the next engineering agents. Treat it as an issue list and test plan, not permission to change the champion. Work on isolated branches. Do not overwrite the original forecasts, frozen champion, or ledger. Every proposed fix must include a reproducible test and before/after evidence.
+
+### Problem register and required work
+
+| ID | Problem / red flag | Status of evidence | Required work and acceptance evidence |
+|---|---|---|---|
+| ALEA-A01 | Historical training-date corruption affecting 66 rows | Confirmed ingestion/data defect; impact on the eight failed forecasts remains unmeasured | Rebuild a clean snapshot; produce a row-level correction audit; compare original and corrected-date fits on identical fixtures, model settings and cutoff rules. Add a separate table with old probability, corrected probability, per-class delta and actual result. Never replace the original probabilities |
+| ALEA-A02 | Default hyperparameter tuning permits `reg=0.0` | Confirmed code path: default `tune_params()` candidates include zero, and default walk-forward backtesting invokes tuning. Prior audit documents pathological unregularised fits | Test whether zero can return a finite but extreme fit and whether it is selected in any fold. Remove it from defaults or add a robust rejection criterion. Acceptance: regression test prevents pathological candidate selection; rerun and report fold-level choices |
+| ALEA-A03 | Bootstrap code uses IID match resampling despite documentation specifying ISO-week blocks | Confirmed implementation/documentation mismatch | Implement paired week-cluster bootstrap, resampling the same week clusters for model and market. Acceptance: tests verify week membership and pairing; recompute all affected confidence intervals and update conclusions |
+| ALEA-A04 | Time-decay weight origin changes effective regularisation scale | Confirmed mathematical property of current objective; forecast impact unknown | On identical data, compare current max-date origin, prediction-cutoff origin and mean-normalised weights. Hold xi/reg and rows constant. Acceptance: report parameter, objective, probability and backtest-metric deltas; choose convention based on rationale and out-of-sample evidence |
+| ALEA-A05 | Global Python warning suppression can hide numerical and optimiser warnings | Confirmed source-code behaviour | Remove global filter or scope it narrowly. Acceptance: test suite and representative fits run with warnings visible; document any intentionally filtered warning and reason |
+| ALEA-A06 | Bookmaker odds information date is inferred from weekday schedule | Confirmed code assumption; actual historical collection timestamps not verified | Verify source publication/collection timing or run conservative timing sensitivity. Acceptance: state the evidence and timezone; rerun aligned market comparison under verified timing; do not present inferred timing as an observed timestamp |
+| ALEA-A07 | Optimiser uses one starting point and exposes limited convergence diagnostics | Confirmed source-code limitation; no failed fit attributable to it yet | Add diagnostic-only multi-start experiments and retain convergence status, iteration count, objective, gradient norm and parameter-boundary indicators. Acceptance: quantify fit/parameter stability across starts and add tests for unsuccessful or unstable fits |
+| ALEA-A08 | Legacy validation helper is weaker than strict cleaning/training gates | Confirmed interface inconsistency in source inspection | Trace every public fitting/prediction entry point. Deprecate or strengthen the legacy helper. Acceptance: tests prove no fitting path can bypass strict validation |
+
+### Required execution order
+
+1. **Protect the baseline:** record champion file hash, model settings, data snapshot identifiers, original eight predictions and current ledger state.
+2. **Resolve ALEA-A02 and ALEA-A03:** these affect the credibility of tuning and uncertainty estimates used to evaluate models.
+3. **Run ALEA-A04 and ALEA-A07:** isolate weight-scale sensitivity and optimiser stability; do not combine experiments.
+4. **Resolve ALEA-A05 and ALEA-A08:** make numerical diagnostics and data gates reliable.
+5. **Resolve ALEA-A06:** verify or qualify the information-time assumptions behind market comparisons.
+6. **Run ALEA-A01 as its own controlled experiment:** compare the date-corrected refit against the original baseline, without mixing in any other code or methodology changes.
+7. **Independent review:** a second agent should inspect diffs, rerun tests, verify the evidence and confirm that no protected baseline artifact changed.
+
+### Mandatory reporting format for every repair
+
+Each agent must report: (a) issue ID; (b) exact file/function and line range; (c) confirmed defect versus hypothesis; (d) minimal reproduction; (e) proposed change; (f) tests added and commands/results; (g) before/after metrics on the same data and evaluation window; (h) side effects or unresolved risks; and (i) explicit confirmation that the frozen champion, original forecasts and ledger were not modified.
+
+### Scope boundary
+
+The findings above do **not** establish that ALEA's Dixon–Coles probability equations are wrong, nor that these issues caused the eight November misses. They identify data, tuning, uncertainty-estimation, numerical-diagnostic and market-evaluation risks that must be investigated and either fixed or explicitly ruled out. Do not redesign the prediction algorithm or promote a new champion until the evidence is reviewed.
