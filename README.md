@@ -2,7 +2,7 @@
 
 A Dixon–Coles Poisson model for Premier League home / draw / away probabilities.
 
-**Current status (24 Nov 2026):** see [ALEA_3.0_FINAL_AUDIT_2026-11-24.md](ALEA_3.0_FINAL_AUDIT_2026-11-24.md), [ALEA_3.0_STATUS_REPORT_2026-11-24.md](ALEA_3.0_STATUS_REPORT_2026-11-24.md) and [RELEASE_READINESS_CHECKLIST.md](RELEASE_READINESS_CHECKLIST.md). ALEA 3.0 is not released.
+**Current status (4 Dec 2026):** see [STAGE14_ROOT_CAUSE_FINDINGS.md](STAGE14_ROOT_CAUSE_FINDINGS.md) for the definitive root-cause analysis. ALEA 3.0 is not released.
 
 - **Backtest:** on a 7-season real-data walk-forward, the frozen v2.4.1 champion scored 0.980 log-loss in development and 1.027 on the untouched 2025-26 holdout. No challenger beat it, and the Bet365 closing market still beats it by 0.022 log-loss.
 - **Web app:** a mobile-first website (`web/`, served at `/`) shows upcoming fixtures, the champion's published probabilities, likely scorelines, forecast history and results. See [docs/WEB_APP.md](docs/WEB_APP.md). Not yet hosted publicly.
@@ -10,6 +10,7 @@ A Dixon–Coles Poisson model for Premier League home / draw / away probabilitie
 
 | Guide | Contents |
 |---|---|
+| [STAGE14_ROOT_CAUSE_FINDINGS.md](STAGE14_ROOT_CAUSE_FINDINGS.md) | **Why ALEA loses to Bet365** — dates are not the main problem; information gap + reg=0 are |
 | [docs/OPERATIONS.md](docs/OPERATIONS.md) | install, configure, test, import history, forecast, schedule, inspect history, API, backup/restore, recovery |
 | [docs/DATA_SOURCES_AND_LICENSING.md](docs/DATA_SOURCES_AND_LICENSING.md) | which data may be used and why, licence analysis (legal review flags), attribution; Stages 4–6 data findings |
 | [docs/PROSPECTIVE_EVALUATION.md](docs/PROSPECTIVE_EVALUATION.md) | settlement, postponement and promotion rules |
@@ -32,6 +33,7 @@ This is a forecasting prototype. It is not a betting system. Staking is off. A p
 | `dev/alea_predictor_dev.py` | Unreleased repair candidate, version string `alea-dc-dev`. Two guards not in v2.4.1: refuses `reg = 0` when a team has scored or conceded no goals (the unpenalised MLE is unbounded there), and refuses any fit where a team's attack/defence strength exceeds 3 log-points (~20x the league scoring rate) regardless of cause. This is a **robustness** fix, not a demonstrated accuracy improvement — see below. |
 | `FULL_AUDIT.md`, `DEV_REPORT.md` | What was tested and what failed. |
 | `results/` | The blind walk-forward predictions and the score file. |
+| `STAGE14_ROOT_CAUSE_FINDINGS.md` | Root-cause analysis: what is and is not responsible for the gap vs the market. |
 
 ## Install
 
@@ -54,9 +56,11 @@ python dev/tests/test_dev_repairs.py
 import alea_predictor_v2_4_1 as alea
 
 data = alea.load_from_csv(seasons=("2425", "2526"))
-params = alea.fit_model(data, xi=0.0, reg=1.0, live=True)
+params = alea.fit_model(data, xi=0.0018, reg=1.0, live=True)   # never use reg=0
 print(alea.predict(params, "Arsenal", "Chelsea"))
 ```
+
+**Important:** The champion accepts `reg=0`, but that setting is dangerous (unbounded MLE). Always use the registry values `xi=0.0018, reg=1.0`. See Stage 14 findings.
 
 The examples above use football-data.co.uk CSVs, which are personal/academic-use only and not bundled. The automated pipeline uses OpenFootball (CC0) and Wikipedia (CC BY-SA 4.0) instead (see `docs/DATA_SOURCES_AND_LICENSING.md`).
 
