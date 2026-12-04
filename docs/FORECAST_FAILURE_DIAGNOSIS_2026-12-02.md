@@ -225,3 +225,26 @@ These checks support the core probability equations; they do **not** prove the e
 The replay must write to a new diagnostic output directory. It must not modify the frozen champion, historical forecast rows, or prospective ledger. No broad parameter search or model promotion is authorised by this finding.
 
 **Interim conclusion:** a real historical date-ingestion defect has been identified and documented. It is the first confirmed data-layer issue found in this investigation. It is not yet proven to be the sole cause, or the decisive cause, of the eight incorrect forecasts.
+
+
+## 10. Quantified effect on the 66 date-decay weights (4 December 2026)
+
+A numerical calculation was made using the 66 corrections in the archived 2019–20 source manifest and the prospective run's latest available result date, 21 November 2026, as the decay reference. It applies the champion's recorded `xi=0.0018` formula directly.
+
+| Quantity | Original listed dates | Corrected dates |
+|---|---:|---:|
+| Number of affected matches | 66 | 66 |
+| Sum of their exponential weights | 0.522882209 | 1.010455215 |
+| Relative weight | 51.7472% | 100% |
+
+**Measured result:** the erroneous dates reduced the combined weight of those 66 rows by **0.487573 weight-units**, or **48.2528%** relative to the corrected dates. Each individual row's weight is multiplied by `exp(-0.0018 × 365) = 0.518404` when it is shifted one year earlier.
+
+This is the measured effect on the *training weights*, not yet the measured effect on the eight fixture probabilities. It does not mean the eight forecasts changed by 48%, nor that 66 matches were removed. The absolute combined weight is small because these are old observations and the model's exponential decay has already made their weights small by November 2026.
+
+### What is still needed to measure the eight forecast changes
+
+The exact original run manifest gives the 2,770-row training hash `3768d90f115ce4bdd4d39155b9d128033a10dbcbcfa97dbe43b12cea1cface50`, but the archived run does not include the raw 2,770-row dataset or the fitted parameter vector. The available 14:40 Stage 9 artifact contains a corrected 2,660-match historical dataset manifest and historical backtest outputs, not the exact 2,770-row prospective training snapshot. The later 16:01 prospective artifact records a different training-data hash (`d5463a371bd94ef5c4c6325f49dc5f9c56bb383becc6ffef40b1e26e4cfd0986`) and therefore cannot be silently substituted for the 14:36 source snapshot.
+
+Consequently, the paired fit (original date treatment versus corrected dates) and per-fixture H/D/A probability deltas have **not** yet been run. They must be reported as unavailable until the exact 14:36 inputs can be recovered or independently reconstructed and hash-verified. Do not attribute any of the eight misses to this issue on the basis of the weight calculation alone.
+
+**Updated interim conclusion:** the historical date parser contains a confirmed defect, and its effect on the affected rows' decay weights is quantified. Its effect on the eight forecast probabilities—and whether it changed any predicted winner or materially affected log-loss—remains unmeasured. The root cause of the eight misses is therefore still open.
