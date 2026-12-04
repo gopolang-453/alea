@@ -368,3 +368,28 @@ The next report update must classify each candidate separately as **CONFIRMED DE
 For every confirmed defect, give the evidence, affected rows/fixtures, measured probability or score impact, minimal code correction and a regression test. For every unproven lead, give the exact test needed. The date defect must not be declared the sole cause unless the paired experiment and the other audits support that conclusion.
 
 **Owner instruction:** the task is to diagnose and document, not to change the frozen champion automatically. Correct the historical date handling in an isolated diagnostic branch only after preserving the original baseline. Make any production/champion change a separate proposal for owner review.
+
+
+## 13. Additional source-code inspection — other leads (4 December 2026)
+
+This section records findings from direct inspection of the frozen `main`-branch source `alea_predictor_v2_4_1.py`. It does not change that file.
+
+| Finding | Evidence in source | Classification | Next test |
+|---|---|---|---|
+| Time-decay reference is the newest training-result date, not the forecast cutoff | `fit_model()` computes `days = (data.Date.max() - data.Date).dt.days`, then `exp(-xi * days)` | **Confirmed implementation choice; possible specification/regularisation issue, not yet a proven bug** | Refit with identical rows and settings while changing only the reference date to the forecast cutoff; compare the common weight scale, effective penalty, parameters and eight forecasts |
+| Optimiser uses one starting point | `fit_model()` constructs one `x0` (zero team strengths, home advantage 0.25, rho start −0.10) and calls L-BFGS-B once, with maxiter 600 | **Confirmed robustness gap; forecast impact unknown** | Repeat diagnostic fits from several justified starts; record objective, iterations, convergence message, gradient norm and parameter spread |
+| Optimiser acceptance checks success/finite values, but does not record gradient norm or parameter stability | The acceptance gate checks `res.success`, finite `res.x` and finite objective; fitted metadata does not retain optimiser diagnostics | **Confirmed observability gap; not proof of a bad fit** | Add diagnostic-only logging and compare independent numerical gradients and repeat-start solutions |
+| Python warnings are globally suppressed | Module-level `warnings.filterwarnings("ignore")` | **Confirmed diagnostic risk** | Run tests and representative fits with warnings enabled; identify whether numerical, optimiser or data-conversion warnings are being hidden |
+| Unregularised fitting can be unbounded for teams with zero goals scored/conceded | The frozen function accepts finite `reg=0`; the existing development audit documents three extreme historical probabilities from this case | **Known defect when `reg=0`; not implicated by the recorded eight-forecast run, which used `reg=1.0`** | Keep the champion's recorded `reg=1.0`; test the guard in the isolated development implementation |
+| Team alias coverage differs between champion and development code | The prior audit records `Man United` was added as an alias only in the development copy | **Known consistency issue; impact on the eight fixtures not yet shown** | Audit every distinct raw team spelling across all 2,770 rows and compare canonical mappings without merging distinct clubs |
+| Football API integration remains a placeholder | The prior full audit records the API function raises `NotImplementedError`; the current automated data path uses OpenFootball/Wikipedia | **Known unimplemented feature, not a cause of historical model misses unless that API path was used** | Confirm the 28 November run's actual source path; do not treat this as a forecast defect if it was not used |
+
+### Interpretation and order of work
+
+The decay-reference issue is the most important new mathematical lead because the regularisation penalty is added separately from the weighted likelihood. Changing the common scale of all match weights can therefore change the likelihood-to-penalty balance, even if relative match weights are unchanged. It must be isolated from the 66-date experiment; do not combine the two changes.
+
+The single-start optimiser and suppressed warnings are robustness/diagnostic weaknesses. They should be tested, but neither should be labelled the cause of the eight misses without fixture-level evidence.
+
+The existing original H/D/A probabilities and actual scores are already recorded in Section 2 above. The paired corrected-date probability set should be added as a separate table by the next agent, with per-fixture deltas; do not overwrite the original values.
+
+**Current conclusion:** there is no newly confirmed Dixon–Coles equation defect from this source inspection. There are specific additional tests to run—especially decay-reference sensitivity, optimiser stability, and full team-name/data provenance. The 66-date correction remains a confirmed ingestion defect whose effect on the eight forecasts is not yet measured.
