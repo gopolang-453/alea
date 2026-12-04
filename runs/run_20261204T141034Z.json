@@ -1,0 +1,97 @@
+{
+  "run_id": "20261204T141034Z",
+  "run_at_utc": "2026-12-04T14:10:34.892269+00:00",
+  "status": "ok",
+  "champion": "alea-dc-v2.4.1",
+  "code_sha": "ca76091c7e38bc3fcf0675a70ba601a907caf633",
+  "parameters": {
+    "horizon_days": 7.0,
+    "min_lead_hours": 48.0,
+    "grace_hours": 60.0,
+    "max_age_hours": 240.0
+  },
+  "ledger_before": {
+    "ok": true,
+    "champion_forecasts": 30,
+    "outcomes": 11,
+    "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a"
+  },
+  "sources": {
+    "fixtures": {
+      "name": "OpenFootball football.json (CC0)",
+      "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
+      "retrieved_at": "2026-12-04T14:10:34.042912+00:00",
+      "retrieved_at_basis": "local file modification time"
+    },
+    "results": {
+      "name": "Wikipedia (CC BY-SA 4.0)",
+      "title": "2026\u201327 Premier League",
+      "revid": 1389479310,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1389479310",
+      "retrieved_at": "2026-12-04T14:10:35.030327+00:00",
+      "revision_timestamp": "2026-12-03T23:20:37Z",
+      "update_parameter": "3 December 2026",
+      "content_sha256": "d6acc067fff4898215b73d7909b2d9a87767205514283dcdee50f09f25f917ad",
+      "results": 130
+    },
+    "wikipedia_attribution": "Results from Wikipedia, '2026\u201327 Premier League' (revision 1389479310), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1389479310"
+  },
+  "outcomes_settled": [
+    "2026-12-02|aston villa|everton",
+    "2026-12-02|bournemouth|brighton and hove albion",
+    "2026-12-02|brentford|arsenal",
+    "2026-12-02|chelsea|crystal palace",
+    "2026-12-02|hull city|nottingham forest",
+    "2026-12-02|liverpool|sunderland",
+    "2026-12-02|manchester city|leeds united",
+    "2026-12-02|newcastle united|manchester united",
+    "2026-12-02|tottenham|fulham"
+  ],
+  "settlement_conflicts": [],
+  "gates": {
+    "fixtures_due": 120,
+    "due_without_result": [],
+    "suspected_postponed": [],
+    "cross_checks": {
+      "openfootball": {
+        "compared": 50,
+        "disagreements": [],
+        "results_only_in_crosscheck": []
+      }
+    },
+    "cross_checked_results": 50,
+    "cross_check_disagreements": [],
+    "freshness": {
+      "status": "fresh",
+      "age_hours": 40.176358963611115,
+      "max_age_hours": 240.0,
+      "latest_result_available_at": "2026-12-02T22:00:00+00:00"
+    }
+  },
+  "too_close_to_kickoff": [
+    "2026-12-05|tottenham|arsenal",
+    "2026-12-05|manchester united|coventry city",
+    "2026-12-05|leeds united|ipswich town",
+    "2026-12-05|newcastle united|sunderland",
+    "2026-12-05|chelsea|liverpool",
+    "2026-12-05|brentford|manchester city",
+    "2026-12-05|bournemouth|hull city",
+    "2026-12-05|aston villa|crystal palace",
+    "2026-12-05|nottingham forest|brighton and hove albion",
+    "2026-12-05|everton|fulham"
+  ],
+  "training_matches": 2790,
+  "training_data_sha256": "c81bfe1fade997bae232fdb79234c9ca19ded5ae915d28d1f91cbf511b052da3",
+  "forecasts_recorded": 0,
+  "forecasts_already_in_ledger": 0,
+  "challenger_forecasts_recorded": 0,
+  "forecasts": [],
+  "ledger_after": {
+    "ok": true,
+    "champion_forecasts": 30,
+    "outcomes": 20,
+    "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
+    "challenger_fingerprint": "aba644012168d7d7aaf84c8884d4d0d438c100a74950a968b049d8fbb9bc89f0"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "store": "ledger-data/ledger.sqlite",
-  "ran_at_utc": "2026-12-02T01:22:17.904612+00:00",
+  "ran_at_utc": "2026-12-04T14:10:38.844654+00:00",
   "checks": {
     "source_integrity": true,
     "backup_created_and_verified": true,
@@ -25,12 +25,12 @@
       "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
       "champion_forecasts": 30,
       "challenger_forecasts": 60,
-      "outcomes": 11,
+      "outcomes": 20,
       "sqlite_integrity_check": "ok"
     },
     "backup_manifest": {
-      "backup": "ledger_20261202T012215697657Z_093a6f3965275c7d.sqlite",
-      "sha256": "093a6f3965275c7dd4a1851b7a350b0bcb4fdd3a4c7dc73aaa7566694e088ecc",
+      "backup": "ledger_20261204T141036709362Z_89cc61de04b2a3cb.sqlite",
+      "sha256": "89cc61de04b2a3cbdcfe5b62133c0d13f11fb8833a1be3fed501cd39d2bc6535",
       "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
       "champion_forecasts": 30
     },
