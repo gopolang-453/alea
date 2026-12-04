@@ -159,3 +159,69 @@ Treat this report as the task specification. Do not focus exclusively on draws. 
 
 ---
 **Current decision:** diagnosis is open. No confirmed core Dixon–Coles formula defect has been demonstrated from source inspection alone. The next priority is exact replay and input provenance, not parameter tweaking.
+
+
+## 9. Independent audit update — historical date-weighting defect identified (4 December 2026)
+
+**Status: confirmed defect in the original data-ingestion code; contribution to the eight misses not yet quantified.**
+
+### Evidence
+
+The original forecast run manifest, `results/prospective/run_20261124T143611Z.json`, records:
+- run time: 24 November 2026, 14:36:11 UTC;
+- code SHA: `a9b812a84132965310cff0e2c9ada94581105359`;
+- training rows: 2,770;
+- training-data SHA-256: `3768d90f115ce4bdd4d39155b9d128033a10dbcbcfa97dbe43b12cea1cface50`;
+- champion: v2.4.1, with `xi=0.0018` and `reg=1.0`.
+
+At that exact code revision, `scripts/fetch_openfootball.py` parsed each match's upstream `date` field directly. It did not validate the date against the season window or correct the known 2019–20 year error.
+
+The later parser on the consolidated Stage 3.0 branch added `season_window()` and `_checked_match_date()`. The Stage 9 workflow artifact from 24 November includes the 2019–20 source manifest, which records **66 date corrections**: upstream dates from 1–26 July 2019 are corrected to 1–26 July 2020. These are the post-restart fixtures of the 2019–20 season. The correction manifest identifies match indices 314–379.
+
+The original 14:36 run did not preserve the raw historical source-file hashes in its run manifest. The later 14:40 artifact is strong corroborating evidence for the same upstream source, but the exact byte-for-byte 14:36 source snapshot has not yet been proven identical. Therefore, the parser defect is confirmed, while its exact presence in every original training row remains subject to snapshot verification.
+
+### Why this matters
+
+The champion's fitting code defines time-decay weights as:
+
+`weight = exp(-xi * days_ago)`
+
+With `xi=0.0018`, shifting a match 365 days further into the past multiplies its weight by:
+
+`exp(-0.0018 * 365) = 0.5184`
+
+That is approximately **48.2% less relative weight** than the correctly dated match would receive. The affected 2019–20 matches are already among the oldest observations, so this does not by itself establish that they materially caused the eight forecast misses. The direction and size of the effect on each fitted team strength must be measured by a paired replay.
+
+### Mathematics and prediction-code checks completed so far
+
+- The original champion's fitting implementation explicitly uses the exponential time-decay expression above.
+- The Stage 2 Dixon–Coles implementation uses the standard low-score correction for 0–0, 0–1, 1–0 and 1–1, and the exact 1X2 calculation combines Skellam probabilities with the corresponding additive corrections.
+- An independent numerical check compared the exact Skellam-plus-correction 1X2 calculation against direct summation of a 31-by-31 score grid for six valid, asymmetric and symmetric parameter sets. The probabilities summed to 1 and the maximum difference was below `3.4e-16`.
+- The repository also contains Stage 2 parity tests comparing its exact 1X2 calculation with the production implementation.
+
+These checks support the core probability equations; they do **not** prove the entire fitting pipeline or each of the eight original predictions is correct. The original fixture-level fitted `lambda`, `mu`, `rho` and team parameter vectors were not preserved, so exact fixture-level replay remains outstanding.
+
+### Current root-cause classification
+
+| Layer | Current finding | Status |
+|---|---|---|
+| Historical data ingestion | 2019–20 post-restart dates were not corrected in the original parser; later code explicitly corrects 66 rows | **Confirmed parser defect; original snapshot match still to verify** |
+| Time-decay fit | A one-year date error materially reduces those rows' relative weights | **Confirmed mechanism; impact on eight fixtures unquantified** |
+| Dixon–Coles probability equations | Independent numerical checks agree with direct score-grid summation | **No defect found in tested cases** |
+| Production prediction implementation | Existing parity tests support the exact 1X2 path; fixture-level replay unavailable | **No defect demonstrated; not fully cleared** |
+| Other source/result errors | Original raw 2,770-row snapshot and row-level source evidence are not attached to the run record | **Open** |
+| Model assumptions / ordinary variance | Cannot be separated from the data effect until corrected and original fits are compared | **Open** |
+
+### Required next automated run
+
+1. Retrieve the exact historical source snapshots and pinned Wikipedia revision 1387424026, verifying every available source hash.
+2. Rebuild two training sets at the original 24 November cutoff: (a) original parser/date treatment and (b) corrected 2019–20 dates.
+3. Fit the unchanged v2.4.1 champion to both sets with identical `xi`, `reg` and cutoff rules.
+4. Record each of the eight fixtures' old and corrected fitted parameters, `lambda`, `mu`, `rho`, H/D/A probabilities and top scorelines.
+5. Independently recompute each fixture's 1X2 distribution and compare it with production.
+6. Audit all 2,770 training rows for duplicate fixtures, team aliases, home/away reversals, score discrepancies and cutoff leakage.
+7. Classify the effect of the date correction separately from any remaining ordinary probabilistic misses or model limitations.
+
+The replay must write to a new diagnostic output directory. It must not modify the frozen champion, historical forecast rows, or prospective ledger. No broad parameter search or model promotion is authorised by this finding.
+
+**Interim conclusion:** a real historical date-ingestion defect has been identified and documented. It is the first confirmed data-layer issue found in this investigation. It is not yet proven to be the sole cause, or the decisive cause, of the eight incorrect forecasts.
