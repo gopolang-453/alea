@@ -284,3 +284,87 @@ If the corrected-date refit produces nearly the same probabilities for a fixture
 After each test stage, append the date, exact inputs and hashes, commands or procedure, results, interpretation, unresolved limitations and next action to this report. Never mark a test as completed unless its output has actually been produced. Keep reconstructed results separate from exact historical replays.
 
 **Current status:** the date-weight calculation is complete; the paired eight-fixture probability comparison, full data audit, fixture-level prediction parity audit and aggregate model evaluation remain outstanding. No conclusion has yet been reached about the root cause of the eight misses.
+
+
+## 12. Explicit paired-refit handover and additional fit audit (4 December 2026)
+
+This section is a direct instruction to the next implementing agent. The original probabilities below are the **existing forecasts made with the original date treatment**. They must be preserved as the baseline. The agent must calculate the corrected-date forecasts; do not fill those cells with estimates or infer them from the weight percentages.
+
+### 12.1 Original probabilities to preserve
+
+| Failed fixture | Original H | Original D | Original A | Actual score | Corrected-date H | Corrected-date D | Corrected-date A |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Arsenal – Man City | 46.01% | 27.68% | 26.31% | 2-2 | PENDING | PENDING | PENDING |
+| Brighton – Newcastle | 50.28% | 24.02% | 25.70% | 0-1 | PENDING | PENDING | PENDING |
+| Everton – Liverpool | 25.27% | 26.98% | 47.75% | 1-1 | PENDING | PENDING | PENDING |
+| Fulham – Bournemouth | 37.39% | 27.96% | 34.65% | 1-2 | PENDING | PENDING | PENDING |
+| Ipswich – Aston Villa | 23.27% | 22.79% | 53.94% | 2-2 | PENDING | PENDING | PENDING |
+| Man United – Brentford | 39.88% | 25.11% | 35.01% | 0-4 | PENDING | PENDING | PENDING |
+| Nottingham Forest – Chelsea | 36.24% | 26.73% | 37.03% | 3-2 | PENDING | PENDING | PENDING |
+| Sunderland – Tottenham | 35.43% | 29.54% | 35.03% | 0-2 | PENDING | PENDING | PENDING |
+
+The original values above are the forecast outputs already recorded in the run/ledger. They are not corrected-date values. For each fixture, the agent must append:
+- corrected-date H/D/A probabilities and percentage-point changes from the original;
+- old and corrected lambda (home expected goals), mu (away expected goals), and fitted rho;
+- old and corrected top six scorelines with probabilities;
+- whether the most likely 1X2 outcome or top scoreline changed;
+- the realised-outcome log-loss under each forecast and the paired difference.
+
+If an exact original replay cannot reproduce the stored original probabilities to the declared tolerance, stop and explain the mismatch before interpreting the corrected fit. Do not compare a reconstructed baseline against an exact historical forecast without clearly labelling the difference.
+
+### 12.2 Required paired experiment
+
+Run the same v2.4.1 source, same 24 November 2026 cutoff, same training rows, same team-name processing, same optimiser, same initialisation, same xi=0.0018, same reg=1.0, and same prediction code twice:
+1. **Original-date baseline:** reproduce the historical dates as used by the original run.
+2. **Corrected-date treatment:** change only the 66 affected 2019–20 dates from July 2019 to their verified July 2020 dates.
+
+The experiment must report the exact input hash for each dataset and state whether the original 2,770-row SHA-256 was recovered. If not, label both fits as reconstructed, provide their new hashes, and do not claim exact historical reproduction. Save all output under a new diagnostic directory. Do not alter the champion, historical predictions or prospective ledger.
+
+### 12.3 Additional possible issue found by source inspection — decay reference date
+
+The original fit_model() source calculates:
+
+    days = (data.Date.max() - data.Date).dt.days
+    w = exp(-xi * days)
+
+This anchors time-decay weights to the newest date in the training data, rather than explicitly to the forecast's as_of_date cutoff. Because the regularisation penalty is added separately and is not multiplied by the same common weight factor, shifting the reference date can change the effective strength of regularisation relative to the likelihood. For a training set whose newest result is only a few days before the cutoff, the effect may be small; it must nevertheless be tested, not assumed away.
+
+**This is an audit lead, not yet a confirmed forecast defect.** The next agent must:
+- calculate the gap between latest training result and each forecast cutoff;
+- compare weights defined relative to data.Date.max() with weights defined relative to the forecast cutoff;
+- determine whether the difference is only a common likelihood multiplier and quantify how that multiplier changes the fitted solution when reg=1.0;
+- run a controlled fit comparison with all dates and rows fixed, changing only the decay reference;
+- report parameter, lambda/mu, rho and H/D/A changes for the eight fixtures;
+- decide whether the intended model specification is “age since latest observed result” or “age as of prediction time,” and document the rationale before changing code.
+
+Do not silently change the reference date as part of the 66-date correction experiment. It must be a separate one-factor experiment so the effects can be attributed correctly.
+
+### 12.4 Further fit and data checks — investigate, do not presume defects
+
+The original champion source also warrants these targeted checks:
+1. **Optimiser robustness:** fit_model() uses one deterministic starting point and L-BFGS-B with a 600-iteration limit. Record res.message, res.nit, res.fun, gradient norm and parameter stability. Repeat from several justified starting points on a diagnostic copy to test for local minima or unstable convergence. A successful status alone is not proof of a global optimum.
+2. **Regularisation sensitivity:** test whether the eight forecasts are unusually sensitive to reg=1.0, especially for teams with limited observations. This is diagnosis only; do not tune against these eight results or promote a new setting.
+3. **Team identity and season history:** verify aliases and canonical names across all seasons, including promoted/relegated teams and historical naming changes. Confirm no two distinct clubs are merged and no one club is split into multiple parameter identities.
+4. **Source completeness and result accuracy:** reconcile every training row with the pinned upstream source version; check missing, duplicated, postponed, abandoned, rescheduled and corrected-score fixtures. The parser's availability/score-status rules must be checked against the actual upstream schema and the original snapshot.
+5. **Forecast-time integrity:** independently verify that the training cutoff and data-availability assumptions match the actual time each forecast was generated. A match date alone may not prove that its result was known by the forecast timestamp.
+6. **Likelihood implementation:** independently recompute the weighted log-likelihood, Dixon–Coles tau terms, regularisation term and gradients for selected parameter vectors; compare analytic/numerical gradients and the optimiser objective.
+7. **Probability reporting:** compare full-precision market probabilities with rounded ledger values, ensure H/D/A sum to 100% before display rounding, and verify top-scoreline ordering from the untruncated score grid. The 1X2 probabilities are computed over the full distribution; the displayed score grid is truncated at 15 goals and reports omitted tail mass separately.
+8. **Model calibration and baseline:** after forensic reproduction, evaluate chronological out-of-sample log-loss, Brier score, RPS and calibration against simple league/home-advantage and market baselines on the same fixtures. Do not draw conclusions from the eight misses alone.
+
+### 12.5 Required final root-cause matrix
+
+The next report update must classify each candidate separately as **CONFIRMED DEFECT**, **NO DEFECT FOUND IN TESTED SCOPE**, **PLAUSIBLE BUT UNPROVEN**, or **NOT REPRODUCIBLE**. At minimum include:
+- 66 historical date corrections;
+- decay reference-date choice;
+- other historical data errors / source completeness;
+- team aliases and season transitions;
+- cutoff / result-availability leakage;
+- optimiser convergence / starting-point sensitivity;
+- regularisation behaviour;
+- weighted likelihood and Dixon–Coles implementation;
+- prediction and probability reporting;
+- model assumptions and ordinary match variance.
+
+For every confirmed defect, give the evidence, affected rows/fixtures, measured probability or score impact, minimal code correction and a regression test. For every unproven lead, give the exact test needed. The date defect must not be declared the sole cause unless the paired experiment and the other audits support that conclusion.
+
+**Owner instruction:** the task is to diagnose and document, not to change the frozen champion automatically. Correct the historical date handling in an isolated diagnostic branch only after preserving the original baseline. Make any production/champion change a separate proposal for owner review.
