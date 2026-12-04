@@ -393,3 +393,37 @@ The single-start optimiser and suppressed warnings are robustness/diagnostic wea
 The existing original H/D/A probabilities and actual scores are already recorded in Section 2 above. The paired corrected-date probability set should be added as a separate table by the next agent, with per-fixture deltas; do not overwrite the original values.
 
 **Current conclusion:** there is no newly confirmed Dixon–Coles equation defect from this source inspection. There are specific additional tests to run—especially decay-reference sensitivity, optimiser stability, and full team-name/data provenance. The 66-date correction remains a confirmed ingestion defect whose effect on the eight forecasts is not yet measured.
+
+
+## 14. Broader frozen-code audit — additional actionable red flags (4 December 2026)
+
+Scope: direct read of `main/alea_predictor_v2_4_1.py`, cross-checked against `docs/MODEL.md`, `FULL_AUDIT.md` and `DEV_REPORT.md`. This is a read-only audit. No model, tests, ledger or historical predictions were changed.
+
+### Findings for the next engineering agent
+
+| Priority | Finding | Direct evidence | Why it matters | Required action |
+|---|---|---|---|---|
+| **High** | The default walk-forward backtest's tuner still offers `reg=0.0` | `tune_params()` defaults to `reg_candidates=[0.0, 1.0, 3.0, 8.0]`; `walk_forward_backtest()` defaults to `tune_each_fold=True` and invokes that tuner | The project's own `FULL_AUDIT.md` and `DEV_REPORT.md` identify `reg=0` as capable of an unbounded Poisson fit for zero-scoring/conceding teams, producing extreme probabilities. Candidate failures are skipped, but a numerically successful pathological fit may still be selected. This is a backtest/tuning-path risk; it does **not** mean the scheduled champion's fixed `reg=1.0` was zero | Remove zero from the default tuning candidates in a separate candidate branch, or explicitly prove it is safe with boundedness/strength checks. Re-run the affected backtests and record how often zero was selected and its per-fold parameter extremes |
+| **High** | The bootstrap implementation contradicts the documented uncertainty method | `paired_bootstrap_ci()` draws `n` individual match indices independently with `rng.integers(0,n,size=(n_boot,n))`; `docs/MODEL.md` says ISO calendar weeks are resampled as blocks | Matches within a week are not independent. IID match resampling can understate uncertainty and make model-vs-market intervals too narrow. The reported interval claims therefore need verification | Implement a paired ISO-week cluster/block bootstrap: sample week IDs with replacement and include all paired match differences from each sampled week. Preserve pairing between model and market. Add a test where within-week outcomes are correlated and verify the block interval differs from IID |
+| **Medium** | The regularisation scale changes with the arbitrary time-weight origin | `fit_model()` uses `days=(data.Date.max()-data.Date).dt.days`, `w=exp(-xi*days)`, and adds the ridge penalty separately as `+ reg * (...)` | Moving the reference date scales all likelihood weights but leaves the penalty unchanged. That changes the effective likelihood-to-penalty ratio, not just relative recency weights. This is distinct from the 66 erroneous dates and deserves an isolated paired test | Compare current weights with weights referenced to the prediction cutoff and with weights normalised (e.g. mean weight 1); keep identical rows, xi and reg. Report parameter and forecast deltas. Do not choose a convention based on the eight results |
+| **Medium** | The code globally suppresses Python warnings | Module import executes `warnings.filterwarnings("ignore")` | Numerical, optimisation and data-conversion warnings can be hidden for the entire host process, not just ALEA | Remove global suppression; scope any unavoidable filtering narrowly. Run full suite and diagnostic fits with warnings treated as errors where practical |
+| **Medium** | The odds-time alignment is partly an assumed schedule, not verified observation timestamps | `odds_information_date()` infers early-odds dates from weekday rules; `aligned_market_backtest()` documents this as an assumption | A market comparison can leak information if the inferred odds date is later than the true collection time, or be overly conservative if earlier. The source file's clock alone does not prove collection time or timezone | Obtain source collection metadata or independently verify Football-Data's actual publication schedule. Re-run market comparison over conservative alternative information dates and label the assumption |
+| **Low / clarity** | Legacy validation function is weaker than the strict loader gate | `validate_data()` only reports a short list of basic problems and returns warnings; strict rejection is in `clean_matches()` / `assert_training_data_valid()` | A caller using the legacy helper alone could mistakenly believe data is validated | Mark it deprecated or route all public entry points through the strict gate; test that no fitting path relies on the legacy helper alone |
+
+### Important distinctions
+
+- The `reg=0` issue is a real risk in the default **backtest/tuning path**. It is not evidence that the frozen champion's scheduled fixed-`reg=1.0` forecasts were fitted with zero regularisation.
+- The bootstrap mismatch undermines confidence-interval claims until corrected/recomputed; it does not by itself show that point forecasts are wrong.
+- The decay-origin finding is a mathematical design issue to test, not a demonstrated root cause of the eight misses.
+- The global warning filter and odds timestamp assumption are engineering/research reliability concerns, not proven causes of any particular failed fixture.
+
+### Recommended handoff order
+
+1. Fix or guard the `reg=0` tuner candidate and reproduce the tuning/backtest runs.
+2. Correct the documented-vs-implemented bootstrap method and recompute market comparison intervals.
+3. Run the isolated decay-origin/normalisation experiment.
+4. Remove global warning suppression and run tests with diagnostics visible.
+5. Verify odds observation timestamps or quantify sensitivity to the assumed schedule.
+6. Add regression tests for each confirmed issue before any candidate can be considered for promotion.
+
+**Audit conclusion:** this inspection found two high-priority, source-verifiable issues in the research/backtest machinery (zero-regularisation candidate exposure and IID-vs-block bootstrap mismatch), plus several medium-priority reliability risks. It did not establish that any of these caused the eight November forecast misses. The frozen champion and historical records remain unchanged.
