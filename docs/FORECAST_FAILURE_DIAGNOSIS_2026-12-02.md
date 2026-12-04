@@ -248,3 +248,39 @@ The exact original run manifest gives the 2,770-row training hash `3768d90f115ce
 Consequently, the paired fit (original date treatment versus corrected dates) and per-fixture H/D/A probability deltas have **not** yet been run. They must be reported as unavailable until the exact 14:36 inputs can be recovered or independently reconstructed and hash-verified. Do not attribute any of the eight misses to this issue on the basis of the weight calculation alone.
 
 **Updated interim conclusion:** the historical date parser contains a confirmed defect, and its effect on the affected rows' decay weights is quantified. Its effect on the eight forecast probabilities—and whether it changed any predicted winner or materially affected log-loss—remains unmeasured. The root cause of the eight misses is therefore still open.
+
+
+## 11. Investigation handover and next tests (4 December 2026)
+
+### Plain-language summary
+
+The date issue is a real data-ingestion defect: 66 matches from the 2019–20 restart were dated one year too early by the original parser. That made their time-decay weights about 48.25% lower in total than they would have been with the corrected dates. **This does not yet tell us whether the error changed any of the eight failed forecasts.** We must not conclude that the date issue was harmless—or that it caused the misses—until the paired refit is run.
+
+If the corrected-date refit produces nearly the same probabilities for a fixture, then the date defect was probably not an important cause of that fixture's miss. We would then investigate the other possible causes below. If the probabilities move materially, we measure whether the move changes the predicted outcome, scoreline ranking, and forecast loss.
+
+### What else could have caused the misses?
+
+| Possible cause | Plain-language meaning | Test |
+|---|---|---|
+| Other data errors | A result, score, team name, home/away assignment, duplicate or missing match was wrong | Audit every training row against its source; check duplicates, aliases, scores, venue and date |
+| Incomplete or stale data | The model did not have all results available before the forecast | Rebuild the exact as-of training set and compare its rows and cutoff with the run manifest |
+| Fitting / optimisation issue | The model's parameter estimation failed, converged poorly, or was unstable | Refit from the same data and settings; record optimiser status, objective, parameters and repeatability |
+| Prediction-code issue | Correct fitted parameters were converted into probabilities incorrectly | Independently calculate each fixture's expected goals and 1X2 probabilities; compare with production output |
+| Model limitations | A goals-based model cannot know every lineup change, injury, tactical shift or random event | Compare forecasts with available pre-match information; assess calibration and performance across a larger out-of-sample sample |
+| Ordinary match variance | Even a well-calibrated model will get individual matches wrong | Check whether the actual result was plausible under the forecast probabilities; evaluate aggregate log-loss and calibration, not just wins/losses |
+
+### Required test sequence
+
+1. **Recover or reconstruct the training data.** Preserve the exact 24 November cutoff, source versions and all 2,770 rows if recoverable. If reconstructed, record its new hash and explicitly label the experiment as reconstructed.
+2. **Paired date experiment.** Fit unchanged champion v2.4.1 twice: original date treatment versus corrected 2019–20 dates. Keep all other rows, model settings, cutoff and software identical.
+3. **Eight-fixture comparison.** For every failed forecast, report original and corrected expected goals (home and away), H/D/A probabilities, top scorelines, predicted outcome and probability change in percentage points.
+4. **Data audit.** Check source scores, match dates, team aliases, duplicates, missing rows, home/away orientation and future-data leakage.
+5. **Math and code audit.** Independently recompute probabilities from fitted parameters and compare against the production predictor; test optimiser success and reproducibility.
+6. **Model evaluation.** Compare log-loss and calibration over the full available out-of-sample set. Do not tune the model against these eight misses or judge it solely by whether it guessed each winner.
+7. **Decision and regression protection.** Fix only defects supported by evidence, add regression tests, and keep the frozen champion and historical ledger unchanged until the owner approves any model change.
+
+### Reporting rule for this investigation
+
+After each test stage, append the date, exact inputs and hashes, commands or procedure, results, interpretation, unresolved limitations and next action to this report. Never mark a test as completed unless its output has actually been produced. Keep reconstructed results separate from exact historical replays.
+
+**Current status:** the date-weight calculation is complete; the paired eight-fixture probability comparison, full data audit, fixture-level prediction parity audit and aggregate model evaluation remain outstanding. No conclusion has yet been reached about the root cause of the eight misses.
