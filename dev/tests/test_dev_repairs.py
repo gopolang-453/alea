@@ -136,10 +136,32 @@ def test_shin_and_value_arithmetic():
     print("PASS Shin sums to 1 and value-engine EV is p*odds-1")
 
 
+def test_warnings_are_not_globally_suppressed():
+    """Stage 14 regression: the development candidate must not silence all warnings.
+    Numerical and optimisation problems must remain visible."""
+    import warnings
+    import inspect
+    # 1. Source-level: the module must not contain the blanket ignore line.
+    src = inspect.getsource(a)
+    if 'warnings.filterwarnings("ignore")' in src or "warnings.filterwarnings('ignore')" in src:
+        raise SystemExit(
+            "dev candidate source still contains warnings.filterwarnings('ignore'). "
+            "Stage 14 requires numerical warnings to be visible."
+        )
+    # 2. Runtime: a RuntimeWarning must be recordable (not swallowed by a blanket filter).
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        warnings.warn("stage14-test-warning", RuntimeWarning)
+    if not any(issubclass(w.category, RuntimeWarning) for w in caught):
+        raise SystemExit("RuntimeWarning was not recorded — a blanket filter is still active")
+    print("PASS warnings are not globally suppressed")
+
+
 if __name__ == "__main__":
     test_reg0_refuses_a_team_with_no_goals()
     test_alias_and_save_load()
     test_extreme_team_strength_refused()
     test_invalid_input_refused()
     test_shin_and_value_arithmetic()
+    test_warnings_are_not_globally_suppressed()
     print("ALL DEV CHECKS PASSED")
