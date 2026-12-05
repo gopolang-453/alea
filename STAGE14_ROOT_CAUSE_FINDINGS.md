@@ -2,7 +2,7 @@
 
 **Author:** Independent quantitative review (Grok)  
 **Champion under test:** `alea_predictor_v2_4_1.py` (SHA-256 `4cfc6108…f022a`)  
-**Status of this document:** Corrected after external review found two factual errors in the 4 Dec version.
+**Status of this document:** Corrected after external review found two factual errors in the 4 Dec version. Warning-visibility change in the development candidate completed 5 Dec 2026.
 
 ---
 
@@ -32,11 +32,11 @@ import warnings
 warnings.filterwarnings("ignore")
 ```
 
-The same two lines also exist in `dev/alea_predictor_dev.py`.
+The same two lines also existed in `dev/alea_predictor_dev.py` (removed 5 Dec 2026).
 
-**Corrected finding:** Both the champion and the development candidate globally suppress all Python warnings. This is a real issue: numerical problems, convergence warnings, and data problems can be silently hidden.
+**Corrected finding:** Both the champion and the development candidate globally suppressed all Python warnings. This is a real issue: numerical problems, convergence warnings, and data problems can be silently hidden.
 
-**Action:** Restore warning visibility in the development candidate (see recommended next steps). Do not change the frozen champion.
+**Action taken:** Global suppression removed from the development candidate only. Champion left frozen.
 
 ### B. Bootstrap methodology — PREVIOUS CLAIM WAS INCOMPLETE / MISLEADING
 
@@ -73,10 +73,10 @@ The two are different. The earlier report incorrectly attributed the stronger me
 - **Dev candidate already fixed this** (`dev/alea_predictor_dev.py` raises `ValueError`). Regression test exists: `dev/tests/test_dev_repairs.py::test_reg0_refuses_a_team_with_no_goals`.
 - **Action:** Never call the champion with `reg=0`. Keep registry parameters fixed at `xi=0.0018, reg=1.0`.
 
-### 3. Global warning suppression (MEDIUM — newly corrected finding)
-- Both champion and dev call `warnings.filterwarnings("ignore")` at import time.
-- This can hide convergence failures, overflow, and data problems.
-- **Action:** Remove or narrow the filter in the development candidate only.
+### 3. Global warning suppression (MEDIUM — fixed in development candidate)
+- Champion still has `warnings.filterwarnings("ignore")` (frozen, left alone).
+- Development candidate no longer has the global suppress (removed 5 Dec 2026).
+- Numerical and optimisation warnings are now visible during development.
 
 ### 4. Hyper-parameter tuning freely selects reg=0 (MEDIUM)
 - On Stage 9 development folds, `tune_params` chose `reg=0` for 794 of 1,900 predictions.
@@ -102,9 +102,7 @@ The two are different. The earlier report incorrectly attributed the stronger me
 
 1. Keep the champion completely frozen.
 2. Keep `xi=0.0018`, `reg=1.0`.
-3. In the development candidate only:
-   - Remove or severely narrow `warnings.filterwarnings("ignore")`.
-   - Confirm the existing reg=0 and strength>3 guards remain covered by `dev/tests/test_dev_repairs.py`.
+3. Development candidate now has visible warnings; continue using it for robustness experiments.
 4. Continue the prospective ledger until ≥ 300 settled, identical-information-set forecasts.
 5. Do not claim the information gap explains every single wrong prediction; it explains the systematic gap versus the market.
 
@@ -117,9 +115,30 @@ The two are different. The earlier report incorrectly attributed the stronger me
 | 66 wrong dates | Yes (leakage) | No (already fixed, small weight) | Already fixed |
 | reg=0 unbounded MLE | Yes | Partially (explains the 10⁻⁷ cases) | Guard exists in dev only |
 | Pure goals model vs market information | Yes | Yes (main remaining systematic gap) | No (needs licensed data) |
-| Global warning suppression | Yes | No | Easy — fix in dev only |
+| Global warning suppression | Yes | No | **Fixed in development candidate** |
 | Champion bootstrap is independent (not ISO-week) | Clarification | Method is valid; earlier description was wrong | Documentation only |
 | Tuning chooses reg=0 | Yes | Yes | Do not tune the champion |
 
 **Central conclusion (unchanged in substance):**  
 Fixing the dates was necessary and correct. It did not make the model competitive with Bet365. The model is information-poor and still contains a dangerous failure mode if anyone sets `reg=0`. Those remain the problems that matter. The two factual errors in the first Stage 14 report have been corrected above with code-level evidence.
+
+---
+
+## Stage 14 follow-up — warning visibility (completed 5 Dec 2026)
+
+**Change:** Removed the global `warnings.filterwarnings("ignore")` from `dev/alea_predictor_dev.py` only.
+
+**Method:** Restored the complete file from commit `bc9dbd9` (last known-good full version) and applied a one-block edit.
+
+**Diff:** Exactly the warning-suppression lines (5 lines changed). No other code, parameters, or behaviour altered.
+
+**Champion:** Untouched. SHA-256 remains `4cfc61085ae742a550944a410ec81a1b21a47cc8ab7688bde0d879c7c24f022a`.
+
+**Tests after the change:**
+```
+python dev/tests/test_dev_repairs.py
+→ ALL DEV CHECKS PASSED
+  (includes test_warnings_are_not_globally_suppressed)
+```
+
+**File size after edit:** 96 372 bytes.
