@@ -1,0 +1,943 @@
+{
+ "generated_at": "2026-12-06T18:00:00+00:00",
+ "ledger_fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
+ "champion_forecasts": 30,
+ "trial_start": "2026-11-27T00:00:00+00:00",
+ "accounting_counts": {
+  "settled": 29,
+  "awaiting_scheduled_run": 8,
+  "pending": 1
+ },
+ "accounting": [
+  {
+   "match": "arsenal v bournemouth",
+   "kickoff_best_utc": "2026-12-13T14:00:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "arsenal v manchester city",
+   "kickoff_best_utc": "2026-11-29T16:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|arsenal|manchester city",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 121.9,
+   "payload_version": 1
+  },
+  {
+   "match": "aston villa v crystal palace",
+   "kickoff_best_utc": "2026-12-05T15:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|aston villa|crystal palace",
+   "reason": "",
+   "timing": "verified",
+   "lead_hours": 85.63,
+   "payload_version": 1
+  },
+  {
+   "match": "aston villa v everton",
+   "kickoff_best_utc": "2026-12-02T20:15:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|aston villa|everton",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 124.32,
+   "payload_version": 1
+  },
+  {
+   "match": "bournemouth v brighton and hove albion",
+   "kickoff_best_utc": "2026-12-02T20:15:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|bournemouth|brighton and hove albion",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 124.32,
+   "payload_version": 1
+  },
+  {
+   "match": "bournemouth v hull city",
+   "kickoff_best_utc": "2026-12-05T15:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|bournemouth|hull city",
+   "reason": "",
+   "timing": "verified",
+   "lead_hours": 85.63,
+   "payload_version": 1
+  },
+  {
+   "match": "brentford v arsenal",
+   "kickoff_best_utc": "2026-12-02T20:15:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|brentford|arsenal",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 124.32,
+   "payload_version": 1
+  },
+  {
+   "match": "brentford v manchester city",
+   "kickoff_best_utc": "2026-12-05T20:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|brentford|manchester city",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 90.63,
+   "payload_version": 1
+  },
+  {
+   "match": "brighton and hove albion v everton",
+   "kickoff_best_utc": "2026-12-13T14:00:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "brighton and hove albion v newcastle united",
+   "kickoff_best_utc": "2026-11-29T14:05:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|brighton and hove albion|newcastle united",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 119.48,
+   "payload_version": 1
+  },
+  {
+   "match": "chelsea v crystal palace",
+   "kickoff_best_utc": "2026-12-02T19:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|chelsea|crystal palace",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 123.57,
+   "payload_version": 1
+  },
+  {
+   "match": "chelsea v liverpool",
+   "kickoff_best_utc": "2026-12-05T12:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|chelsea|liverpool",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 83.13,
+   "payload_version": 1
+  },
+  {
+   "match": "coventry city v aston villa",
+   "kickoff_best_utc": "2026-12-13T16:30:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "coventry city v ipswich town",
+   "kickoff_best_utc": "2026-12-01T20:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|coventry city|ipswich town",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 100.07,
+   "payload_version": 1
+  },
+  {
+   "match": "crystal palace v hull city",
+   "kickoff_best_utc": "2026-11-29T14:05:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|crystal palace|hull city",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 119.48,
+   "payload_version": 1
+  },
+  {
+   "match": "everton v fulham",
+   "kickoff_best_utc": "2026-12-06T14:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|everton|fulham",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 108.63,
+   "payload_version": 1
+  },
+  {
+   "match": "everton v liverpool",
+   "kickoff_best_utc": "2026-11-29T12:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|everton|liverpool",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 117.4,
+   "payload_version": 1
+  },
+  {
+   "match": "fulham v bournemouth",
+   "kickoff_best_utc": "2026-11-29T14:05:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|fulham|bournemouth",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 119.48,
+   "payload_version": 1
+  },
+  {
+   "match": "fulham v brentford",
+   "kickoff_best_utc": "2026-12-12T15:00:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "hull city v nottingham forest",
+   "kickoff_best_utc": "2026-12-02T19:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|hull city|nottingham forest",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 123.57,
+   "payload_version": 1
+  },
+  {
+   "match": "ipswich town v aston villa",
+   "kickoff_best_utc": "2026-11-28T17:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|ipswich town|aston villa",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 98.9,
+   "payload_version": 1
+  },
+  {
+   "match": "ipswich town v newcastle united",
+   "kickoff_best_utc": "2026-12-12T15:00:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "leeds united v coventry city",
+   "kickoff_best_utc": "2026-11-28T15:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|leeds united|coventry city",
+   "reason": "",
+   "timing": "verified",
+   "lead_hours": 96.4,
+   "payload_version": 1
+  },
+  {
+   "match": "leeds united v ipswich town",
+   "kickoff_best_utc": "2026-12-05T15:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|leeds united|ipswich town",
+   "reason": "",
+   "timing": "verified",
+   "lead_hours": 85.63,
+   "payload_version": 1
+  },
+  {
+   "match": "liverpool v leeds united",
+   "kickoff_best_utc": "2026-12-12T15:00:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "liverpool v sunderland",
+   "kickoff_best_utc": "2026-12-02T19:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|liverpool|sunderland",
+   "reason": "",
+   "timing": "unverified",
+   "lead_hours": null,
+   "payload_version": 1
+  },
+  {
+   "match": "manchester city v chelsea",
+   "kickoff_best_utc": "2026-12-12T17:30:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "manchester city v leeds united",
+   "kickoff_best_utc": "2026-12-02T19:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|manchester city|leeds united",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 123.57,
+   "payload_version": 1
+  },
+  {
+   "match": "manchester united v brentford",
+   "kickoff_best_utc": "2026-11-28T15:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|manchester united|brentford",
+   "reason": "",
+   "timing": "verified",
+   "lead_hours": 96.4,
+   "payload_version": 1
+  },
+  {
+   "match": "manchester united v coventry city",
+   "kickoff_best_utc": "2026-12-05T16:35:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|manchester united|coventry city",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 87.21,
+   "payload_version": 1
+  },
+  {
+   "match": "newcastle united v manchester united",
+   "kickoff_best_utc": "2026-12-02T20:15:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|newcastle united|manchester united",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 124.32,
+   "payload_version": 1
+  },
+  {
+   "match": "newcastle united v sunderland",
+   "kickoff_best_utc": "2026-12-06T14:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|newcastle united|sunderland",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 108.63,
+   "payload_version": 1
+  },
+  {
+   "match": "nottingham forest v brighton and hove albion",
+   "kickoff_best_utc": "2026-12-05T17:30:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-05|nottingham forest|brighton and hove albion",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 88.13,
+   "payload_version": 1
+  },
+  {
+   "match": "nottingham forest v chelsea",
+   "kickoff_best_utc": "2026-11-27T20:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|nottingham forest|chelsea",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 77.4,
+   "payload_version": 1
+  },
+  {
+   "match": "sunderland v nottingham forest",
+   "kickoff_best_utc": "2026-12-13T14:00:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "awaiting_scheduled_run",
+   "reason": "kickoff after this report; next scheduled run will decide"
+  },
+  {
+   "match": "sunderland v tottenham",
+   "kickoff_best_utc": "2026-11-29T14:05:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-11-28|sunderland|tottenham",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 119.48,
+   "payload_version": 1
+  },
+  {
+   "match": "tottenham v arsenal",
+   "kickoff_best_utc": "2026-12-06T16:30:00+00:00",
+   "evidence_status": "SCHEDULED",
+   "state": "pending",
+   "fixture_key": "2026-12-05|tottenham|arsenal",
+   "reason": "",
+   "timing": "unverified",
+   "lead_hours": null,
+   "payload_version": 1
+  },
+  {
+   "match": "tottenham v fulham",
+   "kickoff_best_utc": "2026-12-03T20:00:00+00:00",
+   "evidence_status": "PLAYED",
+   "state": "settled",
+   "fixture_key": "2026-12-02|tottenham|fulham",
+   "reason": "rescheduled",
+   "timing": "verified",
+   "lead_hours": 148.07,
+   "payload_version": 1
+  }
+ ],
+ "timing": {
+  "verified": 28,
+  "unverified": 2
+ },
+ "metrics": {
+  "champion": {
+   "n": 29,
+   "n_week_blocks": 2,
+   "log_loss": 1.0337556018286596,
+   "log_loss_ci95": [
+    0.9042102148198368,
+    1.1535833776254225
+   ],
+   "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+   "brier": 0.6207512873009658,
+   "brier_ci95": [
+    0.5287255350240926,
+    0.7072831957495301
+   ],
+   "rps": 0.18931604249099013,
+   "rps_ci95": [
+    0.15479504273470657,
+    0.22565026383612583
+   ],
+   "accuracy": 0.3448275862068966,
+   "accuracy_ci95": [
+    0.1724137931034483,
+    0.5172413793103449
+   ],
+   "recall": {
+    "H": 0.8181818181818182,
+    "D": 0.0,
+    "A": 0.14285714285714285
+   },
+   "outcome_counts": {
+    "H": 11,
+    "D": 11,
+    "A": 7
+   },
+   "predicted_counts": {
+    "H": 21,
+    "D": 0,
+    "A": 8
+   },
+   "ece": 0.0577071187437776,
+   "reliability": [
+    {
+     "bin": "[0.0, 0.3)",
+     "n": 45,
+     "mean_forecast": 0.24097625150274946,
+     "observed_rate": 0.24444444444444444
+    },
+    {
+     "bin": "[0.3, 0.4)",
+     "n": 22,
+     "mean_forecast": 0.351312809419658,
+     "observed_rate": 0.4090909090909091
+    },
+    {
+     "bin": "[0.4, 0.5)",
+     "n": 9,
+     "mean_forecast": 0.46023954737027595,
+     "observed_rate": 0.2222222222222222
+    },
+    {
+     "bin": "[0.5, 0.6)",
+     "n": 8,
+     "mean_forecast": 0.5460129673777303,
+     "observed_rate": 0.5
+    },
+    {
+     "bin": "[0.6, 0.7)",
+     "n": 3,
+     "mean_forecast": 0.6389757365964913,
+     "observed_rate": 1.0
+    },
+    {
+     "bin": "[0.7, 1.0)",
+     "n": 0,
+     "mean_forecast": null,
+     "observed_rate": null
+    }
+   ],
+   "by_max_probability": [
+    {
+     "max_probability": "[0.0, 0.4)",
+     "n": 9,
+     "accuracy": 0.1111111111111111,
+     "log_loss": 1.1180358959928494,
+     "mean_max_probability": 0.38337801669708194
+    },
+    {
+     "max_probability": "[0.4, 0.5)",
+     "n": 9,
+     "accuracy": 0.2222222222222222,
+     "log_loss": 1.1523112949385155,
+     "mean_max_probability": 0.46023954737027595
+    },
+    {
+     "max_probability": "[0.5, 0.6)",
+     "n": 8,
+     "accuracy": 0.5,
+     "log_loss": 1.0252515867268153,
+     "mean_max_probability": 0.5460129673777303
+    },
+    {
+     "max_probability": "[0.6, 1.0)",
+     "n": 3,
+     "accuracy": 1.0,
+     "log_loss": 0.4479250136114425,
+     "mean_max_probability": 0.6389757365964913
+    }
+   ],
+   "by_team": [
+    {
+     "team": "arsenal",
+     "n": 2,
+     "log_loss": 1.302237770280324
+    },
+    {
+     "team": "aston villa",
+     "n": 3,
+     "log_loss": 1.215010293777696
+    },
+    {
+     "team": "bournemouth",
+     "n": 3,
+     "log_loss": 1.1816261702142328
+    },
+    {
+     "team": "brentford",
+     "n": 3,
+     "log_loss": 1.2546350626206888
+    },
+    {
+     "team": "brighton and hove albion",
+     "n": 3,
+     "log_loss": 1.3294427390979313
+    },
+    {
+     "team": "chelsea",
+     "n": 3,
+     "log_loss": 0.8949177835866399
+    },
+    {
+     "team": "coventry city",
+     "n": 3,
+     "log_loss": 0.5877492122559153
+    },
+    {
+     "team": "crystal palace",
+     "n": 3,
+     "log_loss": 0.9775746983659447
+    },
+    {
+     "team": "everton",
+     "n": 3,
+     "log_loss": 1.0731518324755844
+    },
+    {
+     "team": "fulham",
+     "n": 3,
+     "log_loss": 1.176616995805425
+    },
+    {
+     "team": "hull city",
+     "n": 3,
+     "log_loss": 1.082159861936719
+    },
+    {
+     "team": "ipswich town",
+     "n": 3,
+     "log_loss": 0.8561049027265505
+    },
+    {
+     "team": "leeds united",
+     "n": 3,
+     "log_loss": 0.49240794462884235
+    },
+    {
+     "team": "liverpool",
+     "n": 3,
+     "log_loss": 0.9580752534692835
+    },
+    {
+     "team": "manchester city",
+     "n": 3,
+     "log_loss": 1.0385042506027415
+    },
+    {
+     "team": "manchester united",
+     "n": 3,
+     "log_loss": 0.78488852331034
+    },
+    {
+     "team": "newcastle united",
+     "n": 3,
+     "log_loss": 1.2429306316666944
+    },
+    {
+     "team": "nottingham forest",
+     "n": 3,
+     "log_loss": 1.1583617832443966
+    },
+    {
+     "team": "sunderland",
+     "n": 3,
+     "log_loss": 1.0349937392884752
+    },
+    {
+     "team": "tottenham",
+     "n": 2,
+     "log_loss": 1.1679471641396535
+    }
+   ],
+   "scores": {
+    "xg_mae": {
+     "n": 19,
+     "home": 0.6334736842105263,
+     "away": 0.7000526315789475,
+     "total_goals": 1.014578947368421
+    },
+    "top_scoreline": {
+     "n": 19,
+     "top1_hit_rate": 0.21052631578947367,
+     "top1_expected_rate": 0.11938794736842104,
+     "top5_hit_rate": 0.6842105263157895
+    },
+    "note": "xG and top scorelines are stored for rows recorded after Stage 13; the exact-score log-loss needs the v2 score grid (rows recorded from Stage 16 on). Values for older rows are NOT back-filled."
+   }
+  },
+  "competition": "Premier League 2026-27 (only competition)",
+  "challengers": {
+   "dc_elo_equal_average": {
+    "scores": {
+     "n": 29,
+     "n_week_blocks": 2,
+     "log_loss": 1.0640516973193634,
+     "log_loss_ci95": [
+      0.9379367760599334,
+      1.1840000958125618
+     ],
+     "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+     "brier": 0.6436998658160058,
+     "brier_ci95": [
+      0.5511488126760009,
+      0.7319122395323032
+     ],
+     "rps": 0.19856915899392735,
+     "rps_ci95": [
+      0.16260595112501453,
+      0.23605002450060197
+     ],
+     "accuracy": 0.3793103448275862,
+     "accuracy_ci95": [
+      0.20689655172413793,
+      0.5517241379310345
+     ],
+     "recall": {
+      "H": 0.8181818181818182,
+      "D": 0.0,
+      "A": 0.2857142857142857
+     },
+     "outcome_counts": {
+      "H": 11,
+      "D": 11,
+      "A": 7
+     },
+     "predicted_counts": {
+      "H": 20,
+      "D": 0,
+      "A": 9
+     }
+    },
+    "minus_champion": {
+     "n": 29,
+     "n_week_blocks": 2,
+     "log_loss": {
+      "mean": 0.030296095490703747,
+      "ci95": [
+       0.006560810878663382,
+       0.05195840090740799
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 7,
+      "b_better_fixtures": 22
+     },
+     "brier": {
+      "mean": 0.022948578515039997,
+      "ci95": [
+       0.007268442885055879,
+       0.03825831839121977
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 8,
+      "b_better_fixtures": 21
+     },
+     "rps": {
+      "mean": 0.0092531165029372,
+      "ci95": [
+       0.0016154031403333032,
+       0.016924567432241935
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 7,
+      "b_better_fixtures": 22
+     }
+    }
+   },
+   "elo_ordered_logit": {
+    "scores": {
+     "n": 29,
+     "n_week_blocks": 2,
+     "log_loss": 1.0995599892551537,
+     "log_loss_ci95": [
+      0.9627961597498845,
+      1.2293527728384248
+     ],
+     "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+     "brier": 0.6698516300011287,
+     "brier_ci95": [
+      0.5717861697383093,
+      0.7644520184271903
+     ],
+     "rps": 0.20927543971528578,
+     "rps_ci95": [
+      0.16931757859034688,
+      0.2491558956753548
+     ],
+     "accuracy": 0.3448275862068966,
+     "accuracy_ci95": [
+      0.1724137931034483,
+      0.5172413793103449
+     ],
+     "recall": {
+      "H": 0.8181818181818182,
+      "D": 0.0,
+      "A": 0.14285714285714285
+     },
+     "outcome_counts": {
+      "H": 11,
+      "D": 11,
+      "A": 7
+     },
+     "predicted_counts": {
+      "H": 21,
+      "D": 0,
+      "A": 8
+     }
+    },
+    "minus_champion": {
+     "n": 29,
+     "n_week_blocks": 2,
+     "log_loss": {
+      "mean": 0.065804387426494,
+      "ci95": [
+       0.017433993022041985,
+       0.11164080668022514
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 7,
+      "b_better_fixtures": 22
+     },
+     "brier": {
+      "mean": 0.049100342700162766,
+      "ci95": [
+       0.016592417331480525,
+       0.0808235534897657
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 7,
+      "b_better_fixtures": 22
+     },
+     "rps": {
+      "mean": 0.019959397224295634,
+      "ci95": [
+       0.004381528643840112,
+       0.03608445461038134
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 6,
+      "b_better_fixtures": 23
+     }
+    }
+   }
+  },
+  "market": {
+   "early": {
+    "scores": {
+     "n": 20,
+     "n_week_blocks": 2,
+     "log_loss": 1.0373306053290026,
+     "log_loss_ci95": [
+      0.8823087674018463,
+      1.2032063423638077
+     ],
+     "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+     "brier": 0.6273292980846333,
+     "brier_ci95": [
+      0.5148101865191037,
+      0.748475529672555
+     ],
+     "rps": 0.1988302309713064,
+     "rps_ci95": [
+      0.15273585765890815,
+      0.2530071878921823
+     ],
+     "accuracy": 0.5,
+     "accuracy_ci95": [
+      0.3,
+      0.7
+     ],
+     "recall": {
+      "H": 1.0,
+      "D": 0.0,
+      "A": 0.4
+     },
+     "outcome_counts": {
+      "H": 8,
+      "D": 7,
+      "A": 5
+     },
+     "predicted_counts": {
+      "H": 14,
+      "D": 0,
+      "A": 6
+     }
+    },
+    "champion_minus_market": {
+     "n": 20,
+     "n_week_blocks": 2,
+     "log_loss": {
+      "mean": -0.04559912820117001,
+      "ci95": [
+       -0.12749926604465966,
+       0.03267414588826529
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 11,
+      "b_better_fixtures": 9
+     },
+     "brier": {
+      "mean": -0.034863961744107635,
+      "ci95": [
+       -0.09158645964502804,
+       0.02110304018624573
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 11,
+      "b_better_fixtures": 9
+     },
+     "rps": {
+      "mean": -0.016847530882226007,
+      "ci95": [
+       -0.044958955169046105,
+       0.010175667637097851
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 13,
+      "b_better_fixtures": 7
+     }
+    },
+    "mean_overround": 0.05527143782225887
+   },
+   "closing": {
+    "scores": {
+     "n": 20,
+     "n_week_blocks": 2,
+     "log_loss": 1.0263955739676776,
+     "log_loss_ci95": [
+      0.8696021945905712,
+      1.1947750707343452
+     ],
+     "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+     "brier": 0.616502675823756,
+     "brier_ci95": [
+      0.5045739000013668,
+      0.7385289548772598
+     ],
+     "rps": 0.19266785265553782,
+     "rps_ci95": [
+      0.14812587156716653,
+      0.24534125388948183
+     ],
+     "accuracy": 0.5,
+     "accuracy_ci95": [
+      0.3,
+      0.7
+     ],
+     "recall": {
+      "H": 1.0,
+      "D": 0.0,
+      "A": 0.4
+     },
+     "outcome_counts": {
+      "H": 8,
+      "D": 7,
+      "A": 5
+     },
+     "predicted_counts": {
+      "H": 14,
+      "D": 0,
+      "A": 6
+     }
+    },
+    "champion_minus_market": {
+     "n": 20,
+     "n_week_blocks": 2,
+     "log_loss": {
+      "mean": -0.03466409683984516,
+      "ci95": [
+       -0.11166265277244034,
+       0.04323914567100401
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 11,
+      "b_better_fixtures": 9
+     },
+     "brier": {
+      "mean": -0.02403733948323024,
+      "ci95": [
+       -0.07799136276003178,
+       0.03174239461252953
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 11,
+      "b_better_fixtures": 9
+     },
+     "rps": {
+      "mean": -0.010685152566457452,
+      "ci95": [
+       -0.03725222597123319,
+       0.014891893448439707
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "a_better_fixtures": 10,
+      "b_better_fixtures": 10
+     }
+    },
+    "mean_overround": 0.05694119655049508
+   },
+   "timing_caveat": "football-data.co.uk early odds are collected on Fridays (weekend) / Tuesdays (midweek); ALEA forecasts were recorded earlier, so the market had more information. Closing odds are at kickoff. Aggregates only."
+  }
+ }
+}

@@ -10,6 +10,7 @@ Checked 24 Nov 2026 against the licence texts linked below. Licence terms change
 |---|---|---|---|---|---|---|---|---|
 | Current-season results (primary) | Wikipedia article "2026–27 Premier League", results matrix, read through the MediaWiki API | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content) | Allowed | Allowed with attribution and share-alike | Allowed via the API with a descriptive User-Agent | Required. Each run records the revision id and the oldid URL (e.g. `https://en.wikipedia.org/w/index.php?oldid=1387424026`) | Allowed | Scores only. No dates and no match IDs. Revision id and timestamp give provenance |
 | Fixtures + historical results 2019-20…2025-26 | [OpenFootball football.json](https://github.com/openfootball/football.json) | CC0 1.0 (public-domain dedication) | Allowed | Allowed | Allowed (raw GitHub files) | Not required (given anyway) | Allowed | Dates, local kickoff times and scores. No stable IDs |
+| Kickoff evidence and congestion (Stage 16) | Wikipedia club-season articles ("2026–27 Arsenal F.C. season", …; all 20 clubs), read through the MediaWiki API | [CC BY-SA 4.0](https://en.wikipedia.org/wiki/Wikipedia:Reusing_Wikipedia_content) | Allowed | Allowed with attribution and share-alike | Allowed via the API with a descriptive User-Agent | Required. Each run records every page's revision id and oldid URL under `sources.kickoff_evidence` | Allowed | Dates, kickoff times (GMT/BST, converted to UTC) and scores for PL, cup and European matches. A listed time is a schedule, not an observed kickoff (`kickoff_basis`) |
 | Optional local cross-check | [football-data.co.uk](https://football-data.co.uk/contact.php) `E0.csv` | No licence. Terms allow personal/academic use and at most 2 automated downloads a week | No | No | Limited | n/a | Local only. `--crosscheck-csv` stores its scores in the ledger, so it is refused inside GitHub Actions and must not be used on a ledger you publish | Dates, scores and odds |
 
 ### Why Wikipedia for current results
@@ -103,3 +104,9 @@ If ALEA is used commercially:
 - The football-data.co.uk cross-check must go (it is already refused inside GitHub Actions), and the odds files must also be purged from history (`docs/ODDS_DATA_HISTORY_CLEANUP.md`).
 - Fixture data should be cleared with Football DataCo.
 - A paid licensed feed (e.g. TheStatsAPI or Stats Perform) is the robust option.
+
+## Stage 16 additions
+
+- **Kickoff evidence.** See the club-season row above and `docs/PROSPECTIVE_EVALUATION.md`. Played kickoffs agree with football-data.co.uk Date/Time for 129 of 129 matches checked locally.
+- **Paper betting.** Odds used by the paper trial are personal-use data. They live only in `data/private/paper_trial.sqlite` (git-ignored). The backtest script refuses to run in GitHub Actions and publishes aggregates only.
+- **Candidate sources.** Costs, licences and a recommended order are in `docs/STAGE16_DATA_ACCESS.md`. V14 (shots) stays `blocked_licence` until a licensed shot source exists.

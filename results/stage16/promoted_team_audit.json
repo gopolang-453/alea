@@ -1,0 +1,84 @@
+{
+ "promoted": {
+  "2020-21": [
+   "fulham",
+   "leeds united",
+   "west bromwich albion"
+  ],
+  "2021-22": [
+   "brentford"
+  ],
+  "2022-23": [
+   "bournemouth",
+   "fulham",
+   "nottingham forest"
+  ],
+  "2023-24": [
+   "burnley",
+   "luton town",
+   "sheffield united"
+  ],
+  "2024-25": [
+   "ipswich town",
+   "leicester city",
+   "southampton"
+  ],
+  "2025-26": [
+   "burnley",
+   "leeds united",
+   "sunderland"
+  ],
+  "2026-27": [
+   "coventry city",
+   "hull city",
+   "ipswich town"
+  ]
+ },
+ "promoted_all": {
+  "n": 578,
+  "model_minus_market_ll": 0.020632100520441753,
+  "ci95": [
+   0.004145515962066293,
+   0.03660852190004483
+  ],
+  "ci_method": "iso_week_block (204 weeks)"
+ },
+ "promoted_first100": {
+  "n": 151,
+  "model_minus_market_ll": 0.024941946938737313,
+  "ci95": [
+   -0.014436485866314085,
+   0.0679212787667832
+  ],
+  "ci_method": "iso_week_block (62 weeks)"
+ },
+ "promoted_rest": {
+  "n": 427,
+  "model_minus_market_ll": 0.019108009632473066,
+  "ci95": [
+   0.003985933487722784,
+   0.03600521396226097
+  ],
+  "ci_method": "iso_week_block (145 weeks)"
+ },
+ "non_promoted": {
+  "n": 1702,
+  "model_minus_market_ll": 0.019021630062444447,
+  "ci95": [
+   0.012167842913400579,
+   0.026046717220580197
+  ],
+  "ci_method": "iso_week_block (212 weeks)"
+ },
+ "promoted_win_prob": {
+  "model_mean": 0.24384389280017302,
+  "market_mean": 0.22905393116029665,
+  "observed": 0.20761245674740483,
+  "first100": {
+   "model": 0.25557619364633855,
+   "market": 0.2315058157577176,
+   "observed": 0.19205298013245034,
+   "n": 151
+  }
+ }
+}

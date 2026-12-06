@@ -1,0 +1,25 @@
+{
+  "rule_id": "alea_paper_rule_v1",
+  "declared_at": "2026-12-06T18:30:00+00:00",
+  "declared_before_results": true,
+  "model": "champion alea-dc-v2.4.1 (p_home, p_draw, p_away as recorded; no recalibration)",
+  "market": "1X2 decimal odds, single bookmaker price observed at decision time (raw, not de-vigged)",
+  "expected_value": "EV = p_model * decimal_odds - 1",
+  "selection": "the outcome with the highest EV in the fixture; bet only if that EV >= min_edge",
+  "min_edge": 0.05,
+  "stake": "flat 1 unit; never varied; no loss-chasing",
+  "bets_per_fixture": 1,
+  "timing": "decision after the forecast's predicted_at and before kickoff; odds observed at or before decision time",
+  "reported_sensitivity_grid": [0.0, 0.02, 0.05, 0.10],
+  "primary_metric": "ROI per unit staked with ISO-week block-bootstrap 95% CI; CLV against closing odds",
+  "historical_backtest": {
+    "primary_sample": "all 2,280 Stage 9 champion predictions (2020-21..2025-26) joined to B365 early odds",
+    "secondary_sample": "the 380-match 2025-26 holdout",
+    "known_biases": [
+      "xi=0.0018 was selected on development seasons, so development-period bets are partly in-sample",
+      "football-data.co.uk early odds are collected Tue/Fri, usually after the information cutoff the model used (the market knows more), which is conservative for the model but not a real decision-time record",
+      "historical odds are a single bookmaker; limits, availability and stake acceptance are ignored"
+    ]
+  },
+  "real_money": "forbidden until a documented paper-trial assessment and explicit owner approval"
+}

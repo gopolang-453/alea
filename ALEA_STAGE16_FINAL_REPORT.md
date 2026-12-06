@@ -1,0 +1,129 @@
+# ALEA Stage 16 — final report
+
+Outstanding repairs, prospective validation, prediction performance and controlled betting readiness. Prepared 6 December 2026.
+
+## A. Executive summary
+
+- **The champion is unchanged.** `alea_predictor_v2_4_1.py`, SHA-256 `4cfc61085ae742a550944a410ec81a1b21a47cc8ab7688bde0d879c7c24f022a`, ξ=0.0018, shrinkage 1.0. Its decay, calibration, ratings and Dixon-Coles structure are untouched, and the shrinkage-zero guard is kept.
+- **R05 (kickoff times and reschedules) and R06 (payload) are repaired and verified locally.** The live ledger starts receiving schedule observations, reschedule events and v2 payloads at the next scheduled run (Tue 8 Dec 2026). That first live run has not happened yet.
+- **A more serious defect was found and fixed (R11).** Any run with no fixture in the forecast window (an international break, or a settle-only run) crashed after settlement. It was reproduced on main (exit 1). Two smaller robustness and reporting defects (R12, R13) were also fixed.
+- **Prospective trial:** 30 champion forecasts, 20 settled, 10 pending, none missing, none edited. The champion's log-loss of 0.992 beats both recorded challengers on identical fixtures. Its gap to the early market (−0.046) has an interval of [−0.128, +0.033], so **no superiority claim is possible**. About 920 paired fixtures are needed to detect a 0.005 difference.
+- **Betting readiness: not ready, and no real money.** The pre-declared paper rule loses at every threshold on 2,280 historical matches (ROI −0.064 [−0.154, +0.036] at the declared edge; holdout −0.101 [−0.332, +0.157]), and its de-vigged CLV is negative (−0.039). Consistent with Stage 15, the champion carries no information beyond the market. The prospective paper trial is built, but valid records need odds captured at decision time, which ALEA does not yet collect.
+- **V14 (shots) is BLOCKED** because no licensed shot source exists. It is prepared as a shadow challenger, and the code refuses to run it.
+
+## B. Integration
+
+| Item | Evidence |
+|---|---|
+| PR #7 (Stage 15 dev restoration) | Merged to main as `cb9c87a` |
+| PR #8 (Stage 15 findings) | Merged to main as `dd2bcf3` |
+| Champion fingerprint on main | `4cfc6108…f022a`, verified by `verify_champion` (it runs on every pipeline start) |
+| Full suite on `dd2bcf3` | 293 passed in 485 s |
+| Stage 16 branch | `stage16/operational-validation`; full-suite result, PR number, CI and merge commit are in the progress register below |
+| Still open | PRs #6 and #3 (drafts by earlier stages); not touched |
+
+## C. Repairs
+
+| ID | Problem | Fix | Verification | Status |
+|---|---|---|---|---|
+| R05 | Listed date at 15:00 used as kickoff; reschedules undetected | Kickoff evidence from the Wikipedia club-season articles for all 20 clubs (CC BY-SA 4.0, revision IDs recorded); append-only `schedule_observations`; `RESCHEDULED`/`POSTPONED`/`CANCELLED` events with the fixture key unchanged; gate on the earliest plausible kickoff; unverifiable timing gives a `forecast_decisions` row and no forecast; listed times are never called observed (`kickoff_basis`) | 19 tests, including postponed, rescheduled, cancelled and unchanged fixtures. Played kickoffs agree with football-data.co.uk for 129/129 matches. Of the 30 ledger forecasts, 28 were made before the verified kickoff (minimum lead 77.4 h) and 2 are unverified (Liverpool–Sunderland pages disagree; Tottenham–Arsenal moved and is not yet played); 0 violations. 24 historical reschedules will be recorded as events | Completed and verified (locally); live from 8 Dec |
+| R06 | Payload lacked xG, the score grid, odds and warnings | `payload_schema_version: 2` with every field in section 5. Market is `unavailable`, never invented. Old rows read as v1 and are not back-filled | 12 tests: v1/v2 replay and settlement, a repeat forecast cannot replace an earlier one, score grid consistent with 1X2 within truncation | Completed and verified |
+| R11 | Empty forecast window crashes the run (pandas empty-list mask) | Boolean-array masks | Regression test; reproduced on main | Fixed |
+| R12 | Club-page fetch failure aborts the run | Logged error, no stale snapshot, conservative fallback gate | Pipeline tests | Fixed |
+| R13 | Week-block CI degenerate with 2 weeks | Blocks only with ≥ 8 weeks; else IID, labelled | Unit test | Fixed |
+| R14 | Promoted teams overrated early in the season (P(win) 0.256 model, 0.232 market, 0.192 observed; n=151) | Not changed (champion frozen). Recorded as a challenger hypothesis | `results/stage16/promoted_team_audit.json` | Outstanding but actionable |
+
+Other integrity checks (section 11): promoted and missing teams use the league-average prior from the mean of exp(strength), flagged `prior_only_team`. This affects 8 of 2,280 historical rows and none of the 2026-27 ledger rows, because Coventry, Hull and Ipswich already had 2026-27 data by late November. Training cutoffs are strict, and observed and assumed timestamps are distinguished.
+
+## D. Prospective evaluation
+
+Official ledger (`prospective-ledger` 76cf1c4, fingerprint `b186a18b42d3f218`). Report: `results/stage16/trial_official_ledger.md`.
+
+| Item | Value |
+|---|---|
+| Champion forecasts recorded | 30 |
+| Settled / pending / awaiting scheduled run / missing | 20 / 10 / 8 / 0 |
+| Champion log-loss, Brier, RPS | 0.9917 [0.847, 1.133], 0.593, 0.182 |
+| Accuracy; H/D/A recall | 0.40; H 0.88, D 0.00, A 0.20 (it never predicted a draw as the most likely outcome) |
+| ECE | 0.069 |
+| xG MAE (n=10); top-1 scoreline hit | total goals 0.77; 0.30 (model expected 0.12) |
+| Exact-score log-loss | not yet available (needs settled v2 rows) |
+| Challenger `dc_elo_equal_average` minus champion | +0.027 [+0.005, +0.048] |
+| Challenger `elo_ordered_logit` minus champion | +0.057 [+0.013, +0.100] |
+| Champion minus early market (local, aggregates only) | −0.046 [−0.128, +0.033] |
+| Champion minus closing market | −0.035 [−0.112, +0.043] |
+
+All intervals are IID per match because only 2 ISO weeks exist (R13). A local preview that also settles the 5–6 Dec results (n=29; `trial_preview_settled_29.md`, not the published ledger) gives LL 1.034 [0.904, 1.154]. That is a reminder of how much one round moves these numbers.
+
+Limitations: there is a single competition, the per-team samples are 1–4 matches, and the market odds were collected after ALEA's forecasts (the market knew more). V14 has no prospective rows because it is blocked.
+
+## E. Betting readiness
+
+- **Rule.** `config/paper_trial_rule.json` (sha256 `3a13f7cf…`) was declared before results: highest EV, EV = p×odds − 1 ≥ 0.05, flat 1 unit, one bet per fixture.
+- **Infrastructure.** `stages/stage16/paper_trial.py` and `scripts/paper_trial.py` provide a private append-only store. Decisions must come after the forecast and before kickoff, using odds observed at or before the decision; the rule hash is stored, and "no bet" decisions are recorded. 10 tests.
+- **Historical backtest** (`results/stage16/paper_backtest.md`):
+
+| Sample | Bets | ROI | 95% CI | Max drawdown | CLV raw | CLV de-vigged |
+|---|---|---|---|---|---|---|
+| All 2,280 (declared 0.05) | 1,552 | −0.064 | [−0.154, +0.036] | 155.6 u | +0.014 | −0.039 |
+| Holdout 2025-26 | 250 | −0.101 | [−0.332, +0.157] | 53.9 u | +0.019 | −0.035 |
+| Grid 0 / 0.02 / 0.10 (all) | 1,937 / 1,777 / 1,202 | −0.078 / −0.083 / −0.097 | all include or lie below 0 | | | |
+
+- **Prospective ledger: 13 bets, ROI +0.146 [−0.750, +1.204], labelled INVALID.** The odds post-date the forecasts, and the sample is meaningless at this size.
+- **Biases.** ξ was tuned on the development seasons, a single bookmaker is used, and limits are ignored. The model's claimed EV (+0.25) is a winner's-curse artefact.
+- **Decision.** Not ready. **Continue the paper trial only**, with decision-time odds. Real money (about R1 per bet) needs a documented paper-trial assessment with positive de-vigged CLV over a pre-agreed sample, plus explicit owner approval. Never raise stakes to recover losses.
+
+## F. Data access
+
+See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and integration effort.
+
+- **Recommended order:** (1) The Odds API free tier for decision-time and closing odds; (2) football-data.org free tier as a second kickoff and status source; (3) a licensed shot source (football-data.org statistics add-on €15/mo, or TheStatsAPI) to unblock V14; (4) API-Football for injuries and line-ups, as research only.
+- No new source is a production input. Each must first pass chronological out-of-sample testing.
+
+## G. Remaining work
+
+**COMPLETED AND VERIFIED**
+- PR #7 and #8 merged; champion SHA verified; 293 tests on main.
+- R05 kickoff evidence, events, gate and timing verification (local).
+- R06 v2 payload.
+- R11, R12 and R13 fixed.
+- Trial accounting and metrics report.
+- Paper-trial rule, store, CLI and backtest.
+- V14 registered as blocked.
+- Promoted-team audit.
+- Data-access survey.
+- Workflow passes the club-schedule snapshot.
+
+**OUTSTANDING BUT ACTIONABLE**
+- Confirm the first live run with the Stage 16 code (Tue 8 Dec): events recorded, v2 rows, commit gate passing.
+- Start recording decision-time odds for the paper trial.
+- Add football-data.org as a second kickoff source.
+- Pre-register a promoted-team prior challenger (R14).
+- Monitor cron lateness (8–19 h observed).
+- Exact-score log-loss becomes available once v2 rows settle.
+
+**BLOCKED BY EXTERNAL DEPENDENCIES**
+- V14 in production: no licensed shot data.
+- Injuries, line-ups and xG features: no licensed source chosen; the owner must decide and pay.
+- Real-money test: needs a paper-trial assessment and owner approval.
+- Public API deployment (R09): needs a hosting decision or credentials. It is not deployed and this report does not claim otherwise.
+- Stage 14 dev-file hash (R08): unrecoverable.
+
+## H. Next action
+
+**Add decision-time odds capture (The Odds API free tier, a key stored as a GitHub secret) to the Tuesday/Friday run, writing to the private paper-trial store.** The technical reason: every remaining question (whether ALEA beats the market prospectively, and whether any bet has positive CLV) needs market prices observed at ALEA's own decision time. The football-data.co.uk prices are collected later, are personal-use only and cannot be published. Without decision-time odds the paper trial cannot produce a single valid record, however long it runs.
+
+## Progress register
+
+| # | Task | Status | Evidence |
+|---|---|---|---|
+| 1 | Merge PR #7, #8; verify SHA; full suite | Done | main `dd2bcf3`; 293 passed |
+| 2 | R05 kickoff/reschedule | Done (local) | 19 tests; 129/129 agreement |
+| 3 | R06 payload v2 | Done | 12 tests |
+| 4 | V14 shadow | Blocked (licence) | registry `blocked_licence` |
+| 5 | Trial accounting and metrics | Done | `results/stage16/trial_official_ledger.md` |
+| 6 | Paper betting | Done (backtest); prospective needs odds | 10 tests; `paper_backtest.md` |
+| 7 | Data access | Done | `docs/STAGE16_DATA_ACCESS.md` |
+| 8 | Integrity audit | Done | R11–R14 |
+| 9 | Automation | Code done; first live run pending | workflow updated; dry-run dispatch below |
+| 10 | Docs and registers | Done | repair and experiment registers |
