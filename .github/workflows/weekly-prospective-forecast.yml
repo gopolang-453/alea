@@ -15,8 +15,14 @@ name: ALEA weekly prospective forecast
 
 on:
   schedule:
-    - cron: "0 6 * * 2"   # Tuesday 06:00 UTC (midweek fixtures + weekend results)
-    - cron: "0 6 * * 5"   # Friday 06:00 UTC (weekend fixtures + midweek results)
+    # Off the top of the hour: GitHub delays top-of-hour schedules most. Runs on
+    # 27 Nov, 1 Dec and 4 Dec 2026 started 8-19 h after 06:00 UTC.
+    - cron: "23 5 * * 2"   # Tuesday 05:23 UTC (midweek fixtures + weekend results)
+    - cron: "23 5 * * 5"   # Friday 05:23 UTC (weekend fixtures + midweek results)
+    # Same-day retry. It is idempotent: existing forecasts are never recomputed
+    # or replaced, and it only covers a skipped or failed morning run.
+    - cron: "47 15 * * 2"
+    - cron: "47 15 * * 5"
   push:
     branches: ["repair/**"]
     paths: [".github/workflows/weekly-prospective-forecast.yml"]
@@ -99,13 +105,52 @@ jobs:
 
       - name: Settle results and forecast upcoming fixtures
         id: pipeline
+        env:
+          # Optional second kickoff source; without the secret the run logs it as unavailable.
+          FOOTBALL_DATA_ORG_TOKEN: ${{ secrets.FOOTBALL_DATA_ORG_TOKEN }}
         run: |
           set +e
           python scripts/run_prospective_forecast.py --fetch-wikipedia \
+            ${FOOTBALL_DATA_ORG_TOKEN:+--fetch-football-data-org} \
             --fetch-club-schedules --club-schedules-snapshot data/raw/live/wikipedia_clubs_2026-27.json \
             --ledger "$LEDGER_DIR/ledger.sqlite" --output-dir "$LEDGER_DIR" | tee pipeline_stdout.json
           code=${PIPESTATUS[0]}
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Paper trial with decision-time odds (private store, encrypted at rest)
+        id: paper
+        if: ${{ always() && steps.pipeline.outputs.exit_code == '0' }}
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          PAPER_TRIAL_KEY: ${{ secrets.PAPER_TRIAL_KEY }}
+        run: |
+          set +e
+          mkdir -p "$LEDGER_DIR/paper_trial" data/private
+          if [ -z "$ODDS_API_KEY" ] || [ -z "$PAPER_TRIAL_KEY" ]; then
+            echo "::notice::paper trial BLOCKED: ODDS_API_KEY and/or PAPER_TRIAL_KEY secret not set (owner action)"
+            echo "status=blocked" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          enc="$LEDGER_DIR/paper_trial/store.sqlite.enc"
+          crypt() { openssl enc "$@" -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:PAPER_TRIAL_KEY; }
+          if [ -f "$enc" ]; then
+            crypt -d -in "$enc" -out data/private/paper_trial.sqlite || { echo "::error::cannot decrypt the paper-trial store"; echo "status=failed" >> "$GITHUB_OUTPUT"; exit 0; }
+            cp data/private/paper_trial.sqlite "$RUNNER_TEMP/paper_before.sqlite"
+          fi
+          python scripts/paper_trial_auto.py --ledger "$LEDGER_DIR/ledger.sqlite" --store data/private/paper_trial.sqlite \
+            --report data/private/paper_trial_report.json --public-summary "$LEDGER_DIR/paper_trial/summary.json"
+          code=$?
+          if [ $code -eq 0 ] && [ -f "$RUNNER_TEMP/paper_before.sqlite" ]; then
+            python scripts/paper_trial_auto.py --ledger "$LEDGER_DIR/ledger.sqlite" --store data/private/paper_trial.sqlite \
+              --report /dev/null --verify-before "$RUNNER_TEMP/paper_before.sqlite" || code=5
+          fi
+          if [ $code -eq 0 ]; then
+            crypt -e -in data/private/paper_trial.sqlite -out "$enc.new" && mv "$enc.new" "$enc" || code=6
+          else
+            git -C "$LEDGER_DIR" checkout -- paper_trial 2>/dev/null || true   # never commit a store that failed checks
+            rm -f "$enc.new"
+          fi
+          echo "status=$([ $code -eq 0 ] && echo ok || echo failed-$code)" >> "$GITHUB_OUTPUT"
           exit 0
 
       - name: Stage 12 drill against the real ledger and service
@@ -157,7 +202,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Explicit allowlist: never `git add -A`.
-          for path in ledger.sqlite report.md evaluation.json fixtures_upcoming.json README.md runs logs stage12; do
+          for path in ledger.sqlite report.md evaluation.json fixtures_upcoming.json README.md runs logs stage12 paper_trial/store.sqlite.enc paper_trial/summary.json; do
             if [ -e "$path" ]; then git add -- "$path"; fi
           done
           if git diff --cached --name-only | grep -E '(\.tmp$|-journal$|-wal$|-shm$|pre-restore|\.env$|secret|token)'; then
@@ -200,6 +245,7 @@ jobs:
             echo "| commit to data branch | ${{ steps.commit.outcome }} |"
             echo "| Stage 12 drill | ${{ steps.drill.outputs.exit_code }} |"
             echo "| API smoke test | ${{ steps.api.outputs.exit_code }} |"
+            echo "| paper trial (odds capture) | ${{ steps.paper.outputs.status }} |"
             echo
             if [ -f "$LEDGER_DIR/report.md" ]; then cat "$LEDGER_DIR/report.md"; fi
           } >> "$GITHUB_STEP_SUMMARY"

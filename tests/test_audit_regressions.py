@@ -177,13 +177,13 @@ def test_interrupted_run_then_rerun_completes_without_duplicates(tmp_path, monke
         after = {p["fixture_key"]: p["payload_json"] for p in ledger.predictions()}
         assert all(after[k] == v for k, v in recorded.items())  # partial rows kept verbatim
         assert 0 < len(recorded) < 10 and len(after) == 10
-        assert len(ledger.challenger_predictions()) == 20
+        assert len(ledger.challenger_predictions()) == 30  # three active challengers (incl. R14) x 10 fixtures
     assert verify_append_only_update(snapshot, env["ledger"])["ok"]
     # Third run: nothing new, nothing changed.
     shutil.copy(env["ledger"], snapshot)
     assert pipeline.main(argv(env, "2026-11-10T12:10:00+00:00")) == 0
     with ProspectiveLedger(env["ledger"], create=False) as ledger:
-        assert len(ledger.challenger_predictions()) == 20
+        assert len(ledger.challenger_predictions()) == 30
     assert verify_append_only_update(snapshot, env["ledger"])["ok"]
 
 
@@ -192,6 +192,7 @@ def test_late_challengers_need_the_champions_information_set(tmp_path, monkeypat
     env = build(tmp_path)
     write_wikipedia(env, played_rounds=12, revid=999, timestamp="2026-11-02T09:00:00Z")
     monkeypatch.setattr(pipeline, "challenger_probabilities", lambda *a, **k: {})
+    monkeypatch.setattr(pipeline, "promoted_offset_probabilities", lambda *a, **k: {})
     # 3 Nov: feed ends at round 12 (31 Oct); the 14 Nov round is forecast by the champion only.
     assert pipeline.main(argv(env, "2026-11-03T12:00:00+00:00", "--init-ledger", "--horizon-days", "14")) == 0
     monkeypatch.undo()

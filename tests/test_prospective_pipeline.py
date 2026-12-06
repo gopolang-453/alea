@@ -50,8 +50,15 @@ def test_first_run_records_champion_and_challengers(first_run):
             assert extra["wikipedia_revid"] == 1000 and extra["training_matches"] > 2600
             assert datetime.fromisoformat(p["predicted_at"]) < datetime.fromisoformat(p["kickoff_at"])
         challengers = ledger.challenger_predictions()
-        assert {c["model_id"] for c in challengers} == {"elo_ordered_logit", "dc_elo_equal_average"}
-        assert len(challengers) == 20
+        assert {c["model_id"] for c in challengers} == {"elo_ordered_logit", "dc_elo_equal_average",
+                                                        "promoted_offset_d005_k10"}
+        assert len(challengers) == 30
+        champ = {p["fixture_key"]: p for p in preds}
+        for c in ledger.challenger_predictions("promoted_offset_d005_k10"):
+            r14 = json.loads(c["payload_json"])["extra"]["r14"]
+            if not r14["adjusted"]:  # inert R14 must equal the champion exactly
+                assert [c["p_home"], c["p_draw"], c["p_away"]] == pytest.approx(
+                    [champ[c["fixture_key"]][k] for k in ("p_home", "p_draw", "p_away")], abs=1e-12)
         avg = {c["fixture_key"]: c for c in ledger.challenger_predictions("dc_elo_equal_average")}
         elo = {c["fixture_key"]: c for c in ledger.challenger_predictions("elo_ordered_logit")}
         for p in preds:

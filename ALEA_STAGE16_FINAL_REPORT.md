@@ -10,6 +10,7 @@ Outstanding repairs, prospective validation, prediction performance and controll
 - **Prospective trial:** 30 champion forecasts, 20 settled, 10 pending, none missing, none edited. The champion's log-loss of 0.992 beats both recorded challengers on identical fixtures. Its gap to the early market (−0.046) has an interval of [−0.128, +0.033], so **no superiority claim is possible**. About 920 paired fixtures are needed to detect a 0.005 difference.
 - **Betting readiness: not ready, and no real money.** The pre-declared paper rule loses at every threshold on 2,280 historical matches (ROI −0.064 [−0.154, +0.036] at the declared edge; holdout −0.101 [−0.332, +0.157]), and its de-vigged CLV is negative (−0.039). Consistent with Stage 15, the champion carries no information beyond the market. The prospective paper trial is built, but valid records need odds captured at decision time, which ALEA does not yet collect.
 - **V14 (shots) is BLOCKED** because no licensed shot source exists. It is prepared as a shadow challenger, and the code refuses to run it.
+- **Continuation (same day):** R14 was pre-registered (commit `bb96234`, before any run) and accepted only as a **shadow challenger** (`promoted_offset_d005_k10`). It makes a validation gain of −0.0013 LL [−0.0022, −0.0006], n=760, and a neutral 2025-26 result of +0.0005 [−0.0005, +0.0013], n=380. Decision-time odds capture, the automated paper trial and the football-data.org second kickoff source are implemented and tested, but they are **BLOCKED on owner secrets** (`ODDS_API_KEY`, `PAPER_TRIAL_KEY`, `FOOTBALL_DATA_ORG_TOKEN`). Cron lateness was mitigated (R16) and the paper-rule declaration timing documented (R15). The suite now has 346 passing tests and 3 skips.
 
 ## B. Integration
 
@@ -33,7 +34,9 @@ Outstanding repairs, prospective validation, prediction performance and controll
 | R11 | Empty forecast window crashes the run (pandas empty-list mask) | Boolean-array masks | Regression test; reproduced on main | Fixed |
 | R12 | Club-page fetch failure aborts the run | Logged error, no stale snapshot, conservative fallback gate | Pipeline tests | Fixed |
 | R13 | Week-block CI degenerate with 2 weeks | Blocks only with ≥ 8 weeks; else IID, labelled | Unit test | Fixed |
-| R14 | Promoted teams overrated early in the season (P(win) 0.256 model, 0.232 market, 0.192 observed; n=151) | Not changed (champion frozen). Recorded as a challenger hypothesis | `results/stage16/promoted_team_audit.json` | Outstanding but actionable |
+| R14 | Promoted teams overrated early in the season (P(win) 0.256 model, 0.232 market, 0.192 observed; n=151) | Champion not changed. Pre-registered challenger (`experiments/stage16/R14_PREREGISTRATION.json`, committed `bb96234` before running): log-odds offset δ against promoted teams, decaying over K matches. Tuned on the early seasons only, selected δ=0.05, K=10 | Validation n=760: ΔLL −0.00134 [−0.0022, −0.00062]; promoted-team matches n=216: −0.0047 [−0.0078, −0.0022]; 2025-26 n=380: +0.00046 [−0.00045, +0.00133] (not better). `results/stage16/r14_promoted_offset.json`; 7 tests | **Shadow challenger only** (E16-07). Registered as active; inert in 2026-27 because promoted teams have played more than K=10 games. Not a replacement candidate |
+| R15 | Paper rule `declared_at` (18:30Z) post-dates its commit (18:01Z) and shares a commit with the backtest | Rule file left byte-identical; the historical backtest is documented as **non-blind** | Commit `c7e6399` | Documented; prospective decisions unaffected |
+| R16 | Scheduled runs started 8–19 h late (runs 46029161502, 46786592449, 47351077020) | Off-peak crons `23 5 * * 2,5` plus retries at `47 15 * * 2,5`; the pipeline is idempotent | Workflow YAML; pipeline tests | Mitigated; confirm on 8 Dec |
 
 Other integrity checks (section 11): promoted and missing teams use the league-average prior from the mean of exp(strength), flagged `prior_only_team`. This affects 8 of 2,280 historical rows and none of the 2026-27 ledger rows, because Coventry, Hull and Ipswich already had 2026-27 data by late November. Training cutoffs are strict, and observed and assumed timestamps are distinguished.
 
@@ -73,12 +76,14 @@ Limitations: there is a single competition, the per-team samples are 1–4 match
 
 - **Prospective ledger: 13 bets, ROI +0.146 [−0.750, +1.204], labelled INVALID.** The odds post-date the forecasts, and the sample is meaningless at this size.
 - **Biases.** ξ was tuned on the development seasons, a single bookmaker is used, and limits are ignored. The model's claimed EV (+0.25) is a winner's-curse artefact.
+- **Automated prospective paper trial (continuation).** `stages/stage16/odds_capture.py` (The Odds API v4; uses the provider's `last_update` timestamp, prefers Pinnacle, rejects prices dated in the future, 6 h kickoff match tolerance) and `scripts/paper_trial_auto.py` (decide → closing ≤ 90 min before kickoff → settle; append-only verification; publishes aggregates only) are wired into the workflow. The store is encrypted with AES-256-CBC/PBKDF2 (200,000 iterations) at `paper_trial/store.sqlite.enc`, because the odds are not redistributable. Without `ODDS_API_KEY` and `PAPER_TRIAL_KEY` the step exits **BLOCKED** (code 4) and records nothing. 8 tests.
 - **Decision.** Not ready. **Continue the paper trial only**, with decision-time odds. Real money (about R1 per bet) needs a documented paper-trial assessment with positive de-vigged CLV over a pre-agreed sample, plus explicit owner approval. Never raise stakes to recover losses.
 
 ## F. Data access
 
 See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and integration effort.
 
+- **Implemented (continuation):** football-data.org v4 client (`stages/stage16/footballdata_org.py`, 8 tests). It is a second independent kickoff and status source that only corroborates the Wikipedia evidence (`+fdorg_agreed` / `fdorg_single`). It refuses `lastUpdated` values later than the run time. Raw data is not written to the public ledger (free-tier terms). Activation is **BLOCKED** on the `FOOTBALL_DATA_ORG_TOKEN` secret. Without it, the run logs `football_data_org_unavailable` and continues.
 - **Recommended order:** (1) The Odds API free tier for decision-time and closing odds; (2) football-data.org free tier as a second kickoff and status source; (3) a licensed shot source (football-data.org statistics add-on €15/mo, or TheStatsAPI) to unblock V14; (4) API-Football for injuries and line-ups, as research only.
 - No new source is a production input. Each must first pass chronological out-of-sample testing.
 
@@ -95,16 +100,21 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 - Promoted-team audit.
 - Data-access survey.
 - Workflow passes the club-schedule snapshot.
+- R14 pre-registered and evaluated; registered as a shadow challenger (E16-07).
+- Odds-capture client, automated paper trial and encrypted store implemented and tested (E16-08).
+- football-data.org second-source client implemented and tested (E16-09).
+- R15 documented; R16 cron mitigation in place.
+- Full suite: 346 passed, 3 skipped (local data absent).
 
 **OUTSTANDING BUT ACTIONABLE**
 - Confirm the first live run with the Stage 16 code (Tue 8 Dec): events recorded, v2 rows, commit gate passing.
-- Start recording decision-time odds for the paper trial.
-- Add football-data.org as a second kickoff source.
-- Pre-register a promoted-team prior challenger (R14).
-- Monitor cron lateness (8–19 h observed).
+- Confirm the new crons start on time (R16) on 8 and 11 Dec.
+- Evaluate the R14 shadow from 2027-28 (inert until then).
 - Exact-score log-loss becomes available once v2 rows settle.
 
 **BLOCKED BY EXTERNAL DEPENDENCIES**
+- Decision-time odds and the prospective paper trial: the owner must add the `ODDS_API_KEY` (free tier) and `PAPER_TRIAL_KEY` (any strong passphrase) repository secrets.
+- football-data.org second kickoff source: the owner must add the `FOOTBALL_DATA_ORG_TOKEN` secret (free registration).
 - V14 in production: no licensed shot data.
 - Injuries, line-ups and xG features: no licensed source chosen; the owner must decide and pay.
 - Real-money test: needs a paper-trial assessment and owner approval.
@@ -113,7 +123,7 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 
 ## H. Next action
 
-**Add decision-time odds capture (The Odds API free tier, a key stored as a GitHub secret) to the Tuesday/Friday run, writing to the private paper-trial store.** The technical reason: every remaining question (whether ALEA beats the market prospectively, and whether any bet has positive CLV) needs market prices observed at ALEA's own decision time. The football-data.co.uk prices are collected later, are personal-use only and cannot be published. Without decision-time odds the paper trial cannot produce a single valid record, however long it runs.
+**The owner adds the three repository secrets: `ODDS_API_KEY`, `PAPER_TRIAL_KEY` and `FOOTBALL_DATA_ORG_TOKEN`.** The technical reason: the decision-time odds pipeline and second kickoff source are built, tested and wired into the scheduled workflow. Without the keys they exit BLOCKED and record nothing. Every remaining question (whether ALEA beats the market prospectively, and whether any bet has positive de-vigged CLV) needs prices observed at ALEA's own decision time. Each scheduled run without them is a fixture round of paper-trial evidence that can never be recovered retrospectively.
 
 ## Progress register
 
@@ -129,3 +139,8 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 | 8 | Integrity audit | Done | R11–R14 |
 | 9 | Automation | Verified by a dry run on main; first live run Tue 8 Dec | run 47683495960 |
 | 10 | Docs and registers | Done | repair and experiment registers |
+| 11 | R14 challenger | Shadow only (pre-registered, accepted) | E16-07; `r14_promoted_offset.json` |
+| 12 | Decision-time odds and automated paper trial | Built; BLOCKED on secrets | E16-08; 8 tests |
+| 13 | football-data.org second source | Built; BLOCKED on token | E16-09; 8 tests |
+| 14 | R15 rule timing, R16 cron lateness | Documented / mitigated | repair register |
+| 15 | Full suite after continuation | 346 passed, 3 skipped | local run |
