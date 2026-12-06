@@ -1,0 +1,23 @@
+{
+  "experiment_id": "E16-R14-promoted-offset",
+  "declared_at_note": "authoritative declaration time is the git commit that adds this file; it is committed before experiments/stage16/r14_promoted_offset.py is run",
+  "hypothesis": "The frozen champion overrates newly promoted teams early in the season (Stage 16 audit: promoted-team mean P(win) 0.256 model vs 0.192 observed in their first 100 days, n=151). A prediction-time log-rate offset that weakens the promoted team, fading out as it plays current-season matches, reduces 1X2 log-loss.",
+  "candidate": {
+    "definition": "Champion lambda/mu/rho unchanged except: for each promoted side, w = max(0, 1 - n/K) where n = that team's Premier League matches already played this season before the match date; the promoted side's own scoring rate is multiplied by exp(-delta*w) and its opponent's by exp(+delta*w). If both sides are promoted, both adjustments apply. Score grid recomputed with the champion's Dixon-Coles tau at the champion's (pair-clipped) rho; 1X2 from the grid.",
+    "grid": {"delta": [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30], "K": [10, 19, 38]},
+    "promoted_definition": "the three clubs promoted into the Premier League for that season (results/stage16/promoted_team_audit.json, derived from season membership)",
+    "champion_code_changed": false
+  },
+  "baseline": "results/stage15/variants/V00.csv (independent re-implementation of the champion Stage 9 walk-forward; matches the frozen champion to ~1e-5)",
+  "dataset": "2,280 Stage 9 walk-forward predictions 2020-21..2025-26 (OpenFootball CC0 results)",
+  "split": {
+    "tuning": ["2020-21", "2021-22", "2022-23"],
+    "validation": ["2023-24", "2024-25"],
+    "reported_not_confirmatory": ["2025-26"],
+    "confirmation": "prospective only (registry promotion rule: >=300 paired settled fixtures)"
+  },
+  "selection_rule": "choose (delta, K) minimising mean log-loss over all tuning-season matches; delta=0 (the champion) is in the grid, so 'no change' can win",
+  "acceptance_rule": "on the validation seasons, all matches: paired candidate-minus-champion log-loss mean < 0 AND ISO-week block-bootstrap (2000 samples, seed 20261206) 95% upper bound < 0 AND Brier difference mean <= 0. If accepted: register as an active shadow challenger (never the champion). If not: reject, keep as research.",
+  "contamination_disclosure": "The Stage 16 promoted-team audit inspected aggregate promoted-team calibration over all 2,280 rows, including the validation and 2025-26 seasons. No historical window is therefore untouched with respect to the direction of the effect; the validation test is weaker evidence than a clean holdout, and only prospective fixtures can confirm.",
+  "secondary_metrics": ["Brier", "RPS", "promoted-team-match subset log-loss", "promoted mean P(win) vs observed"]
+}
