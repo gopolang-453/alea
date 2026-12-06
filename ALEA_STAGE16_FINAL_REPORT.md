@@ -5,9 +5,9 @@ Outstanding repairs, prospective validation, prediction performance and controll
 ## A. Executive summary
 
 - **The champion is unchanged.** `alea_predictor_v2_4_1.py`, SHA-256 `4cfc61085ae742a550944a410ec81a1b21a47cc8ab7688bde0d879c7c24f022a`, ξ=0.0018, shrinkage 1.0. Its decay, calibration, ratings and Dixon-Coles structure are untouched, and the shrinkage-zero guard is kept.
-- **R05 (kickoff times and reschedules) and R06 (payload) are repaired.** They are verified locally and in a dry run of the workflow on main. The published ledger receives them at the next scheduled live run (Tue 8 Dec 2026), which has not happened yet.
+- **R05 (kickoff times and reschedules) and R06 (payload) are repaired.** They are verified locally, in a dry run, and in the first live run with the Stage 16 code ([run 47690248380](https://github.com/gopolang-453/alea/actions/runs/47690248380), 6 Dec 19:15 UTC). That run published `prospective-ledger` `c8db9b3`: 24 `RESCHEDULED` events, 10 forecast decisions, and 10 v2 forecasts for the 12–14 Dec round, all with verified kickoffs. All 90 earlier forecast rows and 20 outcome rows are byte-identical to `76cf1c4` (checked independently, not only by the workflow gate).
 - **A more serious defect was found and fixed (R11).** Any run with no fixture in the forecast window (an international break, or a settle-only run) crashed after settlement. It was reproduced on main (exit 1). Two smaller robustness and reporting defects (R12, R13) were also fixed.
-- **Prospective trial:** 30 champion forecasts, 20 settled, 10 pending, none missing, none edited. The champion's log-loss of 0.992 beats both recorded challengers on identical fixtures. Its gap to the early market (−0.046) has an interval of [−0.128, +0.033], so **no superiority claim is possible**. About 920 paired fixtures are needed to detect a 0.005 difference.
+- **Prospective trial (ledger `c8db9b3`):** 40 champion forecasts, 30 settled, 10 pending, none missing, none edited. The champion's log-loss is 1.045 [0.914, 1.165] (it was 0.992 on the first 20) and it beats both recorded challengers on identical fixtures. Against the early market on the 20 fixtures football-data.co.uk has published so far, the gap is −0.046 [−0.128, +0.033], so **no superiority claim is possible**. About 920 paired fixtures are needed to detect a 0.005 difference.
 - **Betting readiness: not ready, and no real money.** The pre-declared paper rule loses at every threshold on 2,280 historical matches (ROI −0.064 [−0.154, +0.036] at the declared edge; holdout −0.101 [−0.332, +0.157]), and its de-vigged CLV is negative (−0.039). Consistent with Stage 15, the champion carries no information beyond the market. The prospective paper trial is built, but valid records need odds captured at decision time, which ALEA does not yet collect.
 - **V14 (shots) is BLOCKED** because no licensed shot source exists. It is prepared as a shadow challenger, and the code refuses to run it.
 - **Continuation (same day):** R14 was pre-registered (commit `bb96234`, before any run) and accepted only as a **shadow challenger** (`promoted_offset_d005_k10`). It makes a validation gain of −0.0013 LL [−0.0022, −0.0006], n=760, and a neutral 2025-26 result of +0.0005 [−0.0005, +0.0013], n=380. Decision-time odds capture, the automated paper trial and the football-data.org second kickoff source are implemented and tested, but they are **BLOCKED on owner secrets** (`ODDS_API_KEY`, `PAPER_TRIAL_KEY`, `FOOTBALL_DATA_ORG_TOKEN`). Cron lateness was mitigated (R16) and the paper-rule declaration timing documented (R15). The suite now has 346 passing tests and 3 skips.
@@ -23,13 +23,14 @@ Outstanding repairs, prospective validation, prediction performance and controll
 | Stage 16 PR | [#9](https://github.com/gopolang-453/alea/pull/9), merged as `7a112aa`; CI `tests` and `api-container` green ([run 47682733362](https://github.com/gopolang-453/alea/actions/runs/47682733362)); 334 tests pass locally |
 | Champion on main after merge | SHA-256 `4cfc6108…f022a`, unchanged |
 | End-to-end dry run on main | [Run 47683495960](https://github.com/gopolang-453/alea/actions/runs/47683495960) (`dry_run=true`) succeeded. It fetched all 20 club pages, recorded 1,027 schedule observations and 24 `RESCHEDULED` events, settled 9 results, made 10 v2 forecasts with 10 decision records, and gave timing verification of 28 verified, 2 unverified and 0 violations. The commit gate passed with every pre-existing row preserved, and the commit was skipped as designed. The published `prospective-ledger` is still `76cf1c4`. |
+| First live run, Stage 16 code | [Run 47690248380](https://github.com/gopolang-453/alea/actions/runs/47690248380) (manual dispatch, `dry_run=false`) succeeded. It published `prospective-ledger` `c8db9b3` with ledger fingerprint `8505ed7b…`. Rows went from 30 to 40 predictions, 60 to 90 challenger predictions, 20 to 30 outcomes, 0 to 24 fixture events, 0 to 10 forecast decisions and 0 to 1 data-quality warning (Liverpool–Sunderland club pages disagree on 19:30 vs 20:00; football-data.co.uk later shows 19:30, the earlier time the gate used). An independent comparison with `76cf1c4` found every earlier row preserved exactly. All 10 v2 rows have `payload_schema_version: 2`, champion SHA `4cfc6108…`, market `available: false`, and score grids that match the 1X2 probabilities within 2.3e-9. Each was predicted before its kickoff. The recovery drill passed 17/17 checks; its "file is not a database" log lines are its intentional corruption tests |
 | Still open | PRs #6 and #3 (drafts by earlier stages); not touched |
 
 ## C. Repairs
 
 | ID | Problem | Fix | Verification | Status |
 |---|---|---|---|---|
-| R05 | Listed date at 15:00 used as kickoff; reschedules undetected | Kickoff evidence from the Wikipedia club-season articles for all 20 clubs (CC BY-SA 4.0, revision IDs recorded); append-only `schedule_observations`; `RESCHEDULED`/`POSTPONED`/`CANCELLED` events with the fixture key unchanged; gate on the earliest plausible kickoff; unverifiable timing gives a `forecast_decisions` row and no forecast; listed times are never called observed (`kickoff_basis`) | 19 tests, including postponed, rescheduled, cancelled and unchanged fixtures. Played kickoffs agree with football-data.co.uk for 129/129 matches. Of the 30 ledger forecasts, 28 were made before the verified kickoff (minimum lead 77.4 h) and 2 are unverified (Liverpool–Sunderland pages disagree; Tottenham–Arsenal moved and is not yet played); 0 violations. 24 historical reschedules will be recorded as events | Completed and verified (locally); live from 8 Dec |
+| R05 | Listed date at 15:00 used as kickoff; reschedules undetected | Kickoff evidence from the Wikipedia club-season articles for all 20 clubs (CC BY-SA 4.0, revision IDs recorded); append-only `schedule_observations`; `RESCHEDULED`/`POSTPONED`/`CANCELLED` events with the fixture key unchanged; gate on the earliest plausible kickoff; unverifiable timing gives a `forecast_decisions` row and no forecast; listed times are never called observed (`kickoff_basis`) | 19 tests, including postponed, rescheduled, cancelled and unchanged fixtures. Played kickoffs agree with football-data.co.uk for 129/129 matches. The 12–14 Dec round is gated on the earliest plausible kickoff (the 12 Dec listing) while storing the club-page kickoff (for example, Hull–Tottenham on 14 Dec at 20:00 UTC). Of the 30 ledger forecasts, 28 were made before the verified kickoff (minimum lead 77.4 h) and 2 are unverified (Liverpool–Sunderland pages disagree; Tottenham–Arsenal moved and is not yet played); 0 violations. 24 historical reschedules will be recorded as events | Completed and verified (locally); live from 8 Dec |
 | R06 | Payload lacked xG, the score grid, odds and warnings | `payload_schema_version: 2` with every field in section 5. Market is `unavailable`, never invented. Old rows read as v1 and are not back-filled | 12 tests: v1/v2 replay and settlement, a repeat forecast cannot replace an earlier one, score grid consistent with 1X2 within truncation | Completed and verified |
 | R11 | Empty forecast window crashes the run (pandas empty-list mask) | Boolean-array masks | Regression test; reproduced on main | Fixed |
 | R12 | Club-page fetch failure aborts the run | Logged error, no stale snapshot, conservative fallback gate | Pipeline tests | Fixed |
@@ -42,21 +43,25 @@ Other integrity checks (section 11): promoted and missing teams use the league-a
 
 ## D. Prospective evaluation
 
-Official ledger (`prospective-ledger` 76cf1c4, fingerprint `b186a18b42d3f218`). Report: `results/stage16/trial_official_ledger.md`.
+Official ledger (`prospective-ledger` c8db9b3, fingerprint `8505ed7b582d48a2`). Report: `results/stage16/trial_official_ledger_c8db9b3.md`. The earlier 20-fixture report (`trial_official_ledger.md`, ledger 76cf1c4) is kept unchanged.
 
 | Item | Value |
 |---|---|
-| Champion forecasts recorded | 30 |
-| Settled / pending / awaiting scheduled run / missing | 20 / 10 / 8 / 0 |
-| Champion log-loss, Brier, RPS | 0.9917 [0.847, 1.133], 0.593, 0.182 |
-| Accuracy; H/D/A recall | 0.40; H 0.88, D 0.00, A 0.20 (it never predicted a draw as the most likely outcome) |
-| ECE | 0.069 |
-| xG MAE (n=10); top-1 scoreline hit | total goals 0.77; 0.30 (model expected 0.12) |
-| Exact-score log-loss | not yet available (needs settled v2 rows) |
-| Challenger `dc_elo_equal_average` minus champion | +0.027 [+0.005, +0.048] |
-| Challenger `elo_ordered_logit` minus champion | +0.057 [+0.013, +0.100] |
-| Champion minus early market (local, aggregates only) | −0.046 [−0.128, +0.033] |
-| Champion minus closing market | −0.035 [−0.112, +0.043] |
+| Champion forecasts recorded | 40 |
+| Settled / pending / missing | 30 / 10 / 0 |
+| Champion log-loss, Brier, RPS | 1.0452 [0.914, 1.165], 0.630 [0.536, 0.716], 0.189 [0.156, 0.225] |
+| Accuracy; H/D/A recall | 0.333 [0.167, 0.500]; H 0.82, D 0.00, A 0.14 (12 of the 30 were draws; the model never made a draw its most likely outcome) |
+| ECE | 0.068 |
+| xG MAE (n=20); top-1 scoreline hit | total goals 0.99; 0.25 (model expected 0.12); top-5 hit 0.70 |
+| Exact-score log-loss | not yet available (first v2 rows settle 12–14 Dec) |
+| Challenger `dc_elo_equal_average` minus champion | +0.034 [+0.011, +0.056] |
+| Challenger `elo_ordered_logit` minus champion | +0.074 [+0.026, +0.122] |
+| Challenger R14 shadow | first rows recorded for 12–14 Dec; none settled yet |
+| Champion minus early market (n=20, aggregates only) | −0.046 [−0.128, +0.033] |
+| Champion minus closing market (n=20) | −0.035 [−0.112, +0.043] |
+| Timing | 29 verified, 11 unverified (10 not yet played, plus Liverpool–Sunderland), 0 violations |
+
+The market rows cover 20 fixtures because football-data.co.uk had not yet published the 5–6 Dec round when this report was generated. The comparison is still made on identical fixtures.
 
 All intervals are IID per match because only 2 ISO weeks exist (R13). A local preview that also settles the 5–6 Dec results (n=29; `trial_preview_settled_29.md`, not the published ledger) gives LL 1.034 [0.904, 1.154]. That is a reminder of how much one round moves these numbers.
 
@@ -106,8 +111,10 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 - R15 documented; R16 cron mitigation in place.
 - Full suite: 346 passed, 3 skipped (local data absent).
 
+- First live run with the Stage 16 code (run 47690248380, ledger c8db9b3): events, v2 rows and commit gate verified, and earlier rows independently confirmed byte-identical.
+
 **OUTSTANDING BUT ACTIONABLE**
-- Confirm the first live run with the Stage 16 code (Tue 8 Dec): events recorded, v2 rows, commit gate passing.
+- Re-run the market comparison once football-data.co.uk publishes the 5–6 Dec round (n 20 → 30).
 - Confirm the new crons start on time (R16) on 8 and 11 Dec.
 - Evaluate the R14 shadow from 2027-28 (inert until then).
 - Exact-score log-loss becomes available once v2 rows settle.
@@ -137,7 +144,7 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 | 6 | Paper betting | Done (backtest); prospective needs odds | 10 tests; `paper_backtest.md` |
 | 7 | Data access | Done | `docs/STAGE16_DATA_ACCESS.md` |
 | 8 | Integrity audit | Done | R11–R14 |
-| 9 | Automation | Verified by a dry run on main; first live run Tue 8 Dec | run 47683495960 |
+| 9 | Automation | Live run verified; cron punctuality to confirm 8 and 11 Dec | runs 47683495960 (dry), 47690248380 (live) |
 | 10 | Docs and registers | Done | repair and experiment registers |
 | 11 | R14 challenger | Shadow only (pre-registered, accepted) | E16-07; `r14_promoted_offset.json` |
 | 12 | Decision-time odds and automated paper trial | Built; BLOCKED on secrets | E16-08; 8 tests |
