@@ -62,6 +62,8 @@ from stages.stage9.prospective_ledger import LedgerError, ProspectiveLedger, mat
 from stages.stage16 import fixture_timing as timing  # noqa: E402
 from stages.stage16.club_schedules import fetch_club_snapshots, load_club_snapshots  # noqa: E402
 from stages.stage16.payload import challenger_payload_v2, champion_payload_v2  # noqa: E402
+from stages.stage16 import promoted_offset as R14  # noqa: E402
+from stages.stage16 import footballdata_org as FDORG  # noqa: E402
 
 HISTORICAL_SEASONS = ["2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 CURRENT_SEASON = "2026-27"
@@ -262,6 +264,31 @@ def challenger_probabilities(training: pd.DataFrame, window: pd.DataFrame, now: 
             "_elo_diff": feats.elo_diff.to_numpy()}
 
 
+def promoted_offset_probabilities(model, params, training: pd.DataFrame, fixtures: pd.DataFrame,
+                                  window: pd.DataFrame, now: datetime, champion_p: np.ndarray) -> dict:
+    """R14 shadow challenger (stages/stage16/promoted_offset.py). Uses the champion's
+    own fitted rates and rho; equals the champion whenever no promoted side has
+    played fewer than K matches this season."""
+    canon = model._team_name
+    promoted = R14.promoted_teams(training, list(fixtures.home) + list(fixtures.away), now, canon)
+    out, meta = np.zeros((len(window), 3)), []
+    for i, row in enumerate(window.itertuples()):
+        mh, ma = canon(row.home), canon(row.away)
+        pred = model.predict(params, mh, ma, allow_new_teams=True)
+        nh, na = R14.matches_played(training, mh, now, canon), R14.matches_played(training, ma, now, canon)
+        wh, wa = R14.weight(mh in promoted, nh), R14.weight(ma in promoted, na)
+        r = R14.challenger_1x2(model.exact_markets, float(pred["lambda_home"]), float(pred["lambda_away"]),
+                               float(params["rho"]), wh, wa, champion_p[i])
+        out[i] = r["p"]
+        meta.append({"r14": {"promoted_home": mh in promoted, "promoted_away": ma in promoted,
+                             "home_matches_played": nh, "away_matches_played": na,
+                             "w_home": wh, "w_away": wa, "adjusted": r["adjusted"],
+                             "expected_goals_home": r["expected_goals_home"],
+                             "expected_goals_away": r["expected_goals_away"],
+                             "delta": R14.DELTA, "K": R14.K}})
+    return {R14.MODEL_ID: out, f"_{R14.MODEL_ID}_meta": meta}
+
+
 # --------------------------------------------------------------------- main
 def _code_sha():
     try:
@@ -348,6 +375,10 @@ def main(argv=None) -> int:
                         help="download the latest revision to --wikipedia-snapshot first")
     parser.add_argument("--club-schedules-snapshot", default=None,
                         help="Wikipedia club-season articles snapshot (kickoff evidence, CC BY-SA 4.0)")
+    parser.add_argument("--fetch-football-data-org", action="store_true",
+                        help="add football-data.org (FOOTBALL_DATA_ORG_TOKEN) as a second kickoff/status source")
+    parser.add_argument("--football-data-org-json", default=None,
+                        help="saved football-data.org response (tests/offline) instead of fetching")
     parser.add_argument("--fetch-club-schedules", action="store_true",
                         help="download the latest club-season article revisions first")
     parser.add_argument("--require-kickoff-source", action="store_true",
@@ -505,6 +536,19 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
                          f"no club-schedule snapshot at {args.club_schedules_snapshot}; forecasts fall back to "
                          "the listing-window assumption", run_id=stamp, at=now)
     evidence, ev_warnings = timing.build_evidence(fixtures, club_pages, now=now, placeholder_times=placeholder)
+    if args.fetch_football_data_org or args.football_data_org_json:
+        try:
+            fd_doc = (json.loads(Path(args.football_data_org_json).read_text(encoding="utf-8"))
+                      if args.football_data_org_json else FDORG.fetch(int(CURRENT_SEASON[:4])))
+        except (FDORG.FootballDataOrgError, OSError, ValueError) as exc:
+            ledger.log_issue("warning", "football_data_org_unavailable", str(exc)[:300], run_id=stamp, at=now)
+            run["sources"]["football_data_org"] = {"status": "unavailable", "reason": str(exc)[:300]}
+        else:
+            ev_warnings += FDORG.add_claims(evidence, fd_doc, now=now)
+            run["sources"]["football_data_org"] = {
+                "status": "used", "matches": len(fd_doc.get("matches", [])),
+                "attribution": "Football data provided by the Football-Data.org API",
+                "terms": "free tier, non-commercial; raw data not stored in the public ledger"}
     for w in ev_warnings:
         ledger.log_issue("warning", "kickoff_evidence_warning", w, run_id=stamp, at=now)
 
@@ -654,6 +698,8 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
             if np.max(np.abs(np.asarray(detail[i].pop("p_1x2")) - champ_p[i])) > 1e-6:
                 raise GateError(f"{key}: champion predict() and outcome probabilities disagree; refusing to record")
     challengers = challenger_probabilities(training, window, now, champ_p) if len(window) else {}
+    if len(window):
+        challengers.update(promoted_offset_probabilities(model, params, training, fixtures, window, now, champ_p))
     # Only active challengers record forecasts. A challenger registered with a
     # blocked status (e.g. V14, licence not obtained) is never recorded.
     registered = {c["model_id"]: c for c in registry.get("challengers", [])
@@ -727,7 +773,8 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
                 model_id=model_id, fixture_key=ledger_key, predicted_at=now, kickoff_at=kickoff,
                 p_home=q[0], p_draw=q[1], p_away=q[2], model_version=registered[model_id]["model_version"],
                 code_sha=run["code_sha"], data_snapshot_hash=data_hash,
-                extra={"elo_diff": float(challengers["_elo_diff"][i]),
+                extra={**({"elo_diff": float(challengers["_elo_diff"][i])} if "_elo_diff" in challengers else {}),
+                       **(challengers.get(f"_{model_id}_meta") or [{}] * (i + 1))[i],
                        "training_matches": int(len(training)), **provenance,
                        **challenger_payload_v2(registered[model_id], training_matches=len(training),
                                                training_sha256=data_hash, training_cutoff=as_of.date().isoformat(),

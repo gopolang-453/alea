@@ -27,6 +27,22 @@
       "registered_at": "2026-11-24",
       "definition": "0.5 * champion probabilities + 0.5 * elo_ordered_logit probabilities. Identical to the Stage 9 candidate 'dc_elo_equal_average'.",
       "reason": "only Stage 9 challenger whose holdout CI included an improvement: log-loss diff -0.0030 [-0.0108, +0.0048] on 380 matches (inconclusive)"
+    },
+    {
+      "model_id": "promoted_offset_d005_k10",
+      "model_version": "stage16-r14-promoted-offset-d0.05-k10-v1",
+      "registered_at": "2026-12-06",
+      "status": "active",
+      "role": "shadow challenger only; can never replace the champion without a separate owner decision",
+      "definition": "champion lambda/mu/rho; promoted side's rate x exp(-0.05*w), opponent's x exp(+0.05*w), w = max(0, 1 - n/10), n = promoted side's league matches already played this season; 1X2 from the frozen champion's exact_markets (read-only). Equals the champion when w = 0.",
+      "parameters": {
+        "delta": 0.05,
+        "K": 10
+      },
+      "preregistration": "experiments/stage16/R14_PREREGISTRATION.json",
+      "evidence": "results/stage16/r14_promoted_offset.json",
+      "reason": "E16-R14 passed its pre-declared validation rule (2023-24..2024-25: log-loss diff -0.0013 [-0.0022, -0.0006], n=760) but not 2025-26 (+0.0005 [-0.0005, +0.0013]); all historical windows were seen by the promoted-team audit, so only prospective fixtures can confirm",
+      "note": "inert for the rest of 2026-27 (every promoted club has played >= 10 matches)"
     }
   ],
   "promotion_rule": {

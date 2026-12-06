@@ -78,7 +78,8 @@ def test_upcoming_predictions(env):
         assert "challengers" not in p
     status, body, _ = call(_app(env), "/v1/predictions/upcoming", "include_challengers=true")
     assert {c["model_id"] for c in body["predictions"][0]["challengers"]} == {"elo_ordered_logit",
-                                                                              "dc_elo_equal_average"}
+                                                                              "dc_elo_equal_average",
+                                                                              "promoted_offset_d005_k10"}
     # After kickoff the fixtures are no longer "upcoming".
     status, body, _ = call(_app(env, now=RUN_AT + timedelta(days=5)), "/v1/predictions/upcoming")
     assert body["count"] == 0
@@ -90,7 +91,7 @@ def test_history_and_single_fixture(env):
     item = body["predictions"][0]
     assert item["status"] == "pending"
     status, one, _ = call(_app(env), "/v1/predictions/" + quote(item["fixture_key"], safe=""))
-    assert status == 200 and one["fixture_key"] == item["fixture_key"] and len(one["challengers"]) == 2
+    assert status == 200 and one["fixture_key"] == item["fixture_key"] and len(one["challengers"]) == 3
     status, body, _ = call(_app(env), "/v1/predictions/history", "status=pending&limit=3&offset=2")
     assert body["total"] == 10 and len(body["predictions"]) == 3
 
@@ -225,6 +226,7 @@ def test_requests_never_modify_the_ledger_or_trigger_fitting(env, monkeypatch):
 
     monkeypatch.setattr(pipeline, "build_training", forbidden)
     monkeypatch.setattr(pipeline, "challenger_probabilities", forbidden)
+    monkeypatch.setattr(pipeline, "promoted_offset_probabilities", forbidden)
     app = _app(env)
     for method in ("GET", "HEAD", "POST", "PUT", "DELETE", "PATCH"):
         for path in ("/health", "/v1/status", "/v1/predictions/upcoming", "/v1/predictions/history",

@@ -24,6 +24,7 @@ from stages.stage1.live_sources import LONDON
 from stages.stage16.club_schedules import SOURCE as WIKI_SOURCE, ClubPage, league_boxes
 
 OPENFOOTBALL_SOURCE = "openfootball"
+FDORG_SOURCE = "football-data.org"
 # When no club page gives a time, the earliest plausible kickoff of a match
 # listed on London date D is D-1 at 18:00 London (a Friday-night or
 # Monday-to-Tuesday move). Observed 2026-27 moves: up to 19 h earlier (Sat
@@ -48,6 +49,7 @@ class PageClaim:
     status: str
     kickoff_basis: str
     score: Optional[Tuple[int, int]]
+    source: str = WIKI_SOURCE   # "football-data.org" claims come from stages/stage16/footballdata_org.py
 
 
 @dataclass
@@ -105,6 +107,11 @@ class KickoffEvidence:
                 basis = "wikipedia_club_agreed" if self.kickoff_agreed else "wikipedia_club_disagree"
             else:
                 basis = "wikipedia_club_single"
+            sources = {c.source for c in self.timed_claims}
+            if sources == {FDORG_SOURCE}:
+                basis = "fdorg_single"
+            elif FDORG_SOURCE in sources and self.kickoff_agreed:
+                basis += "+fdorg_agreed"
             if self.listing_kickoff_utc is not None and self.listing_kickoff_utc < src:
                 basis += "+listing_earlier"
             return min(candidates), basis
@@ -120,9 +127,11 @@ class KickoffEvidence:
         return {
             "listing": {"source": OPENFOOTBALL_SOURCE, "kickoff_utc": _iso(self.listing_kickoff_utc),
                         "kickoff_basis": self.listing_basis},
-            "club_pages": [{"source": WIKI_SOURCE, "title": c.title, "revid": c.revid,
+            "club_pages": [{"source": c.source, "title": c.title, "revid": c.revid,
                             "revision_timestamp": c.revision_timestamp, "kickoff_utc": _iso(c.kickoff_utc),
-                            "kickoff_basis": c.kickoff_basis, "status": c.status} for c in self.claims],
+                            "kickoff_basis": c.kickoff_basis, "status": c.status} for c in self.claims
+                           if c.source != FDORG_SOURCE],
+            "independent_sources": sorted({c.source for c in self.claims if c.source == FDORG_SOURCE}),
             "earliest_plausible_kickoff_utc": _iso(earliest),
             "timing_basis": basis,
             "status": self.status,
@@ -227,8 +236,10 @@ def record_observations(ledger, season: str, evidence: Dict[Tuple[str, str], Kic
             match_id=mid, observed_at=now, source=OPENFOOTBALL_SOURCE, kickoff_utc=ev.listing_kickoff_utc,
             kickoff_basis=ev.listing_basis, status="SCHEDULED", run_id=run_id)
         for c in ev.claims:
+            if c.source == FDORG_SOURCE:
+                continue  # football-data.org terms: no redistribution; it only gates (basis label shows it)
             added += ledger.record_schedule_observation(
-                match_id=mid, observed_at=now, source=WIKI_SOURCE, source_detail=c.title,
+                match_id=mid, observed_at=now, source=c.source, source_detail=c.title,
                 source_ref=str(c.revid), kickoff_utc=c.kickoff_utc, kickoff_basis=c.kickoff_basis,
                 status=c.status, run_id=run_id)
     return added

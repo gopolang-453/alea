@@ -106,6 +106,31 @@ Each record gives the hypothesis, the change and the decision. Results are in th
 
 **E16-06 — promoted-team audit.** See R14. Decision: no change; candidate challenger hypothesis recorded.
 
+**E16-07 — R14 promoted-team offset (pre-registered).** Pre-registration `experiments/stage16/R14_PREREGISTRATION.json` was committed (bb96234, 18:34:54Z) and pushed before `experiments/stage16/r14_promoted_offset.py` was first run.
+- Hypothesis: the champion overrates newly promoted teams early in the season.
+- Candidate: the promoted side's rate is multiplied by exp(−δw) and its opponent's by exp(+δw), with w = max(0, 1 − n/K). The champion's rates and ρ are otherwise unchanged.
+- Grid: δ ∈ {0…0.30}, K ∈ {10, 19, 38}.
+- Split: tuning 2020-21…2022-23; validation 2023-24…2024-25; 2025-26 reported but not confirmatory.
+- Selected (tuning): δ = 0.05, K = 10. The tuning gain was only −0.00004.
+- Validation (n = 760): ΔLL −0.0013 [−0.0022, −0.0006], ΔBrier −0.0009. The pre-declared rule is met. Promoted-team matches (n = 216): −0.0047 [−0.0078, −0.0022].
+- 2025-26 (n = 380): +0.0005 [−0.0005, +0.0013]. Not confirmatory, and the wrong direction.
+- Contamination: the Stage 16 audit had already seen the aggregate effect on every window.
+- **Decision: ACCEPT as a shadow challenger only** (`promoted_offset_d005_k10`). The champion is unchanged. The challenger is inert for the rest of 2026-27, because every promoted club has played ≥ 10 matches, so prospective evidence only starts in August 2027. At this effect size (~0.001 LL), confirmation needs thousands of paired fixtures. That is likely years, so this is a low-value challenger, kept because it costs nothing. Evidence: `results/stage16/r14_promoted_offset.json`.
+
+**E16-08 — decision-time odds capture (infrastructure, not a model change).**
+- Source: The Odds API v4, h2h market, regions uk and eu (2 credits per call).
+- Timestamps: `observed_at` is the provider's `last_update`. Prices without a timestamp, or with one after the fetch, are dropped. A provider kickoff that disagrees with the ledger by more than 6 h is not matched.
+- Decision: taken at run time, after the forecast and before kickoff, under rule `alea_paper_rule_v1`.
+- Closing prices: only those observed ≤ 90 min before kickoff are kept (best effort, given the scheduler's lateness).
+- Storage: the store is AES-256 encrypted on the data branch and checked append-only before every commit. Only aggregates are published.
+- Status: **BLOCKED on the owner adding the `ODDS_API_KEY` and `PAPER_TRIAL_KEY` secrets.** 8 tests.
+
+**E16-09 — football-data.org second kickoff source (R05).**
+- Its claims join the Wikipedia claims, and the gate takes the earliest time from any source.
+- Disagreement gives the `wikipedia_club_disagree` warning and blocks the event. POSTPONED or CANCELLED blocks the forecast. A played kickoff is "of record" only if every source agrees.
+- Records updated after the run time are refused. Raw data is not written to the public ledger (the provider's terms); only the basis label `+fdorg_agreed` is stored.
+- Status: **BLOCKED on the owner adding `FOOTBALL_DATA_ORG_TOKEN`** (free registration). 8 tests.
+
 ## Limitations of the holdout
 
 The 2025-26 holdout was already the Stage 9 reporting window. In Stage 15 its numbers were printed next to the development numbers for every variant, so it cannot be treated as a pristine test for V14. The only genuinely untouched window is 2026-27 (E15-19, n=130) together with the prospective ledger. That is why V14 is not promoted.

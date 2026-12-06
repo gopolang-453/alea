@@ -12,7 +12,15 @@ sha256sum -c SHA256SUMS.txt              # frozen champion and baselines must be
 
 ## Configuration
 
-ALEA needs **no API keys or credentials**. Every source it uses is public and licensed (see `docs/DATA_SOURCES_AND_LICENSING.md`). If a keyed source is ever added, read the key from an environment variable or a GitHub Actions secret, never from source or logs. `scripts/security_check.py` fails CI on high-confidence secret patterns.
+The core forecast pipeline needs **no API keys or credentials**. Every source it uses is public and licensed (see `docs/DATA_SOURCES_AND_LICENSING.md`). Three optional Stage 16 components need repository secrets. Each is skipped and labelled BLOCKED or unavailable when its secret is absent:
+
+| Secret | Used by | Effect if absent |
+|---|---|---|
+| `ODDS_API_KEY` | decision-time and closing odds (`stages/stage16/odds_capture.py`) | paper step BLOCKED (exit 4), nothing recorded |
+| `PAPER_TRIAL_KEY` | encryption passphrase for `paper_trial/store.sqlite.enc` | paper step BLOCKED |
+| `FOOTBALL_DATA_ORG_TOKEN` | second kickoff/status source (`stages/stage16/footballdata_org.py`) | `football_data_org_unavailable` warning; Wikipedia evidence only |
+
+When a keyed source is added, read the key from an environment variable or a GitHub Actions secret, never from source or logs. `scripts/security_check.py` fails CI on high-confidence secret patterns.
 
 | Setting | Where | Default |
 |---|---|---|

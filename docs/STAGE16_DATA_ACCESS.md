@@ -31,3 +31,9 @@ ALEA uses results only (goals, dates and venue). Compared with the market, it ha
 4. **API-Football free tier**: injuries and line-ups for research only, first as a chronological out-of-sample experiment (Stage 13 governance), not as a feature.
 
 Every key goes into GitHub Actions secrets or a local `.env`. Nothing is committed. Odds and personal-use data stay in `data/private/` (git-ignored) and only aggregates are published.
+
+## Implementation status (continuation)
+
+- The Odds API client and the automated paper trial are implemented. They are BLOCKED until the `ODDS_API_KEY` and `PAPER_TRIAL_KEY` secrets are set. Odds are kept only in the encrypted store and only aggregates are published.
+- The football-data.org client is implemented. It is BLOCKED until `FOOTBALL_DATA_ORG_TOKEN` is set. Its data corroborates kickoff evidence but is not redistributed.
+- A shot source for V14 is still unlicensed (BLOCKED).
