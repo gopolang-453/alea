@@ -5,7 +5,7 @@ Outstanding repairs, prospective validation, prediction performance and controll
 ## A. Executive summary
 
 - **The champion is unchanged.** `alea_predictor_v2_4_1.py`, SHA-256 `4cfc61085ae742a550944a410ec81a1b21a47cc8ab7688bde0d879c7c24f022a`, ξ=0.0018, shrinkage 1.0. Its decay, calibration, ratings and Dixon-Coles structure are untouched, and the shrinkage-zero guard is kept.
-- **R05 (kickoff times and reschedules) and R06 (payload) are repaired and verified locally.** The live ledger starts receiving schedule observations, reschedule events and v2 payloads at the next scheduled run (Tue 8 Dec 2026). That first live run has not happened yet.
+- **R05 (kickoff times and reschedules) and R06 (payload) are repaired.** They are verified locally and in a dry run of the workflow on main. The published ledger receives them at the next scheduled live run (Tue 8 Dec 2026), which has not happened yet.
 - **A more serious defect was found and fixed (R11).** Any run with no fixture in the forecast window (an international break, or a settle-only run) crashed after settlement. It was reproduced on main (exit 1). Two smaller robustness and reporting defects (R12, R13) were also fixed.
 - **Prospective trial:** 30 champion forecasts, 20 settled, 10 pending, none missing, none edited. The champion's log-loss of 0.992 beats both recorded challengers on identical fixtures. Its gap to the early market (−0.046) has an interval of [−0.128, +0.033], so **no superiority claim is possible**. About 920 paired fixtures are needed to detect a 0.005 difference.
 - **Betting readiness: not ready, and no real money.** The pre-declared paper rule loses at every threshold on 2,280 historical matches (ROI −0.064 [−0.154, +0.036] at the declared edge; holdout −0.101 [−0.332, +0.157]), and its de-vigged CLV is negative (−0.039). Consistent with Stage 15, the champion carries no information beyond the market. The prospective paper trial is built, but valid records need odds captured at decision time, which ALEA does not yet collect.
@@ -19,7 +19,9 @@ Outstanding repairs, prospective validation, prediction performance and controll
 | PR #8 (Stage 15 findings) | Merged to main as `dd2bcf3` |
 | Champion fingerprint on main | `4cfc6108…f022a`, verified by `verify_champion` (it runs on every pipeline start) |
 | Full suite on `dd2bcf3` | 293 passed in 485 s |
-| Stage 16 branch | `stage16/operational-validation`; full-suite result, PR number, CI and merge commit are in the progress register below |
+| Stage 16 PR | [#9](https://github.com/gopolang-453/alea/pull/9), merged as `7a112aa`; CI `tests` and `api-container` green ([run 47682733362](https://github.com/gopolang-453/alea/actions/runs/47682733362)); 334 tests pass locally |
+| Champion on main after merge | SHA-256 `4cfc6108…f022a`, unchanged |
+| End-to-end dry run on main | [Run 47683495960](https://github.com/gopolang-453/alea/actions/runs/47683495960) (`dry_run=true`) succeeded. It fetched all 20 club pages, recorded 1,027 schedule observations and 24 `RESCHEDULED` events, settled 9 results, made 10 v2 forecasts with 10 decision records, and gave timing verification of 28 verified, 2 unverified and 0 violations. The commit gate passed with every pre-existing row preserved, and the commit was skipped as designed. The published `prospective-ledger` is still `76cf1c4`. |
 | Still open | PRs #6 and #3 (drafts by earlier stages); not touched |
 
 ## C. Repairs
@@ -125,5 +127,5 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 | 6 | Paper betting | Done (backtest); prospective needs odds | 10 tests; `paper_backtest.md` |
 | 7 | Data access | Done | `docs/STAGE16_DATA_ACCESS.md` |
 | 8 | Integrity audit | Done | R11–R14 |
-| 9 | Automation | Code done; first live run pending | workflow updated; dry-run dispatch below |
+| 9 | Automation | Verified by a dry run on main; first live run Tue 8 Dec | run 47683495960 |
 | 10 | Docs and registers | Done | repair and experiment registers |
