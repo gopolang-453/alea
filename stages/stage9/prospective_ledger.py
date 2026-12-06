@@ -46,7 +46,17 @@ MATCH_DURATION = timedelta(hours=2)
 _APPEND_ONLY_TABLES = (
     "predictions", "outcomes", "challenger_predictions", "fixture_events",
     "result_observations", "outcome_corrections", "data_quality_issues", "runs",
+    "schedule_observations", "forecast_decisions",
 )
+
+# Kickoff evidence (Stage 16, R05). ``kickoff_basis`` says what a timestamp is:
+#   placeholder_listing - a listed date with a default/placeholder time
+#   listing             - a source-listed date and time for a match not yet played
+#   listing_date_only   - a listed date without a time
+#   played              - the kickoff of record of a match that has a result
+#                         (the scheduled time it was played at, not a whistle time)
+KICKOFF_BASES = ("placeholder_listing", "listing", "listing_date_only", "played")
+SCHEDULE_STATUSES = ("SCHEDULED", "PLAYED", "POSTPONED", "CANCELLED", "ABANDONED")
 
 _SCHEMA = [
     """CREATE TABLE IF NOT EXISTS predictions (
@@ -126,6 +136,30 @@ _SCHEMA = [
         status TEXT NOT NULL,
         summary_json TEXT NOT NULL
     )""",
+    """CREATE TABLE IF NOT EXISTS schedule_observations (
+        observation_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        match_id TEXT NOT NULL,
+        observed_at TEXT NOT NULL,
+        source TEXT NOT NULL,
+        source_detail TEXT NOT NULL DEFAULT '',
+        source_ref TEXT,
+        kickoff_utc TEXT,
+        kickoff_basis TEXT NOT NULL,
+        status TEXT NOT NULL,
+        run_id TEXT
+    )""",
+    """CREATE TABLE IF NOT EXISTS forecast_decisions (
+        decision_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        run_id TEXT NOT NULL,
+        decided_at TEXT NOT NULL,
+        match_id TEXT NOT NULL,
+        fixture_key TEXT NOT NULL,
+        decision TEXT NOT NULL,
+        reason TEXT NOT NULL DEFAULT '',
+        effective_kickoff_utc TEXT,
+        timing_basis TEXT
+    )""",
+    "CREATE INDEX IF NOT EXISTS idx_sched_match ON schedule_observations(match_id)",
     "CREATE INDEX IF NOT EXISTS idx_obs_fixture ON result_observations(fixture_key)",
     "CREATE INDEX IF NOT EXISTS idx_events_fixture ON fixture_events(fixture_key)",
 ]
@@ -611,6 +645,66 @@ class ProspectiveLedger:
         if not self._has_table("runs"):
             return []
         return [dict(r) for r in self._conn.execute("SELECT * FROM runs ORDER BY started_at")]
+
+    # ------------------------------------------------- kickoff evidence (R05)
+    def record_schedule_observation(self, *, match_id: str, observed_at: datetime, source: str,
+                                    kickoff_utc: Optional[datetime], kickoff_basis: str, status: str,
+                                    source_detail: str = "", source_ref: Optional[str] = None,
+                                    run_id: Optional[str] = None) -> bool:
+        """Append what one source says about one match's kickoff. Only a *change*
+        relative to the latest observation from the same source/detail is stored,
+        so repeated runs do not grow the table. Nothing is ever overwritten."""
+        if kickoff_basis not in KICKOFF_BASES:
+            raise LedgerError(f"unknown kickoff_basis {kickoff_basis!r}")
+        if status not in SCHEDULE_STATUSES:
+            raise LedgerError(f"unknown schedule status {status!r}")
+        if match_id.count("|") != 2:
+            raise LedgerError(f"match_id must be season|home|away: {match_id!r}")
+        ko = _utc(kickoff_utc).isoformat() if kickoff_utc is not None else None
+        last = self._conn.execute(
+            "SELECT kickoff_utc, kickoff_basis, status FROM schedule_observations WHERE match_id=? AND source=? "
+            "AND source_detail=? ORDER BY observation_id DESC LIMIT 1", (match_id, source, source_detail)).fetchone()
+        if last is not None and (last["kickoff_utc"], last["kickoff_basis"], last["status"]) == (ko, kickoff_basis, status):
+            return False
+        with self._conn:
+            self._conn.execute(
+                "INSERT INTO schedule_observations (match_id, observed_at, source, source_detail, source_ref, "
+                "kickoff_utc, kickoff_basis, status, run_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (match_id, _utc(observed_at).isoformat(), source, source_detail, source_ref, ko, kickoff_basis,
+                 status, run_id))
+        return True
+
+    def schedule_observations(self, match_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        if not self._has_table("schedule_observations"):
+            return []
+        if match_id is None:
+            rows = self._conn.execute("SELECT * FROM schedule_observations ORDER BY observation_id")
+        else:
+            rows = self._conn.execute("SELECT * FROM schedule_observations WHERE match_id=? ORDER BY observation_id",
+                                      (match_id,))
+        return [dict(r) for r in rows]
+
+    def record_decision(self, *, run_id: str, decided_at: datetime, match_id: str, fixture_key: str,
+                        decision: str, reason: str = "", effective_kickoff_utc: Optional[datetime] = None,
+                        timing_basis: Optional[str] = None) -> bool:
+        """Why a fixture in the forecast horizon was or was not forecast in a run
+        (trial accounting: every eligible match must be accounted for)."""
+        exists = self._conn.execute(
+            "SELECT 1 FROM forecast_decisions WHERE run_id=? AND match_id=?", (run_id, match_id)).fetchone()
+        if exists:
+            return False
+        ko = _utc(effective_kickoff_utc).isoformat() if effective_kickoff_utc is not None else None
+        with self._conn:
+            self._conn.execute(
+                "INSERT INTO forecast_decisions (run_id, decided_at, match_id, fixture_key, decision, reason, "
+                "effective_kickoff_utc, timing_basis) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (run_id, _utc(decided_at).isoformat(), match_id, fixture_key, decision, reason, ko, timing_basis))
+        return True
+
+    def decisions(self) -> List[Dict[str, Any]]:
+        if not self._has_table("forecast_decisions"):
+            return []
+        return [dict(r) for r in self._conn.execute("SELECT * FROM forecast_decisions ORDER BY decision_id")]
 
     # -------------------------------------------------------------- integrity
     def fingerprint(self) -> str:

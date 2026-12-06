@@ -1,0 +1,757 @@
+{
+  "rule_id": "alea_paper_rule_v1",
+  "rule_sha256": "3a13f7cf17fbe81f0bbe985839367693f6f2b9c7a1c623773492309908388d7f",
+  "declared_min_edge": 0.05,
+  "known_biases": [
+    "xi=0.0018 was selected on development seasons, so development-period bets are partly in-sample",
+    "football-data.co.uk early odds are collected Tue/Fri, usually after the information cutoff the model used (the market knows more), which is conservative for the model but not a real decision-time record",
+    "historical odds are a single bookmaker; limits, availability and stake acceptance are ignored"
+  ],
+  "samples": {
+    "all_2280": {
+      "0.00": {
+        "n_bets": 1937,
+        "staked": 1937.0,
+        "profit": -151.45000000000002,
+        "roi": -0.07818791946308726,
+        "roi_ci95": [
+          -0.15435867807664783,
+          -0.0010519086158061657
+        ],
+        "ci_method": "iso_week_block (212 weeks)",
+        "yield": -0.07818791946308726,
+        "hit_rate": 0.2803304078471864,
+        "mean_odds": 4.505209086215798,
+        "max_drawdown_units": 193.72000000000006,
+        "n_week_blocks": 212,
+        "clv_raw_mean": 0.0131818724283488,
+        "clv_raw_ci95": [
+          0.00890129698020068,
+          0.017681277491052336
+        ],
+        "beat_closing_share": 0.4522457408363449,
+        "clv_devig_ev_mean": -0.03952939657559104,
+        "clv_devig_ev_ci95": [
+          -0.04358747350780363,
+          -0.03523763009027789
+        ],
+        "n_with_closing": 1937,
+        "by_selection": {
+          "H": {
+            "n": 718,
+            "roi": -0.15227019498607244
+          },
+          "D": {
+            "n": 157,
+            "roi": 0.12222929936305736
+          },
+          "A": {
+            "n": 1062,
+            "roi": -0.05773069679849342
+          }
+        },
+        "fixtures": 2280,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.849561403508772,
+        "mean_claimed_ev": 0.20267684415524173
+      },
+      "0.02": {
+        "n_bets": 1777,
+        "staked": 1777.0,
+        "profit": -146.63,
+        "roi": -0.08251547552054024,
+        "roi_ci95": [
+          -0.16658491619215657,
+          0.004970111455981918
+        ],
+        "ci_method": "iso_week_block (211 weeks)",
+        "yield": -0.08251547552054024,
+        "hit_rate": 0.2734946539110861,
+        "mean_odds": 4.623702870005627,
+        "max_drawdown_units": 197.98,
+        "n_week_blocks": 211,
+        "clv_raw_mean": 0.013772725244615133,
+        "clv_raw_ci95": [
+          0.009195451262672611,
+          0.018570157473872993
+        ],
+        "beat_closing_share": 0.45413618458075405,
+        "clv_devig_ev_mean": -0.039017468235836225,
+        "clv_devig_ev_ci95": [
+          -0.043345904315662216,
+          -0.034333873421467244
+        ],
+        "n_with_closing": 1777,
+        "by_selection": {
+          "H": {
+            "n": 648,
+            "roi": -0.1446604938271605
+          },
+          "D": {
+            "n": 133,
+            "roi": 0.11586466165413534
+          },
+          "A": {
+            "n": 996,
+            "roi": -0.068574297188755
+          }
+        },
+        "fixtures": 2280,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.7793859649122807,
+        "mean_claimed_ev": 0.22006419748981648
+      },
+      "0.05": {
+        "n_bets": 1552,
+        "staked": 1552.0,
+        "profit": -98.81,
+        "roi": -0.06366623711340207,
+        "roi_ci95": [
+          -0.1539207685383263,
+          0.035566217012110005
+        ],
+        "ci_method": "iso_week_block (211 weeks)",
+        "yield": -0.06366623711340207,
+        "hit_rate": 0.26417525773195877,
+        "mean_odds": 4.8391881443298965,
+        "max_drawdown_units": 155.60999999999999,
+        "n_week_blocks": 211,
+        "clv_raw_mean": 0.014130644294305226,
+        "clv_raw_ci95": [
+          0.00889775668561333,
+          0.019498325644279495
+        ],
+        "beat_closing_share": 0.45489690721649484,
+        "clv_devig_ev_mean": -0.03862827032570472,
+        "clv_devig_ev_ci95": [
+          -0.043624418839981666,
+          -0.03356436462225017
+        ],
+        "n_with_closing": 1552,
+        "by_selection": {
+          "H": {
+            "n": 547,
+            "roi": -0.16250457038391225
+          },
+          "D": {
+            "n": 105,
+            "roi": 0.20123809523809527
+          },
+          "A": {
+            "n": 900,
+            "roi": -0.0345
+          }
+        },
+        "fixtures": 2280,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.6807017543859649,
+        "mean_claimed_ev": 0.2470400109889304
+      },
+      "0.10": {
+        "n_bets": 1202,
+        "staked": 1202.0,
+        "profit": -116.71,
+        "roi": -0.09709650582362728,
+        "roi_ci95": [
+          -0.20463493612539663,
+          0.01257456148153389
+        ],
+        "ci_method": "iso_week_block (208 weeks)",
+        "yield": -0.09709650582362728,
+        "hit_rate": 0.23960066555740434,
+        "mean_odds": 5.138128119800332,
+        "max_drawdown_units": 181.52000000000004,
+        "n_week_blocks": 208,
+        "clv_raw_mean": 0.01427627776941545,
+        "clv_raw_ci95": [
+          0.00850163178039674,
+          0.0202830399468097
+        ],
+        "beat_closing_share": 0.44841930116472545,
+        "clv_devig_ev_mean": -0.0386279682991541,
+        "clv_devig_ev_ci95": [
+          -0.04407691492581223,
+          -0.03286563132623082
+        ],
+        "n_with_closing": 1202,
+        "by_selection": {
+          "H": {
+            "n": 409,
+            "roi": -0.2197799511002445
+          },
+          "D": {
+            "n": 64,
+            "roi": 0.002343749999999978
+          },
+          "A": {
+            "n": 729,
+            "roi": -0.03699588477366256
+          }
+        },
+        "fixtures": 2280,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.5271929824561403,
+        "mean_claimed_ev": 0.29716120449906674
+      }
+    },
+    "holdout_2025_26": {
+      "0.00": {
+        "n_bets": 314,
+        "staked": 314.0,
+        "profit": -24.49,
+        "roi": -0.0779936305732484,
+        "roi_ci95": [
+          -0.26798423738649557,
+          0.12576463260801
+        ],
+        "ci_method": "iso_week_block (36 weeks)",
+        "yield": -0.0779936305732484,
+        "hit_rate": 0.2802547770700637,
+        "mean_odds": 4.262834394904458,
+        "max_drawdown_units": 50.660000000000004,
+        "n_week_blocks": 36,
+        "clv_raw_mean": 0.01752303584475754,
+        "clv_raw_ci95": [
+          0.009212666835067506,
+          0.02577841441827341
+        ],
+        "beat_closing_share": 0.5159235668789809,
+        "clv_devig_ev_mean": -0.0363906535952264,
+        "clv_devig_ev_ci95": [
+          -0.044548319882276546,
+          -0.02836115355313116
+        ],
+        "n_with_closing": 314,
+        "by_selection": {
+          "H": {
+            "n": 113,
+            "roi": -0.11539823008849556
+          },
+          "D": {
+            "n": 28,
+            "roi": 0.2067857142857143
+          },
+          "A": {
+            "n": 173,
+            "roi": -0.09965317919075144
+          }
+        },
+        "fixtures": 380,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.8263157894736842,
+        "mean_claimed_ev": 0.1954419526401656
+      },
+      "0.02": {
+        "n_bets": 291,
+        "staked": 291.0,
+        "profit": -30.77,
+        "roi": -0.10573883161512028,
+        "roi_ci95": [
+          -0.3060039242672221,
+          0.1113433056314153
+        ],
+        "ci_method": "iso_week_block (36 weeks)",
+        "yield": -0.10573883161512028,
+        "hit_rate": 0.2611683848797251,
+        "mean_odds": 4.384776632302405,
+        "max_drawdown_units": 56.040000000000006,
+        "n_week_blocks": 36,
+        "clv_raw_mean": 0.017431190995737533,
+        "clv_raw_ci95": [
+          0.008395872444725954,
+          0.026540985733071055
+        ],
+        "beat_closing_share": 0.5154639175257731,
+        "clv_devig_ev_mean": -0.036478619022469704,
+        "clv_devig_ev_ci95": [
+          -0.04534603316926702,
+          -0.027599870029584177
+        ],
+        "n_with_closing": 291,
+        "by_selection": {
+          "H": {
+            "n": 105,
+            "roi": -0.11733333333333333
+          },
+          "D": {
+            "n": 23,
+            "roi": 0.07434782608695652
+          },
+          "A": {
+            "n": 163,
+            "roi": -0.123680981595092
+          }
+        },
+        "fixtures": 380,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.7657894736842106,
+        "mean_claimed_ev": 0.21022621251745705
+      },
+      "0.05": {
+        "n_bets": 250,
+        "staked": 250.0,
+        "profit": -25.240000000000002,
+        "roi": -0.10096000000000001,
+        "roi_ci95": [
+          -0.3319769283746557,
+          0.1570471264777097
+        ],
+        "ci_method": "iso_week_block (36 weeks)",
+        "yield": -0.10096000000000001,
+        "hit_rate": 0.252,
+        "mean_odds": 4.53828,
+        "max_drawdown_units": 53.91000000000001,
+        "n_week_blocks": 36,
+        "clv_raw_mean": 0.01887156574672011,
+        "clv_raw_ci95": [
+          0.009011315970187138,
+          0.028266996857452934
+        ],
+        "beat_closing_share": 0.52,
+        "clv_devig_ev_mean": -0.03499221252911656,
+        "clv_devig_ev_ci95": [
+          -0.04464669284278677,
+          -0.025900868463119862
+        ],
+        "n_with_closing": 250,
+        "by_selection": {
+          "H": {
+            "n": 82,
+            "roi": -0.08914634146341464
+          },
+          "D": {
+            "n": 17,
+            "roi": 0.00470588235294118
+          },
+          "A": {
+            "n": 151,
+            "roi": -0.11927152317880793
+          }
+        },
+        "fixtures": 380,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.6578947368421053,
+        "mean_claimed_ev": 0.2394529157543188
+      },
+      "0.10": {
+        "n_bets": 189,
+        "staked": 189.0,
+        "profit": -21.58,
+        "roi": -0.11417989417989417,
+        "roi_ci95": [
+          -0.38453804347826087,
+          0.18167677569132204
+        ],
+        "ci_method": "iso_week_block (36 weeks)",
+        "yield": -0.11417989417989417,
+        "hit_rate": 0.2275132275132275,
+        "mean_odds": 4.854126984126984,
+        "max_drawdown_units": 50.16,
+        "n_week_blocks": 36,
+        "clv_raw_mean": 0.020637849003262477,
+        "clv_raw_ci95": [
+          0.009172871677061104,
+          0.03136870927870815
+        ],
+        "beat_closing_share": 0.5185185185185185,
+        "clv_devig_ev_mean": -0.03350228555822089,
+        "clv_devig_ev_ci95": [
+          -0.04450684197518136,
+          -0.02319858622086582
+        ],
+        "n_with_closing": 189,
+        "by_selection": {
+          "H": {
+            "n": 57,
+            "roi": -0.1643859649122807
+          },
+          "D": {
+            "n": 10,
+            "roi": -0.10499999999999998
+          },
+          "A": {
+            "n": 122,
+            "roi": -0.09147540983606557
+          }
+        },
+        "fixtures": 380,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.49736842105263157,
+        "mean_claimed_ev": 0.29259562295304964
+      }
+    },
+    "development_2020_25": {
+      "0.00": {
+        "n_bets": 1623,
+        "staked": 1623.0,
+        "profit": -126.96000000000001,
+        "roi": -0.07822550831792977,
+        "roi_ci95": [
+          -0.16078194641358756,
+          0.010854524849747006
+        ],
+        "ci_method": "iso_week_block (176 weeks)",
+        "yield": -0.07822550831792977,
+        "hit_rate": 0.28034504004929145,
+        "mean_odds": 4.552101047443006,
+        "max_drawdown_units": 169.86000000000004,
+        "n_week_blocks": 176,
+        "clv_raw_mean": 0.01234199238352296,
+        "clv_raw_ci95": [
+          0.007328960235330362,
+          0.01730152921319287
+        ],
+        "beat_closing_share": 0.4399260628465804,
+        "clv_devig_ev_mean": -0.04013664567961724,
+        "clv_devig_ev_ci95": [
+          -0.04490631039081327,
+          -0.035356973604044474
+        ],
+        "n_with_closing": 1623,
+        "by_selection": {
+          "H": {
+            "n": 605,
+            "roi": -0.15915702479338842
+          },
+          "D": {
+            "n": 129,
+            "roi": 0.10387596899224805
+          },
+          "A": {
+            "n": 889,
+            "roi": -0.049572553430821155
+          }
+        },
+        "fixtures": 1900,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.8542105263157894,
+        "mean_claimed_ev": 0.20407657054817704
+      },
+      "0.02": {
+        "n_bets": 1486,
+        "staked": 1486.0,
+        "profit": -115.85999999999999,
+        "roi": -0.07796769851951547,
+        "roi_ci95": [
+          -0.16492613014160484,
+          0.015620242509381863
+        ],
+        "ci_method": "iso_week_block (175 weeks)",
+        "yield": -0.07796769851951547,
+        "hit_rate": 0.2759084791386272,
+        "mean_odds": 4.670491251682369,
+        "max_drawdown_units": 171.04000000000002,
+        "n_week_blocks": 175,
+        "clv_raw_mean": 0.013056296217982143,
+        "clv_raw_ci95": [
+          0.007503685051678349,
+          0.018509090247442846
+        ],
+        "beat_closing_share": 0.4421265141318977,
+        "clv_devig_ev_mean": -0.03951464530251836,
+        "clv_devig_ev_ci95": [
+          -0.04482917351923716,
+          -0.03435227612223273
+        ],
+        "n_with_closing": 1486,
+        "by_selection": {
+          "H": {
+            "n": 543,
+            "roi": -0.14994475138121544
+          },
+          "D": {
+            "n": 110,
+            "roi": 0.12454545454545454
+          },
+          "A": {
+            "n": 833,
+            "roi": -0.05779111644657862
+          }
+        },
+        "fixtures": 1900,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.7821052631578947,
+        "mean_claimed_ev": 0.2219907477098411
+      },
+      "0.05": {
+        "n_bets": 1302,
+        "staked": 1302.0,
+        "profit": -73.57000000000001,
+        "roi": -0.05650537634408603,
+        "roi_ci95": [
+          -0.14975617619666226,
+          0.04655771510489896
+        ],
+        "ci_method": "iso_week_block (175 weeks)",
+        "yield": -0.05650537634408603,
+        "hit_rate": 0.2665130568356375,
+        "mean_odds": 4.896966205837174,
+        "max_drawdown_units": 141.2,
+        "n_week_blocks": 175,
+        "clv_raw_mean": 0.013220329115270112,
+        "clv_raw_ci95": [
+          0.007156685811641339,
+          0.019293489099220823
+        ],
+        "beat_closing_share": 0.4423963133640553,
+        "clv_devig_ev_mean": -0.03932643810538755,
+        "clv_devig_ev_ci95": [
+          -0.04516409262044277,
+          -0.0335637709956417
+        ],
+        "n_with_closing": 1302,
+        "by_selection": {
+          "H": {
+            "n": 465,
+            "roi": -0.17544086021505378
+          },
+          "D": {
+            "n": 88,
+            "roi": 0.23920454545454548
+          },
+          "A": {
+            "n": 749,
+            "roi": -0.017409879839786375
+          }
+        },
+        "fixtures": 1900,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.6852631578947368,
+        "mean_claimed_ev": 0.24849682651016916
+      },
+      "0.10": {
+        "n_bets": 1013,
+        "staked": 1013.0,
+        "profit": -95.13,
+        "roi": -0.0939091806515301,
+        "roi_ci95": [
+          -0.20577725516514786,
+          0.025686499263261272
+        ],
+        "ci_method": "iso_week_block (172 weeks)",
+        "yield": -0.0939091806515301,
+        "hit_rate": 0.2418558736426456,
+        "mean_odds": 5.19111549851925,
+        "max_drawdown_units": 161.47,
+        "n_week_blocks": 172,
+        "clv_raw_mean": 0.013089370599428196,
+        "clv_raw_ci95": [
+          0.006374575394662203,
+          0.020047417701234787
+        ],
+        "beat_closing_share": 0.4353405725567621,
+        "clv_devig_ev_mean": -0.03958429015308933,
+        "clv_devig_ev_ci95": [
+          -0.04608071950478115,
+          -0.03305280451415397
+        ],
+        "n_with_closing": 1013,
+        "by_selection": {
+          "H": {
+            "n": 352,
+            "roi": -0.22874999999999998
+          },
+          "D": {
+            "n": 54,
+            "roi": 0.02222222222222221
+          },
+          "A": {
+            "n": 607,
+            "roi": -0.026046128500823728
+          }
+        },
+        "fixtures": 1900,
+        "fixtures_without_odds": 0,
+        "bet_share": 0.533157894736842,
+        "mean_claimed_ev": 0.2980130257351944
+      }
+    }
+  },
+  "prospective_invalid_timing": {
+    "label": "INVALID AS A BETTING TEST: odds were collected after the forecasts, not at a recorded decision time; reported only for completeness",
+    "0.00": {
+      "n_bets": 18,
+      "staked": 18.0,
+      "profit": 0.7700000000000005,
+      "roi": 0.0427777777777778,
+      "roi_ci95": [
+        -0.6461111111111111,
+        0.7928194444444443
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "yield": 0.0427777777777778,
+      "hit_rate": 0.3333333333333333,
+      "mean_odds": 3.978888888888889,
+      "max_drawdown_units": 7.25,
+      "n_week_blocks": 2,
+      "clv_raw_mean": 0.02951073804011061,
+      "clv_raw_ci95": [
+        -0.004908186813050433,
+        0.06411926955210494
+      ],
+      "beat_closing_share": 0.6666666666666666,
+      "clv_devig_ev_mean": -0.025769869839550763,
+      "clv_devig_ev_ci95": [
+        -0.05838222802632674,
+        0.006358553479355878
+      ],
+      "n_with_closing": 18,
+      "by_selection": {
+        "H": {
+          "n": 7,
+          "roi": -0.08999999999999998
+        },
+        "D": {
+          "n": 2,
+          "roi": -1.0
+        },
+        "A": {
+          "n": 9,
+          "roi": 0.3777777777777778
+        }
+      },
+      "fixtures": 20,
+      "fixtures_without_odds": 0,
+      "bet_share": 0.9,
+      "mean_claimed_ev": 0.24200395292330368
+    },
+    "0.02": {
+      "n_bets": 18,
+      "staked": 18.0,
+      "profit": 0.7700000000000005,
+      "roi": 0.0427777777777778,
+      "roi_ci95": [
+        -0.6461111111111111,
+        0.7928194444444443
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "yield": 0.0427777777777778,
+      "hit_rate": 0.3333333333333333,
+      "mean_odds": 3.978888888888889,
+      "max_drawdown_units": 7.25,
+      "n_week_blocks": 2,
+      "clv_raw_mean": 0.02951073804011061,
+      "clv_raw_ci95": [
+        -0.004908186813050433,
+        0.06411926955210494
+      ],
+      "beat_closing_share": 0.6666666666666666,
+      "clv_devig_ev_mean": -0.025769869839550763,
+      "clv_devig_ev_ci95": [
+        -0.05838222802632674,
+        0.006358553479355878
+      ],
+      "n_with_closing": 18,
+      "by_selection": {
+        "H": {
+          "n": 7,
+          "roi": -0.08999999999999998
+        },
+        "D": {
+          "n": 2,
+          "roi": -1.0
+        },
+        "A": {
+          "n": 9,
+          "roi": 0.3777777777777778
+        }
+      },
+      "fixtures": 20,
+      "fixtures_without_odds": 0,
+      "bet_share": 0.9,
+      "mean_claimed_ev": 0.24200395292330368
+    },
+    "0.05": {
+      "n_bets": 13,
+      "staked": 13.0,
+      "profit": 1.9000000000000004,
+      "roi": 0.1461538461538462,
+      "roi_ci95": [
+        -0.75,
+        1.2038461538461538
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "yield": 0.1461538461538462,
+      "hit_rate": 0.3076923076923077,
+      "mean_odds": 4.361538461538461,
+      "max_drawdown_units": 5.25,
+      "n_week_blocks": 2,
+      "clv_raw_mean": 0.03660132006732922,
+      "clv_raw_ci95": [
+        -0.00972342074510274,
+        0.08231995691556994
+      ],
+      "beat_closing_share": 0.6923076923076923,
+      "clv_devig_ev_mean": -0.017670503141906418,
+      "clv_devig_ev_ci95": [
+        -0.0621620805855383,
+        0.025318429740492584
+      ],
+      "n_with_closing": 13,
+      "by_selection": {
+        "H": {
+          "n": 4,
+          "roi": -0.375
+        },
+        "D": {
+          "n": 0,
+          "roi": null
+        },
+        "A": {
+          "n": 9,
+          "roi": 0.3777777777777778
+        }
+      },
+      "fixtures": 20,
+      "fixtures_without_odds": 0,
+      "bet_share": 0.65,
+      "mean_claimed_ev": 0.32089073029923354
+    },
+    "0.10": {
+      "n_bets": 11,
+      "staked": 11.0,
+      "profit": 3.9000000000000004,
+      "roi": 0.35454545454545455,
+      "roi_ci95": [
+        -0.7045454545454546,
+        1.4909090909090907
+      ],
+      "ci_method": "iid_match (only 2 week blocks; between-week dependence not captured)",
+      "yield": 0.35454545454545455,
+      "hit_rate": 0.36363636363636365,
+      "mean_odds": 4.713636363636364,
+      "max_drawdown_units": 3.5,
+      "n_week_blocks": 2,
+      "clv_raw_mean": 0.048466011906813405,
+      "clv_raw_ci95": [
+        -0.000605764356385187,
+        0.09491265458875787
+      ],
+      "beat_closing_share": 0.7272727272727273,
+      "clv_devig_ev_mean": -0.005825188984102962,
+      "clv_devig_ev_ci95": [
+        -0.0515901234992963,
+        0.03725599245135835
+      ],
+      "n_with_closing": 11,
+      "by_selection": {
+        "H": {
+          "n": 4,
+          "roi": -0.375
+        },
+        "D": {
+          "n": 0,
+          "roi": null
+        },
+        "A": {
+          "n": 7,
+          "roi": 0.7714285714285715
+        }
+      },
+      "fixtures": 20,
+      "fixtures_without_odds": 0,
+      "bet_share": 0.55,
+      "mean_claimed_ev": 0.3678128050003948
+    }
+  }
+}

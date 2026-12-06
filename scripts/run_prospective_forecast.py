@@ -59,6 +59,9 @@ from stages.stage12.reliability import data_freshness, sha256_file  # noqa: E402
 from stages.stage9.candidates import EloConfig, OrderedLogit, pre_match_features  # noqa: E402
 from stages.stage9.prospective_evaluation import dumps, evaluate_ledger, render_markdown  # noqa: E402
 from stages.stage9.prospective_ledger import LedgerError, ProspectiveLedger, match_identity  # noqa: E402
+from stages.stage16 import fixture_timing as timing  # noqa: E402
+from stages.stage16.club_schedules import fetch_club_snapshots, load_club_snapshots  # noqa: E402
+from stages.stage16.payload import challenger_payload_v2, champion_payload_v2  # noqa: E402
 
 HISTORICAL_SEASONS = ["2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 CURRENT_SEASON = "2026-27"
@@ -307,7 +310,8 @@ def _write_upcoming_fixtures(output_dir: Path, fixtures: pd.DataFrame, played: s
     """Publish the not-yet-played fixtures (OpenFootball, CC0) for the web app.
     Informational only: not part of the ledger or the commit gate."""
     upcoming = fixtures[(fixtures.kickoff_utc > now) & (fixtures.kickoff_utc <= now + timedelta(days=days))]
-    upcoming = upcoming[[(h, a) not in played for h, a in zip(upcoming.home, upcoming.away)]]
+    upcoming = upcoming[np.asarray([(h, a) not in played for h, a in zip(upcoming.home, upcoming.away)],
+                                   dtype=bool)]
     doc = {"generated_at": now.isoformat(), "window_days": days,
            "source": {k: source.get(k) for k in ("name", "url", "sha256", "retrieved_at")},
            "licence": "CC0 1.0 (OpenFootball football.json)",
@@ -342,6 +346,12 @@ def main(argv=None) -> int:
     parser.add_argument("--wikipedia-snapshot", default=str(ROOT / "data/raw/live/wikipedia_2026-27.json"))
     parser.add_argument("--fetch-wikipedia", action="store_true",
                         help="download the latest revision to --wikipedia-snapshot first")
+    parser.add_argument("--club-schedules-snapshot", default=None,
+                        help="Wikipedia club-season articles snapshot (kickoff evidence, CC BY-SA 4.0)")
+    parser.add_argument("--fetch-club-schedules", action="store_true",
+                        help="download the latest club-season article revisions first")
+    parser.add_argument("--require-kickoff-source", action="store_true",
+                        help="refuse to forecast a fixture without a club-page kickoff time")
     parser.add_argument("--crosscheck-csv", default=None,
                         help="optional local football-data.co.uk CSV (never committed)")
     parser.add_argument("--registry", default=str(ROOT / "config/model_registry.json"))
@@ -421,6 +431,19 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
         Path(args.wikipedia_snapshot).write_text(json.dumps(snap), encoding="utf-8")
         log.info("fetched Wikipedia revision %s (%s)", snap["revid"], snap["timestamp"])
     fixtures = load_fixtures(Path(args.fixtures_json))
+    club_fetch_failed = None
+    if args.fetch_club_schedules:
+        if not args.club_schedules_snapshot:
+            raise GateError("--fetch-club-schedules needs --club-schedules-snapshot")
+        try:
+            snap = fetch_club_snapshots(CURRENT_SEASON, set(fixtures.home) | set(fixtures.away))
+        except Exception as exc:  # noqa: BLE001 - degrade to the conservative listing-window rule
+            club_fetch_failed = f"{type(exc).__name__}: {exc}"[:300]
+            log.error("club-season fetch failed (%s); using the listing-window assumption", club_fetch_failed)
+        else:
+            Path(args.club_schedules_snapshot).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.club_schedules_snapshot).write_text(json.dumps(snap), encoding="utf-8")
+            log.info("fetched %d club-season article revisions", len(snap["pages"]))
     problems = validate_fixture_list(fixtures)
     if problems:
         raise GateError(f"fixture list failed validation: {problems[:5]}")
@@ -455,6 +478,35 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
     if stray:
         raise GateError(f"Wikipedia results not in fixture list: {stray[:3]}")
     current = attach_kickoffs(wiki.results, fixtures)
+
+    # ---- kickoff evidence (R05): listing + Wikipedia club-season pages
+    try:
+        of_doc = json.loads(Path(args.fixtures_json).read_text(encoding="utf-8"))
+        untimed = {(canonical_team(m["team1"]), canonical_team(m["team2"]))
+                   for m in of_doc.get("matches", []) if not m.get("time")}
+    except (OSError, ValueError, KeyError):
+        untimed = set()
+    placeholder = [(h, a) in untimed for h, a in zip(fixtures.home, fixtures.away)]
+    club_pages = []
+    if club_fetch_failed:
+        # never fall back to an older snapshot file: it could hide a schedule change
+        ledger.log_issue("error", "club_schedule_fetch_failed", club_fetch_failed, run_id=stamp, at=now)
+        run["club_schedule_fetch_failed"] = club_fetch_failed
+    elif args.club_schedules_snapshot and Path(args.club_schedules_snapshot).is_file():
+        club_pages = load_club_snapshots(args.club_schedules_snapshot)
+        run["sources"]["kickoff_evidence"] = {
+            "name": "Wikipedia club-season articles (CC BY-SA 4.0)",
+            "pages": [{"title": pg.title, "revid": pg.revid, "revision_timestamp": pg.revision_timestamp,
+                       "url": f"https://en.wikipedia.org/w/index.php?oldid={pg.revid}"} for pg in club_pages],
+            "attribution": "Kickoff dates/times parsed from Wikipedia club-season articles by Wikipedia "
+                           "contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)"}
+    else:
+        ledger.log_issue("warning", "kickoff_evidence_unavailable",
+                         f"no club-schedule snapshot at {args.club_schedules_snapshot}; forecasts fall back to "
+                         "the listing-window assumption", run_id=stamp, at=now)
+    evidence, ev_warnings = timing.build_evidence(fixtures, club_pages, now=now, placeholder_times=placeholder)
+    for w in ev_warnings:
+        ledger.log_issue("warning", "kickoff_evidence_warning", w, run_id=stamp, at=now)
 
     crosschecks = {"openfootball": load_openfootball_results(Path(args.fixtures_json))}
     if args.crosscheck_csv and os.environ.get("GITHUB_ACTIONS") == "true":
@@ -503,6 +555,23 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
                              run_id=stamp, at=now)
     run["outcomes_settled"] = settled
     run["settlement_conflicts"] = conflicts
+    run["schedule_observations_added"] = timing.record_observations(ledger, CURRENT_SEASON, evidence, now, stamp)
+    run["fixture_events_added"] = timing.derive_events(ledger, CURRENT_SEASON, evidence, now, stamp)
+    verdicts = {}
+    for pred in ledger.predictions():
+        season, home, away = match_identity(pred["fixture_key"])
+        if season == CURRENT_SEASON:
+            verdicts[pred["fixture_key"]] = timing.timing_verdict(
+                datetime.fromisoformat(pred["predicted_at"]), evidence.get((home, away)))
+    run["timing_verification"] = {
+        "verified": sum(v["verdict"] == "verified" for v in verdicts.values()),
+        "unverified": sum(v["verdict"] == "unverified" for v in verdicts.values()),
+        "violated": sorted(k for k, v in verdicts.items() if v["verdict"] == "violated"),
+        "min_lead_hours_verified": min((v["lead_hours"] for v in verdicts.values() if "lead_hours" in v),
+                                       default=None)}
+    for key in run["timing_verification"]["violated"]:
+        ledger.log_issue("error", "forecast_not_before_kickoff_of_record", json.dumps(verdicts[key]),
+                         fixture_key=key, run_id=stamp, at=now)
     for key, cell in unparsed.items():
         ledger.log_issue("warning", "unparsed_result_cell", f"{key[0]} v {key[1]}: {cell}", run_id=stamp, at=now)
 
@@ -533,13 +602,38 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
 
     played = set(zip(current.home, current.away))
     _write_upcoming_fixtures(Path(args.output_dir), fixtures, played, now, run["sources"]["fixtures"])
-    lead = now + timedelta(hours=args.min_lead_hours)
-    in_horizon = fixtures[(fixtures.kickoff_utc > now) &
-                          (fixtures.kickoff_utc <= now + timedelta(days=args.horizon_days))]
-    in_horizon = in_horizon[[(h, a) not in played for h, a in zip(in_horizon.home, in_horizon.away)]]
-    run["too_close_to_kickoff"] = [fixture_key(r.kickoff_utc, r.home, r.away)
-                                   for r in in_horizon.itertuples() if r.kickoff_utc <= lead]
-    window = in_horizon[in_horizon.kickoff_utc > lead].sort_values("kickoff_utc").reset_index(drop=True)
+    horizon_end = now + timedelta(days=args.horizon_days)
+
+    def _in_horizon(r) -> bool:
+        ev = evidence[(r.home, r.away)]
+        times = [t for t in (r.kickoff_utc.to_pydatetime(), ev.source_kickoff_utc) if t is not None]
+        return any(now < t <= horizon_end for t in times)
+
+    # Boolean masks must be arrays: an empty Python list would select zero
+    # *columns* and crash the run whenever no fixture is in the window.
+    in_horizon = fixtures[np.asarray([_in_horizon(r) for r in fixtures.itertuples()], dtype=bool)]
+    in_horizon = in_horizon[np.asarray([(h, a) not in played for h, a in zip(in_horizon.home, in_horizon.away)],
+                                       dtype=bool)]
+    gate = {(r.home, r.away): timing.forecast_gate(evidence[(r.home, r.away)], now,
+                                                   min_lead_hours=args.min_lead_hours,
+                                                   require_source=args.require_kickoff_source)
+            for r in in_horizon.itertuples()}
+    run["too_close_to_kickoff"] = [fixture_key(r.kickoff_utc, r.home, r.away) for r in in_horizon.itertuples()
+                                   if gate[(r.home, r.away)].reason == "too_close_to_kickoff"]
+    run["not_forecast"] = {fixture_key(r.kickoff_utc, r.home, r.away): gate[(r.home, r.away)].reason
+                           for r in in_horizon.itertuples() if not gate[(r.home, r.away)].eligible}
+    for r in in_horizon.itertuples():
+        g = gate[(r.home, r.away)]
+        if not g.eligible:
+            key = fixture_key(r.kickoff_utc, r.home, r.away)
+            prior = ledger.get_prediction(key) or ledger.find_prediction_for_match(key)
+            ledger.record_decision(run_id=stamp, decided_at=now,
+                                   match_id=timing.match_id(CURRENT_SEASON, r.home, r.away), fixture_key=key,
+                                   decision="already_in_ledger" if prior else "not_forecast", reason=g.reason,
+                                   effective_kickoff_utc=g.earliest_kickoff_utc, timing_basis=g.timing_basis)
+    window = in_horizon[np.asarray([gate[(h, a)].eligible for h, a in zip(in_horizon.home, in_horizon.away)],
+                                   dtype=bool)]
+    window = window.sort_values("kickoff_utc").reset_index(drop=True)
 
     champ_p = np.zeros((len(window), 3))
     prior_only, existing_rows = [], []
@@ -560,8 +654,15 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
             if np.max(np.abs(np.asarray(detail[i].pop("p_1x2")) - champ_p[i])) > 1e-6:
                 raise GateError(f"{key}: champion predict() and outcome probabilities disagree; refusing to record")
     challengers = challenger_probabilities(training, window, now, champ_p) if len(window) else {}
-    registered = {c["model_id"]: c for c in registry.get("challengers", [])}
+    # Only active challengers record forecasts. A challenger registered with a
+    # blocked status (e.g. V14, licence not obtained) is never recorded.
+    registered = {c["model_id"]: c for c in registry.get("challengers", [])
+                  if c.get("status", "active") == "active"}
 
+    newest_training = training["Date"].max().date().isoformat() if len(training) else None
+    recent_from = pd.Timestamp(now.astimezone(LONDON).date()) - pd.Timedelta(days=365)
+    recent = training[training["Date"] >= recent_from]
+    recent_counts = pd.concat([recent.HomeTeam, recent.AwayTeam]).value_counts().to_dict()
     forecasts, added, kept, added_ch = [], 0, 0, 0
     common = {"xi": params_cfg["xi"], "reg": params_cfg["reg"], "training_matches": int(len(training))}
     provenance = {"results_source": "wikipedia", "wikipedia_revid": wiki.revid,
@@ -570,15 +671,29 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
         key = fixture_key(row.kickoff_utc, row.home, row.away)
         p = [float(x) for x in champ_p[i]]
         existing = existing_rows[i]
+        ev = evidence[(row.home, row.away)]
+        schedule = ev.snapshot()
+        mid = timing.match_id(CURRENT_SEASON, row.home, row.away)
+        best_kickoff = ev.source_kickoff_utc or row.kickoff_utc.to_pydatetime()
         if existing is None:
+            mh, ma = model._team_name(row.home), model._team_name(row.away)
+            v2 = champion_payload_v2(
+                model, params, mh, ma, p_1x2=p, registry_champion=registry["champion"],
+                training_matches=len(training), training_sha256=data_hash, training_cutoff=as_of.date().isoformat(),
+                newest_training_date=newest_training,
+                recent_matches={row.home: int(recent_counts.get(row.home, 0)),
+                                row.away: int(recent_counts.get(row.away, 0))},
+                match_id=mid, season=CURRENT_SEASON, schedule=schedule,
+                warnings=[f"timing basis {schedule['timing_basis']}"]
+                if schedule["timing_basis"] in ("listing_window_assumption", "wikipedia_club_disagree") else [])
             ledger.record_prediction(
-                fixture_key=key, predicted_at=now, kickoff_at=row.kickoff_utc.to_pydatetime(),
+                fixture_key=key, predicted_at=now, kickoff_at=best_kickoff,
                 p_home=p[0], p_draw=p[1], p_away=p[2], model_version=params["model_version"],
                 expected_goals_home=detail[i]["expected_goals_home"],
                 expected_goals_away=detail[i]["expected_goals_away"],
                 code_sha=run["code_sha"], data_snapshot_hash=data_hash,
                 extra={**common, "prior_only": prior_only[i], **provenance,
-                       "top_scorelines": detail[i]["top_scorelines"]})
+                       "top_scorelines": detail[i]["top_scorelines"], **v2})
             added += 1
             status = "recorded"
         else:
@@ -586,9 +701,13 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
             status = "already_in_ledger" if existing["fixture_key"] == key else \
                 f"already_forecast_as {existing['fixture_key']}"
         ledger_key = key if existing is None else existing["fixture_key"]
+        ledger.record_decision(run_id=stamp, decided_at=now, match_id=mid, fixture_key=ledger_key,
+                               decision=status if status == "recorded" else "already_in_ledger",
+                               reason="eligible", effective_kickoff_utc=gate[(row.home, row.away)].earliest_kickoff_utc,
+                               timing_basis=schedule["timing_basis"])
         have = {c["model_id"] for c in ledger.challenger_predictions() if c["fixture_key"] == ledger_key}
-        kickoff = datetime.fromisoformat(existing["kickoff_at"]) if existing else row.kickoff_utc.to_pydatetime()
-        kickoff = min(kickoff, row.kickoff_utc.to_pydatetime())
+        kickoff = datetime.fromisoformat(existing["kickoff_at"]) if existing else best_kickoff
+        kickoff = min(kickoff, row.kickoff_utc.to_pydatetime(), best_kickoff)
         if existing is not None and challengers and set(registered) - have:
             # A challenger added after the champion forecast must not see more
             # information than the champion had (identical-information pairing).
@@ -609,12 +728,17 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
                 p_home=q[0], p_draw=q[1], p_away=q[2], model_version=registered[model_id]["model_version"],
                 code_sha=run["code_sha"], data_snapshot_hash=data_hash,
                 extra={"elo_diff": float(challengers["_elo_diff"][i]),
-                       "training_matches": int(len(training)), **provenance})
+                       "training_matches": int(len(training)), **provenance,
+                       **challenger_payload_v2(registered[model_id], training_matches=len(training),
+                                               training_sha256=data_hash, training_cutoff=as_of.date().isoformat(),
+                                               match_id=mid, schedule=schedule)})
             added_ch += 1
         forecasts.append({"fixture_key": key, "kickoff_utc": row.kickoff_utc.isoformat(),
                           "home": row.home, "away": row.away, "p_home": round(p[0], 4),
                           "p_draw": round(p[1], 4), "p_away": round(p[2], 4),
-                          "prior_only": prior_only[i], "status": status})
+                          "prior_only": prior_only[i], "status": status,
+                          "timing_basis": schedule["timing_basis"],
+                          "earliest_plausible_kickoff_utc": schedule["earliest_plausible_kickoff_utc"]})
     run.update({"status": "ok", "training_matches": int(len(training)), "training_data_sha256": data_hash,
                 "forecasts_recorded": added, "forecasts_already_in_ledger": kept,
                 "challenger_forecasts_recorded": added_ch, "forecasts": forecasts})

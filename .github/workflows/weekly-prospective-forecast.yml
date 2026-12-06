@@ -102,6 +102,7 @@ jobs:
         run: |
           set +e
           python scripts/run_prospective_forecast.py --fetch-wikipedia \
+            --fetch-club-schedules --club-schedules-snapshot data/raw/live/wikipedia_clubs_2026-27.json \
             --ledger "$LEDGER_DIR/ledger.sqlite" --output-dir "$LEDGER_DIR" | tee pipeline_stdout.json
           code=${PIPESTATUS[0]}
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
@@ -185,6 +186,7 @@ jobs:
             verify_ledger_update.json
             api_health.json
             api.log
+            data/raw/live/
 
       - name: Job summary
         if: always()

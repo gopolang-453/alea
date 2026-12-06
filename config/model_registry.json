@@ -6,7 +6,10 @@
     "model_version": "alea-dc-v2.4.1",
     "module": "alea_predictor_v2_4_1.py",
     "module_sha256": "4cfc61085ae742a550944a410ec81a1b21a47cc8ab7688bde0d879c7c24f022a",
-    "parameters": {"xi": 0.0018, "reg": 1.0},
+    "parameters": {
+      "xi": 0.0018,
+      "reg": 1.0
+    },
     "fit": "refit on every scheduled run on all results available before the run time (OpenFootball 2019-20..2025-26 + current-season Wikipedia results)",
     "frozen": true
   },
@@ -31,5 +34,47 @@
     "criteria": "paired ISO-week block bootstrap (2000 samples): challenger-minus-champion log-loss CI95 upper bound < 0 AND Brier difference <= 0, on settled prospective fixtures only",
     "automatic_promotion": false,
     "note": "Meeting the rule makes a challenger eligible for human review. The registry is never changed automatically."
-  }
+  },
+  "pending_challengers": [
+    {
+      "model_id": "v14_dc_shots_sot",
+      "model_version": "stage15-v14-dc-sot-a0.3-xi0.0025-v1",
+      "registered_at": "2026-12-06",
+      "status": "blocked_licence",
+      "config": {
+        "model_id": "v14_dc_shots_sot",
+        "model_version": "stage15-v14-dc-sot-a0.3-xi0.0025-v1",
+        "base": "alea_predictor_v2_4_1.fit_model (frozen champion code, unchanged)",
+        "pseudo_goals": {
+          "alpha": 0.3,
+          "shot_column": "shots_on_target",
+          "k": "goals/SOT ratio of the training rows"
+        },
+        "tau_on": "actual goals",
+        "xi": 0.0025,
+        "reg": 1.0,
+        "training_window": "same historical seasons and current-season results as the champion, same cutoff",
+        "data_dependencies": [
+          {
+            "field": "home_shots_on_target",
+            "per": "match",
+            "needed_from": "2019-20",
+            "needed_before": "forecast time"
+          },
+          {
+            "field": "away_shots_on_target",
+            "per": "match",
+            "needed_from": "2019-20",
+            "needed_before": "forecast time"
+          }
+        ]
+      },
+      "config_sha256": "de2b98688d193e94b4ba43d7780c9d58bff9a1f0f1ad3c55224797b30b05e008",
+      "licensed_shot_source": null,
+      "blocked_reason": "needs per-match shots on target from a source licensed for automated production use; football-data.co.uk (the research source) has no such licence. See docs/STAGE16_DATA_ACCESS.md.",
+      "activation": "requires (1) a licensed SOT source covering 2019-20 onwards and each new match before forecast time, (2) setting licensed_shot_source and status=active in a reviewed commit, (3) recording from the next scheduled run only; no retrospective forecasts",
+      "role": "shadow challenger only; can never replace the champion without a separate owner decision"
+    }
+  ],
+  "pending_challengers_note": "Entries here never record forecasts. The scheduled pipeline records only challengers with status 'active' (absent status = active, for the two Stage 9 entries)."
 }

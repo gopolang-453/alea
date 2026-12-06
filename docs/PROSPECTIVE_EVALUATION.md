@@ -29,11 +29,19 @@ Each champion forecast records:
 - `model_version` and `code_sha`
 - `training_data_sha256` and `training_matches`
 - the results-source revision
+- from Stage 16 on, a **v2 payload** inside `extra` (`payload_schema_version: 2`, `stages/stage16/payload.py`): identity, competition, schedule revision and kickoff basis, model ID/version/SHA, training fingerprint and cutoff, H/D/A, xG, the full Dixon-Coles score grid, top scorelines, parameters, market status (`unavailable`, never fabricated), confidence, warnings and data-quality flags, feature provenance and the champion/challenger role. Rows recorded earlier read as version 1 and are never back-filled; replay and settlement accept both.
 
 ### Pre-kickoff only
 
 - `record_prediction` refuses `predicted_at >= kickoff_at`.
 - The pipeline additionally requires a lead of at least 48 h (OpenFootball dates can be off by ±2 days).
+
+### Kickoff evidence and timing (R05, Stage 16)
+
+- Each run reads the Wikipedia club-season articles of both clubs and builds a `KickoffEvidence` per fixture (`stages/stage16/fixture_timing.py`). `kickoff_basis` distinguishes `placeholder_listing`, `listing`, `listing_date_only` and `played`. A listed time is never treated as an observed kickoff.
+- Schedule changes are stored append-only in `schedule_observations` (only when something changed) and turned into `RESCHEDULED`, `POSTPONED` or `CANCELLED` fixture events. The fixture key, and so the identity of the forecast, never changes. Disagreement between the two clubs' pages is logged and is not turned into an event.
+- The forecast gate uses the earliest plausible kickoff (the earlier of the club pages and the listing; without club evidence, the listed London date minus one day at 18:00). A fixture with unverifiable timing gets a `forecast_decisions` row with the reason, and no forecast.
+- After settlement every forecast is verified against the kickoff of record (`timing_verification` in the run file). A forecast found to be not strictly before kickoff is logged as an error and is never deleted.
 
 ### Duplicate prevention
 
@@ -98,3 +106,11 @@ The 300 minimum counts these pairs only. It does not count total forecasts, unse
 - **Bootstrap:** paired, and resampled over whole ISO weeks of candidate minus champion, giving percentile 95% CIs.
 
 Every Markdown report ends with a "Data sources and licences" section. It links CC BY-SA 4.0 for Wikipedia results and CC0 for OpenFootball fixtures.
+
+## Stage 16 reporting
+
+`scripts/stage16_trial_report.py` accounts for every eligible fixture (settled, pending, awaiting the scheduled run, not forecast with reason) and reports log-loss, Brier, RPS, accuracy, H/D/A recall, calibration, ECE, xG MAE, exact-score log-loss (v2 rows only), top-scoreline hit rate, breakdowns by probability range and team, challengers on identical fixtures, and the market (local only). Intervals use ISO-week blocks when there are at least 8 weeks; otherwise IID per-match intervals, labelled, because a block bootstrap over 2–3 weeks is degenerate.
+
+## Paper betting (Stage 16)
+
+The pre-declared rule is `config/paper_trial_rule.json`, and its SHA-256 is stored with each decision. The store is `stages/stage16/paper_trial.py` (append-only; decision after the forecast and before kickoff; odds observed at or before the decision; one decision per fixture; "no bet" decisions are recorded too). The CLI is `scripts/paper_trial.py`. No real money is used without a documented paper-trial assessment and explicit owner approval.

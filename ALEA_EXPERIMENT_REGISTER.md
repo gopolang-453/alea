@@ -92,6 +92,20 @@ Each record gives the hypothesis, the change and the decision. Results are in th
 
 **E15-23 — settled ledger versus the market.** n=20. Champion LL 0.9917, early market 1.0374, closing market 1.0257. Champion minus early market is −0.046 with IID CI [−0.128, +0.037]; the block bootstrap is degenerate with two weeks. Every ledger result agrees with football-data. Decision: no inference is possible; the minimum detectable gap at n=20 is about 0.11. File: `ledger_vs_market.json`.
 
+## Stage 16 records
+
+**E16-01 — kickoff evidence (R05).** Hypothesis: the Wikipedia club-season articles give reliable kickoff times. Dataset: all 20 articles (revisions fetched 6 Dec 2026) against football-data.co.uk E0_2627 Date/Time. Rule (pre-declared): accept as a timing source if at least 95% of played matches agree to the minute. Result: 129/129 agree. Uncertainty: one pairing (Liverpool–Sunderland) disagrees between the two clubs' pages and is left unverified. Decision: adopted as kickoff evidence; it is not a model input.
+
+**E16-02 — v2 payload (R06).** Not a model change. Forward-only schema; replay and settlement are tested for v1 and v2.
+
+**E16-03 — V14 shadow challenger.** Registry entry `pending_challengers.v14_dc_shots_sot`, `status: blocked_licence`, config hash fixed. Production code refuses to record it unless it is `active` and has a licensed shot source. Decision: **BLOCKED** (no licensed shot data).
+
+**E16-04 — prospective trial accounting.** Official ledger (prospective-ledger 76cf1c4): 30 forecasts, 20 settled, 10 pending, 8 awaiting the scheduled run, 0 missing. Champion LL 0.9917 [0.847, 1.133] (IID, 2 weeks). Challengers worse on identical fixtures (equal-average DC +0.027 [+0.005, +0.048]; Elo ordered logit +0.057 [+0.013, +0.100]). Champion − early market −0.046 [−0.128, +0.033]. Decision: no inference; continue collecting.
+
+**E16-05 — paper-betting rule (pre-declared).** Rule `config/paper_trial_rule.json` (sha256 `3a13f7cf…`) was declared before any result was computed: the highest-EV outcome if EV = p×odds − 1 ≥ 0.05, flat 1 unit, raw B365 early odds. Dataset: 2,280 Stage 9 champion predictions; holdout 380. Baseline: not betting (ROI 0). Result at the declared edge: all 2,280 give 1,552 bets, ROI −0.064 [−0.154, +0.036], max drawdown 155.6 units, CLV against close +0.014 raw but −0.039 de-vigged; holdout gives 250 bets, ROI −0.101 [−0.332, +0.157]. Every threshold in the grid (0, 0.02, 0.05, 0.10) has negative ROI in every sample. The model's claimed EV (+0.25) is a winner's-curse artefact. Decision: **no betting edge**; real money not recommended; the prospective paper trial needs decision-time odds (`docs/STAGE16_DATA_ACCESS.md`). File: `results/stage16/paper_backtest.json`.
+
+**E16-06 — promoted-team audit.** See R14. Decision: no change; candidate challenger hypothesis recorded.
+
 ## Limitations of the holdout
 
 The 2025-26 holdout was already the Stage 9 reporting window. In Stage 15 its numbers were printed next to the development numbers for every variant, so it cannot be treated as a pristine test for V14. The only genuinely untouched window is 2026-27 (E15-19, n=130) together with the prospective ledger. That is why V14 is not promoted.

@@ -124,6 +124,7 @@ def restore_ledger(backup: str | Path, manifest: Dict[str, Any], destination: st
 _PRESERVED_TABLES = (
     "predictions", "outcomes", "challenger_predictions", "fixture_events",
     "result_observations", "outcome_corrections", "data_quality_issues", "runs",
+    "schedule_observations", "forecast_decisions",
 )
 
 
