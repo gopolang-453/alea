@@ -1,0 +1,45 @@
+{
+ "model_variant_V14_minus_V00": {
+  "n_observed": 2280,
+  "mean": -0.004118944152185362,
+  "sd_per_match": 0.055592275399670654,
+  "iso_week_design_effect": 0.951232839159598,
+  "n_for_80pct_power": {
+   "0.002": 5769,
+   "0.005": 923,
+   "0.01": 231,
+   "0.02": 58
+  }
+ },
+ "champion_minus_closing_market": {
+  "n_observed": 1140,
+  "mean": 0.022150779970886117,
+  "sd_per_match": 0.18274766969472944,
+  "iso_week_design_effect": 0.9344202742949843,
+  "n_for_80pct_power": {
+   "0.002": 61235,
+   "0.005": 9798,
+   "0.01": 2450,
+   "0.02": 613
+  }
+ },
+ "champion_absolute_log_loss": {
+  "n_observed": 2280,
+  "mean": 0.9875845927513293,
+  "sd_per_match": 0.4750832373984735,
+  "iso_week_design_effect": 0.8322976545309299,
+  "n_for_80pct_power": {
+   "0.002": 368609,
+   "0.005": 58978,
+   "0.01": 14745,
+   "0.02": 3687
+  },
+  "n_for_ci_halfwidth": {
+   "0.01": 7217,
+   "0.02": 1805,
+   "0.05": 289
+  }
+ },
+ "ledger_20_settled_min_detectable_gap": 0.11448291715930033,
+ "ledger_300_settled_min_detectable_gap": 0.029559362105547562
+}

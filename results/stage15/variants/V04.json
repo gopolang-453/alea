@@ -1,0 +1,10 @@
+{
+ "id": "V04",
+ "desc": "xi=0.0025 (faster decay)",
+ "xi": 0.0025,
+ "reg": 1.0,
+ "n": 2280,
+ "seconds": 4.5,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

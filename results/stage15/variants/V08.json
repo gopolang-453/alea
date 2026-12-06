@@ -1,0 +1,11 @@
+{
+ "id": "V08",
+ "desc": "shots-on-target blend alpha=0.3",
+ "shots": 0.3,
+ "xi": 0.0018,
+ "reg": 1.0,
+ "n": 2280,
+ "seconds": 4.6,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

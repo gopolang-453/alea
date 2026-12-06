@@ -1,0 +1,10 @@
+{
+ "id": "V12",
+ "desc": "xi=0.0030",
+ "xi": 0.003,
+ "reg": 1.0,
+ "n": 2280,
+ "seconds": 4.7,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

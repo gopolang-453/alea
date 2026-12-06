@@ -1,0 +1,72 @@
+{
+ "n_settled": 20,
+ "n_listed_date_differs_from_played_date": 9,
+ "results_agree_with_football_data": true,
+ "champion_ll": 0.9917314771278324,
+ "early_market_ll": 1.0373925506891557,
+ "closing_market_ll": 1.0257242071196024,
+ "champion_minus_early": {
+  "mean": -0.045661073561323054,
+  "lo": -0.046744194811212815,
+  "hi": -0.044577952311433314,
+  "p_le_0": 1.0,
+  "method": "iso_week_block",
+  "samples": 2000
+ },
+ "champion_minus_closing": {
+  "mean": -0.033992729991769687,
+  "lo": -0.036460016165675374,
+  "hi": -0.031525443817864,
+  "p_le_0": 1.0,
+  "method": "iso_week_block",
+  "samples": 2000
+ },
+ "note": "only 2 ISO-week blocks: the block bootstrap is degenerate; use the IID intervals",
+ "champion_minus_early_iid": {
+  "mean": -0.045661073561323054,
+  "lo": -0.12750981551012106,
+  "hi": 0.03686188014703853,
+  "p_le_0": 0.845,
+  "method": "iid",
+  "samples": 2000
+ },
+ "champion_minus_closing_iid": {
+  "mean": -0.033992729991769687,
+  "lo": -0.11620491610304454,
+  "hi": 0.048795021481178334,
+  "p_le_0": 0.762,
+  "method": "iid",
+  "samples": 2000
+ },
+ "played_minus_listed_days": [
+  -1,
+  -1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "champion_argmax_correct": 8,
+ "early_market_argmax_correct": 10,
+ "min_p_actual_champion": 0.22787793884911117,
+ "mean_p_actual_champion": 0.391429780635919,
+ "mean_p_actual_early_market": 0.38395578265981606,
+ "max_abs_prob_diff_champion_vs_early_market": 0.24833375797394264,
+ "draws_observed": 7,
+ "challenger_dc_elo_equal_average_ll": 1.018417245423168,
+ "challenger_elo_ordered_logit_ll": 1.0485410880399741
+}

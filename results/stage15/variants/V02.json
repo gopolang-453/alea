@@ -1,0 +1,11 @@
+{
+ "id": "V02",
+ "desc": "A04: decay origin = fold cutoff instead of latest training match",
+ "origin": "cutoff",
+ "xi": 0.0018,
+ "reg": 1.0,
+ "n": 2280,
+ "seconds": 4.5,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

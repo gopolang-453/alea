@@ -1,0 +1,10 @@
+{
+ "id": "V05",
+ "desc": "reg=0.3 (weaker shrinkage)",
+ "reg": 0.3,
+ "xi": 0.0018,
+ "n": 2280,
+ "seconds": 4.9,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

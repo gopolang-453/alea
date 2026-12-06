@@ -1,0 +1,52 @@
+{
+ "n_paths": 200000,
+ "h": 0.05,
+ "params": {
+  "L_H": 1.45,
+  "L_A": 1.15,
+  "kappa": 2.0,
+  "sigma": 0.6,
+  "T": 1.0,
+  "steps": 90
+ },
+ "p_home_win": 0.443905,
+ "p_home_win_conditional": 0.44299958042457666,
+ "FD_CRN": {
+  "estimate": 0.21215,
+  "se": 0.0032221908385551903,
+  "per_sample_var": 2.0765027600138
+ },
+ "MALLIAVIN_weight": {
+  "estimate": 0.2156220774259782,
+  "se": 0.004986780061603189,
+  "per_sample_var": 4.973595076560621
+ },
+ "REF_conditionalMC_FD": {
+  "estimate": 0.21391551904903838,
+  "se": 6.225912594837737e-05,
+  "per_sample_var": 0.000775239752771183
+ },
+ "MALLIAVIN_weight_control_variate": {
+  "estimate": 0.21578710646738922,
+  "se": 0.0036772375319186527,
+  "per_sample_var": 2.7044151732302364
+ },
+ "variance_ratio_FD_over_Malliavin": 0.7678195199347153,
+ "FD_variance_by_h": {
+  "0.2": {
+   "estimate": 0.21395,
+   "se": 0.0031276514502213766,
+   "per_sample_var": 0.48911017970359405
+  },
+  "0.05": {
+   "estimate": 0.2056,
+   "se": 0.006346288545879879,
+   "per_sample_var": 2.0137689153783076
+  },
+  "0.01": {
+   "estimate": 0.219,
+   "se": 0.01476635164496695,
+   "per_sample_var": 10.902257045140907
+  }
+ }
+}
