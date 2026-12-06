@@ -1,0 +1,10 @@
+{
+ "id": "V07",
+ "desc": "reg=0 (A02: unpenalised)",
+ "reg": 0.0,
+ "xi": 0.0018,
+ "n": 2280,
+ "seconds": 5.0,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

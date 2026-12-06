@@ -1,0 +1,11 @@
+{
+ "id": "V01",
+ "desc": "A04: decay weights normalised to mean 1 (effective reg constant over time)",
+ "weight_norm": true,
+ "xi": 0.0018,
+ "reg": 1.0,
+ "n": 2280,
+ "seconds": 4.6,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

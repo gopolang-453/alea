@@ -1,0 +1,12 @@
+{
+ "id": "V16",
+ "desc": "shots alpha=0.4 (all shots HS instead of HST)",
+ "shots": 0.4,
+ "shot_col": "HS",
+ "xi": 0.0018,
+ "reg": 1.0,
+ "n": 2280,
+ "seconds": 4.4,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

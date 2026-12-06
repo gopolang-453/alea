@@ -1,0 +1,11 @@
+{
+ "id": "V15",
+ "desc": "shots alpha=0.3 + reg=3",
+ "shots": 0.3,
+ "reg": 3.0,
+ "xi": 0.0018,
+ "n": 2280,
+ "seconds": 4.2,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

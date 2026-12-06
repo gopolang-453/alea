@@ -1,0 +1,24 @@
+# ALEA repair register (Stage 15)
+
+The ALEA-A01…A08 IDs come from `docs/FORECAST_FAILURE_DIAGNOSIS_2026-12-02.md` (PR #6, Stage 14 findings). The R-IDs are new in Stage 15. Later documents refer to issues by these IDs.
+
+| Issue ID | Root cause | Severity | Component | Correction | Implementation | Tests | Regression risk | Final status |
+|---|---|---|---|---|---|---|---|---|
+| ALEA-A01 | Upstream openfootball lists 66 matches in 2019-20 with dates shifted by one year | High (potential leakage) | Data ingestion | Correction manifest in the fetcher; store verified; live runs replayed | `scripts/fetch_openfootball.py` (pre-existing); E15-01 replay | L02, L03; `replay_report.json` (30/30 exact; live runs used corrected dates) | Low | **Resolved — no live forecast affected** |
+| ALEA-A02 | r=0 is allowed; the default `tune_params` grid includes 0 and picks it at 3/7 season starts (E15-22); unpenalised ratings explode for promoted teams (V07) | High in the tuned path; none in production | Champion fitting/tuning | Production registry fixed at r=1; dev grid excludes 0; champion frozen and documented | Dev candidate (PR #7); registry config | `test_stage15_guards.py` (3 A02 tests) | Low | **Guarded; champion's own tuner remains defective by design (frozen)** |
+| ALEA-A03 | Concern that the IID bootstrap understates uncertainty | Medium | Evaluation | Week-block bootstrap compared everywhere | `harness.paired_ci` | E15-05 | None | **Closed — design effect 0.93–0.95; no conclusion changes** |
+| ALEA-A04 | Decay origin = newest training match, and weights are not normalised | Low | Champion objective | Measured, not changed | V01, V02, V11 | E15-06/07 | None | **Closed — effect ≈ 0** |
+| ALEA-A05 | Training rows not filtered by `available_at` in a backtest path | Medium | Backtest | Dev filters `available_at <= cutoff`; the champion keeps its date filter (frozen) | PR #7; harness | L01, L04 | Low | **Fixed in dev; champion documented** |
+| ALEA-A06 | Closing odds used as the benchmark, although they are not available at forecast time | Medium (fairness) | Market benchmark | Early-odds benchmark added; timing verified from the football-data notes | `exp_market_devig.py` | E15-03; L05 | None | **Verified — gap 0.016 against early odds, 0.022 against closing** |
+| ALEA-A07 | Single-start numerical-gradient optimiser | Medium (suspected) | Champion optimiser | Analytic gradient plus multi-start comparison | `exp_optimizer_check.py` | E15-02 | None | **Not a defect** |
+| ALEA-A08 | Legacy `validate_data` only warns | Medium | Data validation | Confirmed it is not on any fit path; the fail-closed validator is used | — | `test_stage15_guards.py` (A08 ×2) | Low | **Closed with tests** |
+| R01 | `dev/alea_predictor_dev.py` on main is a 34-byte placeholder | High | Dev candidate | Full source restored from ffa66a7 with the global warning filter removed | PR #7 (dc59236) | dev/tests, CI green | Low | **Fixed in PR #7 (awaiting merge)** |
+| R02 | A regression test could never fail | Medium | Tests | Test rewritten to assert behaviour | PR #7 | itself | Low | **Fixed in PR #7** |
+| R03 | `dev/tests` not collected by pytest or CI | Medium | CI | Added to `testpaths` | `pytest.ini` (PR #7) | CI | Low | **Fixed** |
+| R04 | No independent check of ledger timing or immutability across history | Medium | Ledger | Git-history audit | `scripts/audit_ledger_history.py` | `tests/test_ledger_history_audit.py` (4) | Low | **Implemented and verified** |
+| R05 | `kickoff_at` is the listed date at 15:00; reschedules are not detected (9/20 fixtures moved) | Medium | Live pipeline / ledger | Needs real kickoff times and `RESCHEDULED` events | — | — | Medium (touches live pipeline) | **Outstanding but actionable** (needs a fixtures source with times) |
+| R06 | Ledger payload is missing xG (first 10 rows), the full score distribution, odds and warnings | Low | Ledger schema | Forward-only enrichment with a payload version bump | — | — | Medium (re-run equality check) | **Outstanding but actionable** |
+| R07 | Nothing prevented the uncorrected 2019-20 frame from being used | High | Tests | Guard test | `test_stage15_temporal_leakage.py::L03` | L03 | None | **Implemented** |
+| R08 | The Stage 14 96,372-byte dev file (SHA `9272923a…`) was never pushed | Medium (evidence) | Provenance | Searched every object in alea and connectimus | `ALEA_SOURCE_RESTORATION_REPORT.md` | — | — | **Blocked — unrecoverable; hash not claimed** |
+| R09 | API is not publicly deployed | Low | Deployment | Read-only API verified locally (all GET 200, POST 405, ledger hash unchanged) | `scripts/serve_api.py --ledger` | `test_stage11_api.py` | — | **Blocked — needs hosting decision or credentials** |
+| R10 | Licensed shots, xG, injury, line-up and time-stamped odds data unavailable | High (for performance) | Features | — | Scaffolding in stages 4–6 | stage4–6 safety tests | — | **Blocked — external data licensing** |

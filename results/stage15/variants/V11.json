@@ -1,0 +1,11 @@
+{
+ "id": "V11",
+ "desc": "weight-normalised + reg=4 (A04 with matched strength)",
+ "weight_norm": true,
+ "reg": 4.0,
+ "xi": 0.0018,
+ "n": 2280,
+ "seconds": 4.6,
+ "all_fits_success": true,
+ "store_fingerprint": null
+}

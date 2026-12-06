@@ -1,0 +1,242 @@
+{
+  "run_at_utc": "2026-11-24T14:36:11.901854+00:00",
+  "recorded_training_sha256": "3768d90f115ce4bdd4d39155b9d128033a10dbcbcfa97dbe43b12cea1cface50",
+  "variants": {
+    "corrected_dates": {
+      "sha256": "3768d90f115ce4bdd4d39155b9d128033a10dbcbcfa97dbe43b12cea1cface50",
+      "n": 2770,
+      "matches_recorded_hash": true,
+      "home_adv": 0.19375259790141933,
+      "rho": -0.060136146821475917
+    },
+    "uncorrected_2019_20_dates": {
+      "sha256": "ccae217ad84a79f8f8c7d4acf7146b7bb542d25cf4fca8031b2a572ef261f198",
+      "n": 2770,
+      "matches_recorded_hash": false,
+      "home_adv": 0.19369133634660135,
+      "rho": -0.06013745355608377
+    }
+  },
+  "forecasts": [
+    {
+      "fixture_key": "2026-11-28|arsenal|manchester city",
+      "recorded": [
+        0.4601464365646935,
+        0.27675437076571535,
+        0.2630991926695911
+      ],
+      "outcome": "D",
+      "corrected_dates": [
+        0.4601464365646935,
+        0.27675437076571535,
+        0.2630991926695911
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.4606268970066391,
+        0.27668014439643474,
+        0.26269295859692615
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.0004804604419456071
+    },
+    {
+      "fixture_key": "2026-11-28|brighton and hove albion|newcastle united",
+      "recorded": [
+        0.5028229339646942,
+        0.2401884928836025,
+        0.2569885731517032
+      ],
+      "outcome": "A",
+      "corrected_dates": [
+        0.5028229339646942,
+        0.2401884928836025,
+        0.2569885731517032
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.5028352831810831,
+        0.24019414696077235,
+        0.25697056985814454
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 1.8003293558666034e-05
+    },
+    {
+      "fixture_key": "2026-11-28|crystal palace|hull city",
+      "recorded": [
+        0.29666446426425835,
+        0.30915488246667433,
+        0.39418065326906737
+      ],
+      "outcome": "A",
+      "corrected_dates": [
+        0.29666446426425835,
+        0.30915488246667433,
+        0.3941806532690674
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 5.551115123125783e-17,
+      "uncorrected_2019_20_dates": [
+        0.2968193978355972,
+        0.3091547541644698,
+        0.39402584799993295
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.00015493357133883334
+    },
+    {
+      "fixture_key": "2026-11-28|everton|liverpool",
+      "recorded": [
+        0.2526514525139888,
+        0.269843501124745,
+        0.47750504636126617
+      ],
+      "outcome": "D",
+      "corrected_dates": [
+        0.2526514525139888,
+        0.269843501124745,
+        0.47750504636126617
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.25280031229674815,
+        0.26990294144223365,
+        0.47729674626101815
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.0002083001002480267
+    },
+    {
+      "fixture_key": "2026-11-28|fulham|bournemouth",
+      "recorded": [
+        0.37391859194417737,
+        0.2795766596859161,
+        0.3465047483699064
+      ],
+      "outcome": "A",
+      "corrected_dates": [
+        0.37391859194417737,
+        0.2795766596859161,
+        0.3465047483699064
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.3736966384387295,
+        0.27962336069753113,
+        0.34668000086373935
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.0002219535054478472
+    },
+    {
+      "fixture_key": "2026-11-28|ipswich town|aston villa",
+      "recorded": [
+        0.2327040240206021,
+        0.22787793884911117,
+        0.5394180371302868
+      ],
+      "outcome": "D",
+      "corrected_dates": [
+        0.2327040240206021,
+        0.22787793884911117,
+        0.5394180371302868
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.23263098496363938,
+        0.22781231333399113,
+        0.5395567017023696
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.0001386645720827806
+    },
+    {
+      "fixture_key": "2026-11-28|leeds united|coventry city",
+      "recorded": [
+        0.5542294034964685,
+        0.23344347477126073,
+        0.21232712173227083
+      ],
+      "outcome": "H",
+      "corrected_dates": [
+        0.5542294034964685,
+        0.23344347477126073,
+        0.21232712173227083
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.5541778382039854,
+        0.233452922792259,
+        0.2123692390037556
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 5.156529248317998e-05
+    },
+    {
+      "fixture_key": "2026-11-28|manchester united|brentford",
+      "recorded": [
+        0.39883878513844284,
+        0.2510803338431686,
+        0.3500808810183886
+      ],
+      "outcome": "A",
+      "corrected_dates": [
+        0.39883878513844284,
+        0.2510803338431686,
+        0.3500808810183886
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.39860121797399833,
+        0.25109760825429756,
+        0.35030117377170406
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.00023756716444450765
+    },
+    {
+      "fixture_key": "2026-11-28|nottingham forest|chelsea",
+      "recorded": [
+        0.362414417546352,
+        0.26731886987377423,
+        0.3702667125798738
+      ],
+      "outcome": "H",
+      "corrected_dates": [
+        0.362414417546352,
+        0.26731886987377423,
+        0.3702667125798738
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.36224916099041976,
+        0.26735114943498134,
+        0.3703996895745989
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.0001652565559322472
+    },
+    {
+      "fixture_key": "2026-11-28|sunderland|tottenham",
+      "recorded": [
+        0.3542664784325243,
+        0.2954229952001156,
+        0.3503105263673601
+      ],
+      "outcome": "A",
+      "corrected_dates": [
+        0.3542664784325243,
+        0.2954229952001156,
+        0.3503105263673601
+      ],
+      "max_abs_diff_vs_recorded_corrected_dates": 0.0,
+      "uncorrected_2019_20_dates": [
+        0.3543865916604339,
+        0.2953972440662495,
+        0.3502161642733167
+      ],
+      "max_abs_diff_vs_recorded_uncorrected_2019_20_dates": 0.00012011322790961287
+    }
+  ],
+  "date_effect_corrected_minus_uncorrected_pp": {
+    "mean_abs": 0.011978784835941503,
+    "max_abs": 0.04804604419456071
+  },
+  "log_loss_settled": {
+    "recorded": 1.1126681431741343,
+    "corrected_dates": 1.1126681431741343,
+    "uncorrected_2019_20_dates": 1.1127164136094394
+  },
+  "n_settled": 10
+}
