@@ -10,7 +10,7 @@ Outstanding repairs, prospective validation, prediction performance and controll
 - **Prospective trial (ledger `c8db9b3`):** 40 champion forecasts, 30 settled, 10 pending, none missing, none edited. The champion's log-loss is 1.045 [0.914, 1.165] (it was 0.992 on the first 20) and it beats both recorded challengers on identical fixtures. Against the early market on the 20 fixtures football-data.co.uk has published so far, the gap is −0.046 [−0.128, +0.033], so **no superiority claim is possible**. About 920 paired fixtures are needed to detect a 0.005 difference.
 - **Betting readiness: not ready, and no real money.** The pre-declared paper rule loses at every threshold on 2,280 historical matches (ROI −0.064 [−0.154, +0.036] at the declared edge; holdout −0.101 [−0.332, +0.157]), and its de-vigged CLV is negative (−0.039). Consistent with Stage 15, the champion carries no information beyond the market. The prospective paper trial is built, but valid records need odds captured at decision time, which ALEA does not yet collect.
 - **V14 (shots) is BLOCKED** because no licensed shot source exists. It is prepared as a shadow challenger, and the code refuses to run it.
-- **Continuation (same day):** R14 was pre-registered (commit `bb96234`, before any run) and accepted only as a **shadow challenger** (`promoted_offset_d005_k10`). It makes a validation gain of −0.0013 LL [−0.0022, −0.0006], n=760, and a neutral 2025-26 result of +0.0005 [−0.0005, +0.0013], n=380. Decision-time odds capture, the automated paper trial and the football-data.org second kickoff source are implemented and tested, but they are **BLOCKED on owner secrets** (`ODDS_API_KEY`, `PAPER_TRIAL_KEY`, `FOOTBALL_DATA_ORG_TOKEN`). Cron lateness was mitigated (R16) and the paper-rule declaration timing documented (R15). The suite now has 346 passing tests and 3 skips.
+- **Continuation (same day):** R14 was pre-registered (commit `bb96234`, before any run) and accepted only as a **shadow challenger** (`promoted_offset_d005_k10`). It makes a validation gain of −0.0013 LL [−0.0022, −0.0006], n=760, and a neutral 2025-26 result of +0.0005 [−0.0005, +0.0013], n=380. Decision-time odds capture, the automated paper trial and the football-data.org second kickoff source are implemented and tested, but they are **BLOCKED on owner secrets** (`ODDS_API_KEY`, `PAPER_TRIAL_KEY`, `FOOTBALL_DATA_ORG_TOKEN`). Cron lateness was mitigated (R16) and the paper-rule declaration timing documented (R15). The suite had 346 passing tests and 3 skips at the continuation. A re-run on main `bd2e66f` (6 Dec) gave **354 passed, 3 skipped** in 456 s.
 
 ## B. Integration
 
@@ -109,7 +109,7 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 - Odds-capture client, automated paper trial and encrypted store implemented and tested (E16-08).
 - football-data.org second-source client implemented and tested (E16-09).
 - R15 documented; R16 cron mitigation in place.
-- Full suite: 346 passed, 3 skipped (local data absent).
+- Full suite on main `bd2e66f`: 354 passed, 3 skipped (local data absent), 456 s.
 
 - First live run with the Stage 16 code (run 47690248380, ledger c8db9b3): events, v2 rows and commit gate verified, and earlier rows independently confirmed byte-identical.
 
@@ -150,4 +150,5 @@ See `docs/STAGE16_DATA_ACCESS.md` for costs, licences, coverage, timestamps and 
 | 12 | Decision-time odds and automated paper trial | Built; BLOCKED on secrets | E16-08; 8 tests |
 | 13 | football-data.org second source | Built; BLOCKED on token | E16-09; 8 tests |
 | 14 | R15 rule timing, R16 cron lateness | Documented / mitigated | repair register |
-| 15 | Full suite after continuation | 346 passed, 3 skipped | local run |
+| 15 | Full suite on main `bd2e66f` | 354 passed, 3 skipped | local run, 6 Dec |
+| 16 | First live run with Stage 16 code | Done | run 47690248380; ledger c8db9b3; prior rows byte-identical |
