@@ -136,6 +136,12 @@ def test_shin_and_value_arithmetic():
     print("PASS Shin sums to 1 and value-engine EV is p*odds-1")
 
 
+def test_champion_still_has_blanket_filter_documented():
+    """The frozen champion is not modified; this records (not fixes) ALEA-A05 in v2.4.1."""
+    champ = (Path(__file__).resolve().parents[2] / "alea_predictor_v2_4_1.py").read_text()
+    assert 'warnings.filterwarnings("ignore")' in champ
+
+
 def test_warnings_are_not_globally_suppressed():
     """Stage 14 regression: the development candidate must not silence all warnings.
     Numerical and optimisation problems must remain visible."""
@@ -148,12 +154,24 @@ def test_warnings_are_not_globally_suppressed():
             "dev candidate source still contains warnings.filterwarnings('ignore'). "
             "Stage 14 requires numerical warnings to be visible."
         )
-    # 2. Runtime: a RuntimeWarning must be recordable (not swallowed by a blanket filter).
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        warnings.warn("stage14-test-warning", RuntimeWarning)
-    if not any(issubclass(w.category, RuntimeWarning) for w in caught):
-        raise SystemExit("RuntimeWarning was not recorded — a blanket filter is still active")
+    # 2. Runtime: re-importing the module must not install a blanket ignore filter.
+    #    (Stage 15 fix: the previous check called simplefilter("always") itself, which overrides
+    #    any blanket filter, so it could never fail. This version inspects warnings.filters.)
+    import importlib.util
+    path = Path(__file__).resolve().parents[1] / "alea_predictor_dev.py"
+    with warnings.catch_warnings():
+        warnings.resetwarnings()
+        spec = importlib.util.spec_from_file_location("alea_predictor_dev_reimport", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        blanket = [f for f in warnings.filters
+                   if f[0] == "ignore" and f[1] is None and f[2] is Warning and f[3] is None and f[4] == 0]
+        if blanket:
+            raise SystemExit("importing the dev candidate installed a blanket warnings 'ignore' filter")
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.warn("stage14-test-warning", RuntimeWarning)
+        if not any(issubclass(w.category, RuntimeWarning) for w in caught):
+            raise SystemExit("RuntimeWarning was not recorded after importing the dev candidate")
     print("PASS warnings are not globally suppressed")
 
 
