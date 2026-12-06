@@ -2,106 +2,113 @@
   "challengers": {
     "dc_elo_equal_average": {
       "challenger": {
-        "accuracy": 0.45,
-        "actual_draw_rate": 0.35,
-        "brier": 0.6117475567568847,
-        "log_loss": 1.018417245423168,
-        "mean_p_draw": 0.254546168100945,
-        "n": 20,
-        "rps": 0.1895500737012164
+        "accuracy": 0.36666666666666664,
+        "actual_draw_rate": 0.4,
+        "brier": 0.6564137314970732,
+        "log_loss": 1.079431663926834,
+        "mean_p_draw": 0.2516218478437501,
+        "n": 30,
+        "rps": 0.19883094665717524
       },
       "champion_same_fixtures": {
-        "accuracy": 0.4,
-        "actual_draw_rate": 0.35,
-        "brier": 0.5924653363405257,
-        "log_loss": 0.991731477127832,
-        "mean_p_draw": 0.2582496515092104,
-        "n": 20,
-        "rps": 0.18198270008908035
+        "accuracy": 0.3333333333333333,
+        "actual_draw_rate": 0.4,
+        "brier": 0.6301889073527481,
+        "log_loss": 1.0451708460672793,
+        "mean_p_draw": 0.25651087073240486,
+        "n": 30,
+        "rps": 0.18875839324290553
       },
-      "decision": "insufficient data (20 of 300 paired settled fixtures)",
-      "forecasts_recorded": 30,
+      "decision": "insufficient data (30 of 300 paired settled fixtures)",
+      "forecasts_recorded": 40,
       "model_version": "stage9-dc-elo-equal-average-v1",
-      "n_paired": 20,
+      "n_paired": 30,
       "paired": {
         "brier_ci95": [
-          0.014219632523909082,
-          0.02434480830880928
+          0.02434480830880928,
+          0.027164832062082644
         ],
-        "brier_diff": 0.01928222041635918,
+        "brier_diff": 0.026224824144324855,
         "log_loss_ci95": [
-          0.02058536285492633,
-          0.03278617373574444
+          0.03278617373574444,
+          0.034998139921459975
         ],
-        "log_loss_diff": 0.026685768295335387,
+        "log_loss_diff": 0.0342608178595548,
         "n_week_blocks": 2
       },
-      "rps_diff": 0.007567373612136052,
+      "rps_diff": 0.010072553414269714,
       "settled_but_not_paired": {}
     },
     "elo_ordered_logit": {
       "challenger": {
-        "accuracy": 0.4,
-        "actual_draw_rate": 0.35,
-        "brier": 0.6337923254865927,
-        "log_loss": 1.0485410880399744,
-        "mean_p_draw": 0.25084268469267956,
-        "n": 20,
-        "rps": 0.19836205369431062
+        "accuracy": 0.3333333333333333,
+        "actual_draw_rate": 0.4,
+        "brier": 0.6861852525242553,
+        "log_loss": 1.1196058053737805,
+        "mean_p_draw": 0.24673282495509513,
+        "n": 30,
+        "rps": 0.2104925105967902
       },
       "champion_same_fixtures": {
-        "accuracy": 0.4,
-        "actual_draw_rate": 0.35,
-        "brier": 0.5924653363405257,
-        "log_loss": 0.991731477127832,
-        "mean_p_draw": 0.2582496515092104,
-        "n": 20,
-        "rps": 0.18198270008908035
+        "accuracy": 0.3333333333333333,
+        "actual_draw_rate": 0.4,
+        "brier": 0.6301889073527481,
+        "log_loss": 1.0451708460672793,
+        "mean_p_draw": 0.25651087073240486,
+        "n": 30,
+        "rps": 0.18875839324290553
       },
-      "decision": "insufficient data (20 of 300 paired settled fixtures)",
-      "forecasts_recorded": 30,
+      "decision": "insufficient data (30 of 300 paired settled fixtures)",
+      "forecasts_recorded": 40,
       "model_version": "stage9-elo-ordered-logit-v1",
-      "n_paired": 20,
+      "n_paired": 30,
       "paired": {
         "brier_ci95": [
-          0.03116157693679276,
-          0.051492401355341125
+          0.051492401355341125,
+          0.05824831707958961
         ],
-        "brier_diff": 0.04132698914606694,
+        "brier_diff": 0.05599634517150678,
         "log_loss_ci95": [
-          0.0440870706311278,
-          0.06953215119315591
+          0.06953215119315591,
+          0.07688636336317378
         ],
-        "log_loss_diff": 0.05680961091214186,
+        "log_loss_diff": 0.07443495930650114,
         "n_week_blocks": 2
       },
-      "rps_diff": 0.016379353605230268,
+      "rps_diff": 0.02173411735388467,
+      "settled_but_not_paired": {}
+    },
+    "promoted_offset_d005_k10": {
+      "decision": "insufficient data (0 of 300 paired settled fixtures)",
+      "forecasts_recorded": 10,
+      "model_version": "stage16-r14-promoted-offset-d0.05-k10-v1",
+      "n_paired": 0,
       "settled_but_not_paired": {}
     }
   },
   "champion": {
-    "accuracy": 0.4,
+    "accuracy": 0.3333333333333333,
     "accuracy_ci95": [
       0.2,
-      0.6
+      0.4
     ],
-    "actual_draw_rate": 0.35,
-    "brier": 0.5924653363405257,
+    "actual_draw_rate": 0.4,
+    "brier": 0.6301889073527481,
     "brier_ci95": [
-      0.5028026726239944,
+      0.6042193610005938,
       0.6821280000570572
     ],
-    "log_loss": 0.991731477127832,
+    "log_loss": 1.0451708460672793,
     "log_loss_ci95": [
-      0.8707948110815307,
+      1.011422197513852,
       1.1126681431741343
     ],
-    "mean_p_draw": 0.2582496515092104,
-    "n": 20,
+    "mean_p_draw": 0.25651087073240486,
+    "n": 30,
     "n_week_blocks": 2,
-    "rps": 0.18198270008908035,
+    "rps": 0.18875839324290553,
     "rps_ci95": [
-      0.1309057454856149,
+      0.16660776251808534,
       0.2330596546925458
     ]
   },
@@ -109,165 +116,392 @@
   "counts": {
     "by_status": {
       "pending": 10,
-      "settled": 20
+      "settled": 30
     },
-    "challenger_forecasts": 60,
-    "champion_forecasts": 30,
-    "scored": 20
+    "challenger_forecasts": 90,
+    "champion_forecasts": 40,
+    "scored": 30
   },
-  "data_quality_issues": [],
-  "events": [],
+  "data_quality_issues": [
+    {
+      "code": "schedule_kickoff_disagreement",
+      "detail": "club pages disagree: [('2026\u201327 Liverpool F.C. season', '2026-12-02T19:30:00+00:00'), ('2026\u201327 Sunderland A.F.C. season', '2026-12-02T20:00:00+00:00')]",
+      "fixture_key": "2026-12-02|liverpool|sunderland",
+      "issue_id": 1,
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "run_id": "20261206T191522Z",
+      "severity": "warning"
+    }
+  ],
+  "events": [
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 1,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|arsenal|manchester city",
+      "new_kickoff_at": "2026-11-29T16:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 2,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|brighton and hove albion|newcastle united",
+      "new_kickoff_at": "2026-11-29T14:05:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 3,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|crystal palace|hull city",
+      "new_kickoff_at": "2026-11-29T14:05:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 4,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|everton|liverpool",
+      "new_kickoff_at": "2026-11-29T12:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 5,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|fulham|bournemouth",
+      "new_kickoff_at": "2026-11-29T14:05:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 6,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|ipswich town|aston villa",
+      "new_kickoff_at": "2026-11-28T17:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 7,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|nottingham forest|chelsea",
+      "new_kickoff_at": "2026-11-27T20:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-11-28T15:00:00+00:00)",
+      "event_id": 8,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-11-28|sunderland|tottenham",
+      "new_kickoff_at": "2026-11-29T14:05:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 9,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|aston villa|everton",
+      "new_kickoff_at": "2026-12-02T20:15:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 10,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|bournemouth|brighton and hove albion",
+      "new_kickoff_at": "2026-12-02T20:15:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 11,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|brentford|arsenal",
+      "new_kickoff_at": "2026-12-02T20:15:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 12,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|chelsea|crystal palace",
+      "new_kickoff_at": "2026-12-02T19:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 13,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|coventry city|ipswich town",
+      "new_kickoff_at": "2026-12-01T20:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 14,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|hull city|nottingham forest",
+      "new_kickoff_at": "2026-12-02T19:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 15,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|manchester city|leeds united",
+      "new_kickoff_at": "2026-12-02T19:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 16,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|newcastle united|manchester united",
+      "new_kickoff_at": "2026-12-02T20:15:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-02T20:00:00+00:00)",
+      "event_id": 17,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-02|tottenham|fulham",
+      "new_kickoff_at": "2026-12-03T20:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 18,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|brentford|manchester city",
+      "new_kickoff_at": "2026-12-05T20:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 19,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|chelsea|liverpool",
+      "new_kickoff_at": "2026-12-05T12:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 20,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|everton|fulham",
+      "new_kickoff_at": "2026-12-06T14:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 21,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|manchester united|coventry city",
+      "new_kickoff_at": "2026-12-05T16:35:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 22,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|newcastle united|sunderland",
+      "new_kickoff_at": "2026-12-06T14:00:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 23,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|nottingham forest|brighton and hove albion",
+      "new_kickoff_at": "2026-12-05T17:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    },
+    {
+      "detail": "kickoff of record per Wikipedia club-season articles differs from the kickoff recorded with the forecast (2026-12-05T15:00:00+00:00)",
+      "event_id": 24,
+      "event_type": "RESCHEDULED",
+      "fixture_key": "2026-12-05|tottenham|arsenal",
+      "new_kickoff_at": "2026-12-06T16:30:00+00:00",
+      "recorded_at": "2026-12-06T19:15:22.382493+00:00",
+      "source": "wikipedia_club"
+    }
+  ],
   "foreign_model_versions_in_champion_table": [],
-  "generated_at_utc": "2026-12-04T14:10:34.892269+00:00",
-  "ledger_fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
+  "generated_at_utc": "2026-12-06T19:15:22.382493+00:00",
+  "ledger_fingerprint": "8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84",
   "outstanding": [
     {
-      "away": "crystal palace",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|aston villa|crystal palace",
-      "home": "aston villa",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "brentford",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|fulham|brentford",
+      "home": "fulham",
+      "kickoff_at": "2026-12-12T15:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.21326634572707626,
-      "p_draw": 0.2370281069277881,
-      "p_home": 0.5497055473451355,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.3916829201037827,
+      "p_draw": 0.2787521678472404,
+      "p_home": 0.3295649120489769,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "hull city",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|bournemouth|hull city",
-      "home": "bournemouth",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "newcastle united",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|ipswich town|newcastle united",
+      "home": "ipswich town",
+      "kickoff_at": "2026-12-12T15:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.31810069444426115,
-      "p_draw": 0.28498263937534385,
-      "p_home": 0.396916666180395,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.5445456462535547,
+      "p_draw": 0.22901458800361574,
+      "p_home": 0.22643976574282956,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "manchester city",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|brentford|manchester city",
-      "home": "brentford",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "leeds united",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|liverpool|leeds united",
+      "home": "liverpool",
+      "kickoff_at": "2026-12-12T15:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.4629717786010307,
-      "p_draw": 0.24796603469872974,
-      "p_home": 0.28906218670023953,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.19940057658571675,
+      "p_draw": 0.24178490662986035,
+      "p_home": 0.558814516784423,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "liverpool",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|chelsea|liverpool",
-      "home": "chelsea",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "chelsea",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|manchester city|chelsea",
+      "home": "manchester city",
+      "kickoff_at": "2026-12-12T17:30:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.4271095432241478,
-      "p_draw": 0.24253459870907984,
-      "p_home": 0.3303558580667722,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.16952456027919405,
+      "p_draw": 0.20778229450613317,
+      "p_home": 0.6226931452146729,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "fulham",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|everton|fulham",
-      "home": "everton",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "bournemouth",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|arsenal|bournemouth",
+      "home": "arsenal",
+      "kickoff_at": "2026-12-13T14:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.3039871896310739,
-      "p_draw": 0.306348112172555,
-      "p_home": 0.3896646981963711,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.13791552796279874,
+      "p_draw": 0.22934975870375304,
+      "p_home": 0.6327347133334483,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "ipswich town",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|leeds united|ipswich town",
-      "home": "leeds united",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "everton",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|brighton and hove albion|everton",
+      "home": "brighton and hove albion",
+      "kickoff_at": "2026-12-13T14:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.15401478909622818,
-      "p_draw": 0.20875411625343468,
-      "p_home": 0.6372310946503372,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.2045892885553186,
+      "p_draw": 0.272347848372926,
+      "p_home": 0.5230628630717553,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "coventry city",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|manchester united|coventry city",
-      "home": "manchester united",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "nottingham forest",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|sunderland|nottingham forest",
+      "home": "sunderland",
+      "kickoff_at": "2026-12-13T14:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.19903663416759462,
-      "p_draw": 0.2148982573398877,
-      "p_home": 0.5860651084925176,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.3410466256619641,
+      "p_draw": 0.3208343494923127,
+      "p_home": 0.33811902484572315,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "sunderland",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|newcastle united|sunderland",
-      "home": "newcastle united",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "aston villa",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|coventry city|aston villa",
+      "home": "coventry city",
+      "kickoff_at": "2026-12-13T16:30:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.20203423433087647,
-      "p_draw": 0.2600096586136996,
-      "p_home": 0.537956107055424,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.4958388705902534,
+      "p_draw": 0.23981204052219326,
+      "p_home": 0.2643490888875533,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "brighton and hove albion",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|nottingham forest|brighton and hove albion",
-      "home": "nottingham forest",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "manchester united",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|crystal palace|manchester united",
+      "home": "crystal palace",
+      "kickoff_at": "2026-12-13T19:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.3998140225500217,
-      "p_draw": 0.27527846245433146,
-      "p_home": 0.3249075149956468,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.3893549527331507,
+      "p_draw": 0.25738985268733217,
+      "p_home": 0.35325519457951715,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     },
     {
-      "away": "arsenal",
-      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
-      "date": "2026-12-05",
-      "fixture_key": "2026-12-05|tottenham|arsenal",
-      "home": "tottenham",
-      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "away": "tottenham",
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|hull city|tottenham",
+      "home": "hull city",
+      "kickoff_at": "2026-12-14T20:00:00+00:00",
       "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.5551442391166161,
-      "p_draw": 0.25253310524308914,
-      "p_home": 0.1923226556402948,
-      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "p_away": 0.22716842932276088,
+      "p_draw": 0.2794736435265616,
+      "p_home": 0.49335792715067756,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "pending"
     }
@@ -294,7 +528,7 @@
       "p_draw": 0.27675437076571535,
       "p_home": 0.4601464365646935,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -312,7 +546,7 @@
       "p_draw": 0.2401884928836025,
       "p_home": 0.5028229339646942,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -330,7 +564,7 @@
       "p_draw": 0.30915488246667433,
       "p_home": 0.29666446426425835,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -348,7 +582,7 @@
       "p_draw": 0.269843501124745,
       "p_home": 0.2526514525139888,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -366,7 +600,7 @@
       "p_draw": 0.2795766596859161,
       "p_home": 0.37391859194417737,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -384,7 +618,7 @@
       "p_draw": 0.22787793884911117,
       "p_home": 0.2327040240206021,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -438,7 +672,7 @@
       "p_draw": 0.26731886987377423,
       "p_home": 0.362414417546352,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -456,7 +690,7 @@
       "p_draw": 0.2954229952001156,
       "p_home": 0.3542664784325243,
       "predicted_at": "2026-11-24T14:36:11.901854+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -474,7 +708,7 @@
       "p_draw": 0.2729834551293145,
       "p_home": 0.48359418641915913,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -492,7 +726,7 @@
       "p_draw": 0.2619419258433823,
       "p_home": 0.3725355419828641,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -510,7 +744,7 @@
       "p_draw": 0.2671752079523349,
       "p_home": 0.23375251189354418,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -528,7 +762,7 @@
       "p_draw": 0.2279460219411153,
       "p_home": 0.5699528841716028,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -546,7 +780,7 @@
       "p_draw": 0.22051072697558324,
       "p_home": 0.5279537173657125,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -564,7 +798,7 @@
       "p_draw": 0.31032153022340603,
       "p_home": 0.4456706883181211,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -600,7 +834,7 @@
       "p_draw": 0.21099630726175048,
       "p_home": 0.6463433993958381,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -618,7 +852,7 @@
       "p_draw": 0.24065471657666926,
       "p_home": 0.4626658839086797,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
-      "reason": "",
+      "reason": "rescheduled",
       "status": "settled"
     },
     {
@@ -636,7 +870,187 @@
       "p_draw": 0.2761091477361482,
       "p_home": 0.42342008278126414,
       "predicted_at": "2026-11-27T15:55:50.678942+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "crystal palace",
+      "away_goals": 3,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|aston villa|crystal palace",
+      "home": "aston villa",
+      "home_goals": 3,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "D",
+      "p_away": 0.21326634572707626,
+      "p_draw": 0.2370281069277881,
+      "p_home": 0.5497055473451355,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
       "reason": "",
+      "status": "settled"
+    },
+    {
+      "away": "hull city",
+      "away_goals": 2,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|bournemouth|hull city",
+      "home": "bournemouth",
+      "home_goals": 0,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "A",
+      "p_away": 0.31810069444426115,
+      "p_draw": 0.28498263937534385,
+      "p_home": 0.396916666180395,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "",
+      "status": "settled"
+    },
+    {
+      "away": "manchester city",
+      "away_goals": 1,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|brentford|manchester city",
+      "home": "brentford",
+      "home_goals": 1,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "D",
+      "p_away": 0.4629717786010307,
+      "p_draw": 0.24796603469872974,
+      "p_home": 0.28906218670023953,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "liverpool",
+      "away_goals": 0,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|chelsea|liverpool",
+      "home": "chelsea",
+      "home_goals": 3,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "H",
+      "p_away": 0.4271095432241478,
+      "p_draw": 0.24253459870907984,
+      "p_home": 0.3303558580667722,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "fulham",
+      "away_goals": 2,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|everton|fulham",
+      "home": "everton",
+      "home_goals": 2,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "D",
+      "p_away": 0.3039871896310739,
+      "p_draw": 0.306348112172555,
+      "p_home": 0.3896646981963711,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "ipswich town",
+      "away_goals": 1,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|leeds united|ipswich town",
+      "home": "leeds united",
+      "home_goals": 2,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "H",
+      "p_away": 0.15401478909622818,
+      "p_draw": 0.20875411625343468,
+      "p_home": 0.6372310946503372,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "",
+      "status": "settled"
+    },
+    {
+      "away": "coventry city",
+      "away_goals": 1,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|manchester united|coventry city",
+      "home": "manchester united",
+      "home_goals": 3,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "H",
+      "p_away": 0.19903663416759462,
+      "p_draw": 0.2148982573398877,
+      "p_home": 0.5860651084925176,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "sunderland",
+      "away_goals": 1,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|newcastle united|sunderland",
+      "home": "newcastle united",
+      "home_goals": 0,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "A",
+      "p_away": 0.20203423433087647,
+      "p_draw": 0.2600096586136996,
+      "p_home": 0.537956107055424,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "brighton and hove albion",
+      "away_goals": 0,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|nottingham forest|brighton and hove albion",
+      "home": "nottingham forest",
+      "home_goals": 0,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "D",
+      "p_away": 0.3998140225500217,
+      "p_draw": 0.27527846245433146,
+      "p_home": 0.3249075149956468,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
+      "status": "settled"
+    },
+    {
+      "away": "arsenal",
+      "away_goals": 1,
+      "data_snapshot_hash": "65465dc727904fe728d685a414807f25d25cca762a91036dba993be939133a58",
+      "date": "2026-12-05",
+      "fixture_key": "2026-12-05|tottenham|arsenal",
+      "home": "tottenham",
+      "home_goals": 1,
+      "kickoff_at": "2026-12-05T15:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "D",
+      "p_away": 0.5551442391166161,
+      "p_draw": 0.25253310524308914,
+      "p_home": 0.1923226556402948,
+      "predicted_at": "2026-12-02T01:22:12.355311+00:00",
+      "reason": "rescheduled",
       "status": "settled"
     }
   ]

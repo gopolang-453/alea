@@ -1,6 +1,6 @@
 {
   "store": "ledger-data/ledger.sqlite",
-  "ran_at_utc": "2026-12-04T14:10:38.844654+00:00",
+  "ran_at_utc": "2026-12-06T19:15:33.022012+00:00",
   "checks": {
     "source_integrity": true,
     "backup_created_and_verified": true,
@@ -22,17 +22,17 @@
   },
   "details": {
     "source": {
-      "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
-      "champion_forecasts": 30,
-      "challenger_forecasts": 60,
-      "outcomes": 20,
+      "fingerprint": "8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84",
+      "champion_forecasts": 40,
+      "challenger_forecasts": 90,
+      "outcomes": 30,
       "sqlite_integrity_check": "ok"
     },
     "backup_manifest": {
-      "backup": "ledger_20261204T141036709362Z_89cc61de04b2a3cb.sqlite",
-      "sha256": "89cc61de04b2a3cbdcfe5b62133c0d13f11fb8833a1be3fed501cd39d2bc6535",
-      "fingerprint": "b186a18b42d3f2180193b346b586466365888a265753d374c4574af86507d52a",
-      "champion_forecasts": 30
+      "backup": "ledger_20261206T191529165033Z_0e58462c2e078cfa.sqlite",
+      "sha256": "0e58462c2e078cfa0599cebcdc1386b1bd711a4735065a9773276eb9aea6db89",
+      "fingerprint": "8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84",
+      "champion_forecasts": 40
     },
     "interrupted_write_exit_code": 9,
     "service_on_restored": {

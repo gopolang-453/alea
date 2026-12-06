@@ -1,0 +1,11 @@
+fixture_key,kickoff_utc,home,away,p_home,p_draw,p_away,prior_only,status,timing_basis,earliest_plausible_kickoff_utc
+2026-12-12|sunderland|nottingham forest,2026-12-12T15:00:00+00:00,sunderland,nottingham forest,0.3381,0.3208,0.341,False,recorded,wikipedia_club_agreed+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|crystal palace|manchester united,2026-12-12T15:00:00+00:00,crystal palace,manchester united,0.3533,0.2574,0.3894,False,recorded,wikipedia_club_single+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|hull city|tottenham,2026-12-12T15:00:00+00:00,hull city,tottenham,0.4934,0.2795,0.2272,False,recorded,wikipedia_club_agreed+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|brighton and hove albion|everton,2026-12-12T15:00:00+00:00,brighton and hove albion,everton,0.5231,0.2723,0.2046,False,recorded,wikipedia_club_agreed+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|ipswich town|newcastle united,2026-12-12T15:00:00+00:00,ipswich town,newcastle united,0.2264,0.229,0.5445,False,recorded,wikipedia_club_agreed,2026-12-12T15:00:00+00:00
+2026-12-12|coventry city|aston villa,2026-12-12T15:00:00+00:00,coventry city,aston villa,0.2643,0.2398,0.4958,False,recorded,wikipedia_club_agreed+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|arsenal|bournemouth,2026-12-12T15:00:00+00:00,arsenal,bournemouth,0.6327,0.2293,0.1379,False,recorded,wikipedia_club_agreed+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|manchester city|chelsea,2026-12-12T15:00:00+00:00,manchester city,chelsea,0.6227,0.2078,0.1695,False,recorded,wikipedia_club_agreed+listing_earlier,2026-12-12T15:00:00+00:00
+2026-12-12|liverpool|leeds united,2026-12-12T15:00:00+00:00,liverpool,leeds united,0.5588,0.2418,0.1994,False,recorded,wikipedia_club_agreed,2026-12-12T15:00:00+00:00
+2026-12-12|fulham|brentford,2026-12-12T15:00:00+00:00,fulham,brentford,0.3296,0.2788,0.3917,False,recorded,wikipedia_club_agreed,2026-12-12T15:00:00+00:00
