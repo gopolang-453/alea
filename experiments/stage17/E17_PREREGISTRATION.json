@@ -1,0 +1,37 @@
+{
+ "experiment_id": "E17-draw-calibration",
+ "declared_at_note": "authoritative declaration time is the git commit that adds this file; it is committed before experiments/stage17/e17_draw.py exists or is run",
+ "motivation": "Owner concern (7 Dec 2026): in the first 30 settled prospective fixtures the champion never made a draw its most likely outcome while 12/30 were draws (draw recall 0). Draw recall is not a calibration measure (a calibrated model with P(D)<=0.34 rarely makes draw the argmax), so the hypotheses below are about draw CALIBRATION and proper scores, not recall.",
+ "hypothesis": "The frozen champion's draw probabilities are systematically too low (or mis-sloped) and a draw-specific correction reduces 1X2 log-loss out of sample.",
+ "contamination_disclosure": "Before this declaration the agent inspected season-level mean P(D) vs observed draw rate for all six historical seasons (2020-21 0.245/0.218, 2021-22 0.236/0.232, 2022-23 0.236/0.229, 2023-24 0.219/0.216, 2024-25 0.228/0.245, 2025-26 0.244/0.274), a P(D) bin table over all 2,280 rows, and the fitted rho of the 6 Dec forecasts (-0.077). Stage 15/16 also used every historical window. No historical window is untouched; validation is weaker evidence than a clean holdout. The 30 settled prospective fixtures are reported descriptively only and are never used for fitting, selection or acceptance.",
+ "baseline": "results/stage15/variants/V00.csv (independent re-implementation of the champion Stage 9 walk-forward; matches the frozen champion to ~1e-5). Champion code is not changed.",
+ "dataset": "2,280 Stage 9 walk-forward predictions 2020-21..2025-26 (OpenFootball CC0 results), using the stored per-match lam, mu, rho.",
+ "split": {
+  "tuning_or_fitting": ["2020-21", "2021-22", "2022-23"],
+  "validation": ["2023-24", "2024-25"],
+  "reported_not_confirmatory": ["2025-26"],
+  "confirmation": "prospective only (registry promotion rule: >=300 paired settled fixtures)"
+ },
+ "candidates": {
+  "A_rho_fixed": {
+   "definition": "Replace the champion's fitted rho with a fixed rho* (then the champion's pair clipping, harness.pair_rho), score grid recomputed from the stored lam, mu; 1X2 from the grid. lam and mu are NOT refitted (disclosed approximation: rho is close to orthogonal to the rates).",
+   "grid": {"rho_star": ["fitted", -0.10, -0.13, -0.16, -0.20]},
+   "selection_rule": "minimise mean log-loss over all tuning-season matches; 'fitted' (= champion) is in the grid, so no change can win"
+  },
+  "B_draw_shift": {
+   "definition": "p_D' = sigmoid(logit(p_D) + c); p_H, p_A rescaled by (1-p_D')/(1-p_D). For each season s, c is the maximum-likelihood value over ALL earlier seasons' predictions (expanding window, earliest 2020-21). Not defined for 2020-21.",
+   "selection_rule": "none (one parameter, fitted walk-forward)"
+  },
+  "C_draw_platt": {
+   "definition": "p_D' = sigmoid(a + b*logit(p_D)); H/A rescaled as in B. (a, b) maximum likelihood (multinomial log-loss of the adjusted 1X2) over all earlier seasons.",
+   "selection_rule": "none (walk-forward)"
+  },
+  "D_draw_floor": {
+   "definition": "p_D' = max(p_D, f_s) where f_s = observed draw rate over all earlier seasons; H/A rescaled as in B.",
+   "selection_rule": "none (walk-forward)"
+  }
+ },
+ "acceptance_rule": "Per candidate, on the validation seasons (all matches): paired candidate-minus-champion log-loss mean < 0 AND the ISO-week block-bootstrap (2000 samples, seed 20261207) upper bound of a 98.75% interval (Bonferroni over 4 candidates) < 0 AND Brier difference mean <= 0. Candidate A additionally requires a selected rho* other than 'fitted'. Accepted candidates become shadow challengers only (never the champion); rejected ones are retained as research. If more than one is accepted, all are registered as separate shadow model IDs.",
+ "secondary_metrics": ["Brier", "RPS", "mean P(D) vs observed draw rate", "one-vs-rest calibration intercept and slope per class (logistic recalibration on logit p)", "draw argmax count and draw recall (descriptive only)"],
+ "descriptive_audit": "Class-wise reliability tables and calibration intercept/slope for H, D, A over each historical window and over the settled prospective fixtures, plus a Poisson-binomial test of the observed prospective draw count against the champion's own P(D). Descriptive; no decisions are based on the prospective rows."
+}
