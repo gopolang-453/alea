@@ -594,15 +594,18 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
         gate = timing.settlement_gate(evidence.get((home, away)), datetime.fromisoformat(pred["kickoff_at"]),
                                       now, wiki_rev_time)
         if not gate.allowed:
+            if ledger.effective_outcome(pred["fixture_key"]) is not None:
+                # Already settled: do not re-observe from a revision that predates full time,
+                # and do not report it as a pending deferral.
+                continue
             deferred.append({"fixture_key": pred["fixture_key"], "reason": gate.reason,
                              "latest_kickoff_utc": gate.latest_kickoff_utc.isoformat()
                              if gate.latest_kickoff_utc else None, "basis": gate.basis})
-            if ledger.effective_outcome(pred["fixture_key"]) is None:
-                ledger.log_issue("info", gate.reason,
-                                 f"score seen but not settled; latest plausible kickoff "
-                                 f"{gate.latest_kickoff_utc.isoformat() if gate.latest_kickoff_utc else 'unknown'} "
-                                 f"({gate.basis}); results revision {wiki.revid}",
-                                 fixture_key=pred["fixture_key"], run_id=stamp, at=now)
+            ledger.log_issue("info", gate.reason,
+                             f"score seen but not settled; latest plausible kickoff "
+                             f"{gate.latest_kickoff_utc.isoformat() if gate.latest_kickoff_utc else 'unknown'} "
+                             f"({gate.basis}); results revision {wiki.revid}",
+                             fixture_key=pred["fixture_key"], run_id=stamp, at=now)
             continue
         if not any(o[0] == "wikipedia" for o in obs):
             ledger.log_issue("warning", "result_missing_from_primary",

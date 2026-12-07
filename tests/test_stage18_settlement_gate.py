@@ -145,6 +145,16 @@ def test_pipeline_never_settles_a_live_score(tmp_path):
     # A repeat run settles nothing new (no duplicate settlement).
     assert pipeline.main(argv(env, "2026-11-14T20:00:00+00:00")) == 0
     assert _latest_run(env)["outcomes_settled"] == []
+    # A settled fixture seen again on a revision that predates full time is neither
+    # re-observed nor reported as a pending deferral.
+    with ProspectiveLedger(env["ledger"], create=False) as led:
+        n_obs = len(led.observations())
+    write_wikipedia(env, played_rounds=14, revid=2004, timestamp="2026-11-14T16:30:00Z")
+    assert pipeline.main(argv(env, "2026-11-14T21:00:00+00:00")) == 0
+    run = _latest_run(env)
+    assert run["outcomes_settled"] == [] and run["settlement_deferred"] == []
+    with ProspectiveLedger(env["ledger"], create=False) as led:
+        assert len(led.observations()) == n_obs
 
 
 def test_results_source_timeout_fails_closed_without_touching_ledger(tmp_path, monkeypatch):
