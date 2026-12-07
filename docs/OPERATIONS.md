@@ -100,7 +100,7 @@ python scripts/run_prospective_forecast.py --fetch-wikipedia \
 
 Failures are not hidden: any non-zero step writes a job summary, opens or updates the issue "ALEA prospective run failing", and fails the job.
 
-- **Schedules and manual runs only work from the default branch.** Until the workflow is merged to `main`, it runs once whenever the workflow file changes on a `repair/**` branch. After merge, start it manually with `gh workflow run weekly-prospective-forecast.yml`.
+- **Schedules and manual runs only work from the default branch.** The Stage 16 workflow is merged to `main` and is scheduled Tuesday and Friday at 06:00 UTC. Start an on-demand run with `gh workflow run weekly-prospective-forecast.yml`. A dispatch intended to write to the live ledger must be a live run on `main`; dry runs never commit.
 - **Live versus dry runs.** A run is live only when it is scheduled, or a `workflow_dispatch` with `dry_run` unset, **on `refs/heads/main`**. Push-triggered runs on other branches, and dispatches with `dry_run`, are dry runs. The pipeline then works on a copy in `$RUNNER_TEMP`, the data checkout has no push credentials (`persist-credentials: false`), the commit step is skipped, and the gate also checks that the real checkout is byte-identical to the snapshot.
 - **Freshness rule.** The results feed is stale only if listed fixtures have been played since its latest result (plus the configured grace period). International breaks of up to three weeks therefore do not block the next round. The exemption has a hard ceiling of 576 h (24 days, longer than the longest scheduled gap of 503 h): beyond it the feed is stale regardless, so an incomplete fixture list cannot hide a dead feed. After the last round of the season, runs are blocked as stale (alert) until the next season is configured.
 - **Challengers on identical information.** A challenger row is recorded only for a champion forecast made in the same run, or in a run with the same number of training matches. Otherwise the pipeline logs `challenger_not_recorded_information_changed`. The evaluation also excludes any pair whose information set cannot be verified.
@@ -192,6 +192,6 @@ See `RELEASE_READINESS_CHECKLIST.md`. Do not tag v3.0.0 while any row is still b
 ## Limitations
 
 - **Not deployed.** No public deployment exists; see `docs/HOSTING_OPTIONS.md`.
-- **Not yet observed end to end.** No prospective match has been settled yet. The first forecasts kick off on 28 Nov 2026.
+- **Prospective settlement has been observed.** Stage 17's 7 Dec 2026 report records 30 settled champion forecasts and 10 pending forecasts at its ledger snapshot. This is still a small sample; the minimum evidence gate is 300 paired settled fixtures. Do not describe the ledger as having zero real settlements.
 - **Local drill only.** The recovery drill runs on the runner and on local copies. It does not demonstrate production reliability of a deployed service.
-- **Single source.** Current-season results come from a single crowd-edited source (Wikipedia). Conflicts with a second source are detected only when a second source is supplied locally.
+- **Results-source limitation.** Current-season results are sourced from Wikipedia; the optional football-data.org second kickoff/status feed is unavailable until `FOOTBALL_DATA_ORG_TOKEN` is configured. Do not treat a second source as active when that secret is absent.
