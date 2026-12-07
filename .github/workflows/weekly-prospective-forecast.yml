@@ -186,6 +186,8 @@ jobs:
           python scripts/verify_ledger_update.py --before "$RUNNER_TEMP/ledger_before.sqlite" \
             --after "$LEDGER_DIR/ledger.sqlite" --report verify_ledger_update.json
           code=$?
+          # Independent recomputation of every forecast from its stored score matrix.
+          python scripts/audit_forecasts.py --ledger "$LEDGER_DIR/ledger.sqlite" --report forecast_audit.json || code=1
           if [ "$LIVE" != true ]; then
             # A dry run must leave the real checkout byte-identical.
             sha256sum -c "$RUNNER_TEMP/ledger_before.sha256" || code=1
@@ -229,6 +231,7 @@ jobs:
             backups/
             pipeline_stdout.json
             verify_ledger_update.json
+            forecast_audit.json
             api_health.json
             api.log
             data/raw/live/
