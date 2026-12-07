@@ -181,7 +181,7 @@ python scripts/ledger_admin.py --ledger ledger-data/ledger.sqlite restore backup
 
 ## Release
 
-See `RELEASE_READINESS_CHECKLIST.md`. Do not tag v3.0.0 while any row is still blocked.
+See `RELEASE_READINESS_CHECKLIST.md` for the current status (updated 7 December 2026). Do not tag or announce v3.0.0 as a production release while the decision-time odds trial, 300-pair evidence gate, public deployment requirements (if a public release is intended), or licensing/legal review remain outstanding.
 
 ## Security
 
