@@ -72,7 +72,7 @@ Run [47690248380](https://github.com/gopolang-453/alea/actions/runs/47690248380)
 | Crystal Palace v Man Utd | 13 Dec 19:00 | 168 | 0.353 / 0.257 / 0.389 | 1.48 / 1.57 | 1-1 |
 | Hull v Tottenham | 14 Dec 20:00 | 193 | 0.493 / 0.279 / 0.227 | 1.50 / 0.94 | 1-1 |
 
-Branch dry run [47812374428](https://github.com/gopolang-453/alea/actions/runs/47812374428) succeeded on real data:
+Branch dry runs [47812374428](https://github.com/gopolang-453/alea/actions/runs/47812374428) and [47814033888](https://github.com/gopolang-453/alea/actions/runs/47814033888) (after defect 2 was fixed: 0 deferred, 0 settled) succeeded on real data:
 - commit gate passed and the forecast audit found 0 failures;
 - the 10 forecasts above were recognised as already in the ledger, and nothing was rewritten.
 
