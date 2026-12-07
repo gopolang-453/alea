@@ -212,6 +212,60 @@ def forecast_gate(ev: KickoffEvidence, now: datetime, *, min_lead_hours: float,
     return GateDecision(True, "eligible", earliest, basis)
 
 
+# Settlement gate (Stage 18). A Premier League match lasts about 112 minutes
+# from kickoff to full time (90 + 15 half-time + stoppage). A score is only
+# settled when the run is at least SETTLE_AFTER_KICKOFF after the LATEST
+# plausible kickoff and the results page revision is at least
+# SETTLE_REVISION_AFTER_KICKOFF after it, so an in-match edit of a live score
+# can never become the permanent outcome. Deferral costs nothing: the next run
+# settles the match.
+SETTLE_AFTER_KICKOFF = timedelta(minutes=150)
+SETTLE_REVISION_AFTER_KICKOFF = timedelta(minutes=120)
+
+
+@dataclass
+class SettlementDecision:
+    allowed: bool
+    reason: str
+    latest_kickoff_utc: Optional[datetime]
+    basis: str
+
+
+def latest_plausible_kickoff(ev: Optional[KickoffEvidence],
+                             recorded_kickoff: Optional[datetime]) -> Tuple[Optional[datetime], str]:
+    """Latest kickoff consistent with the evidence (conservative for settlement).
+
+    The agreed kickoff of record wins. Otherwise the latest time any page or
+    source gives. Without page times, the later of the listing and the kickoff
+    stored with the forecast.
+    """
+    if ev is not None and ev.played_kickoff_utc is not None:
+        return ev.played_kickoff_utc, "kickoff_of_record"
+    if ev is not None and ev.timed_claims:
+        return max(c.kickoff_utc for c in ev.timed_claims), "latest_source_time"
+    times = [t for t in ((ev.listing_kickoff_utc if ev is not None else None), recorded_kickoff) if t is not None]
+    if not times:
+        return None, "none"
+    return max(times), "latest_listing_or_recorded"
+
+
+def settlement_gate(ev: Optional[KickoffEvidence], recorded_kickoff: Optional[datetime], now: datetime,
+                    revision_time: Optional[datetime]) -> SettlementDecision:
+    """May an observed score for this match be settled at ``now``?"""
+    if ev is not None and ev.status in ("POSTPONED", "CANCELLED", "ABANDONED"):
+        return SettlementDecision(False, f"settlement_blocked_{ev.status.lower()}", None, "status")
+    latest, basis = latest_plausible_kickoff(ev, recorded_kickoff)
+    if latest is None:
+        return SettlementDecision(False, "settlement_blocked_no_kickoff", None, basis)
+    if now < latest + SETTLE_AFTER_KICKOFF:
+        return SettlementDecision(False, "settlement_deferred_match_may_be_in_progress", latest, basis)
+    if revision_time is None:
+        return SettlementDecision(False, "settlement_deferred_no_revision_time", latest, basis)
+    if revision_time < latest + SETTLE_REVISION_AFTER_KICKOFF:
+        return SettlementDecision(False, "settlement_deferred_revision_before_full_time", latest, basis)
+    return SettlementDecision(True, "settle", latest, basis)
+
+
 def timing_verdict(predicted_at: datetime, ev: Optional[KickoffEvidence]) -> dict:
     """Settlement-time check of one recorded forecast against the kickoff of record."""
     if ev is None:

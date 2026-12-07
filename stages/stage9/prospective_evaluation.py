@@ -213,12 +213,61 @@ def _fmt_ci(ci: Optional[List[float]]) -> str:
     return "n/a" if not ci else f"[{ci[0]:.4f}, {ci[1]:.4f}]"
 
 
+LEDGER_URL = "https://github.com/gopolang-453/alea/tree/prospective-ledger"
+
+
+def _live_run_block(ev: Dict[str, Any], run: Dict[str, Any]) -> list:
+    """Fixed-format operational summary printed at the top of every run report."""
+    def n(key):
+        v = run.get(key)
+        return len(v) if isinstance(v, (list, dict)) else (v if v is not None else 0)
+
+    skipped = dict(run.get("not_forecast") or {})
+    reasons: Dict[str, int] = {}
+    for r in skipped.values():
+        reasons[r] = reasons.get(r, 0) + 1
+    deferred = run.get("settlement_deferred") or []
+    d_reasons: Dict[str, int] = {}
+    for d in deferred:
+        d_reasons[d.get("reason", "?")] = d_reasons.get(d.get("reason", "?"), 0) + 1
+    issues = run.get("issues_this_run") or []
+    warn = [i for i in issues if i.get("severity") in ("warning", "error")]
+    wf = run.get("workflow") or {}
+    out = ev.get("outstanding", [])
+    pending = sum(1 for o in out if o.get("status") == "pending")
+    overdue = sum(1 for o in out if o.get("status") == "overdue")
+    lines = ["## ALEA LIVE FORECAST REPORT", "",
+             "| Field | Value |", "|---|---|",
+             f"| Run timestamp (UTC) | {run.get('run_at_utc', 'n/a')} |",
+             f"| Model version | `{run.get('champion', ev.get('champion_model_version'))}` "
+             f"(code `{str(run.get('code_sha', ''))[:12]}`) |",
+             f"| Run status | {run.get('status')} |",
+             f"| Upcoming fixtures discovered (in horizon, unplayed) | {n('fixtures_discovered')} |",
+             f"| Valid forecasts generated this run | {n('forecasts_recorded')} "
+             f"(already in ledger: {n('forecasts_already_in_ledger')}) |",
+             f"| Fixtures skipped | {len(skipped)}"
+             + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(reasons.items())) + ")" if reasons else "") + " |",
+             f"| Pending settlements (forecast, no outcome yet) | {pending} pending, {overdue} overdue "
+             f"({len(out)} outstanding incl. postponed/void/conflict) |",
+             f"| Newly settled | {n('outcomes_settled')} |",
+             f"| Settlement deferred | {len(deferred)}"
+             + (" (" + ", ".join(f"{k}: {v}" for k, v in sorted(d_reasons.items())) + ")" if d_reasons else "") + " |",
+             f"| Settlement conflicts | {n('settlement_conflicts')} |",
+             f"| Data-source warnings/errors logged this run | {len(warn)}"
+             + (" (" + ", ".join(sorted({i['code'] for i in warn})) + ")" if warn else "") + " |",
+             f"| Workflow | " + (f"[run {wf['run_id']}]({wf['url']}) ({wf.get('event')}, {wf.get('ref')})"
+                                 if wf else "local run") + " |",
+             f"| Preserved ledger | [{LEDGER_URL}]({LEDGER_URL}) |", ""]
+    return lines
+
+
 def render_markdown(ev: Dict[str, Any], *, run: Optional[Dict[str, Any]] = None) -> str:
     lines = ["# ALEA prospective forecast report", "",
              f"Generated: {ev['generated_at_utc']}  ",
              f"Champion: `{ev['champion_model_version']}`  ",
              f"Ledger fingerprint (champion forecasts): `{ev['ledger_fingerprint']}`", ""]
     if run:
+        lines += _live_run_block(ev, run)
         lines += ["## This run", "", f"- Run id: `{run.get('run_id')}`", f"- Status: **{run.get('status')}**"]
         if run.get("reason"):
             lines.append(f"- Reason: {run['reason']}")

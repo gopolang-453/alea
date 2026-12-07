@@ -355,6 +355,14 @@ def _write_upcoming_fixtures(output_dir: Path, fixtures: pd.DataFrame, played: s
 def _write_outputs(output_dir: Path, stamp: str, run: dict, ledger: ProspectiveLedger | None,
                    registry: dict, now: datetime, grace_hours: float) -> None:
     (output_dir / "runs").mkdir(parents=True, exist_ok=True)
+    if ledger is not None and run.get("run_id"):
+        run["issues_this_run"] = [{k: i.get(k) for k in ("severity", "code", "fixture_key", "detail")}
+                                  for i in ledger.issues() if i.get("run_id") == run["run_id"]]
+    if os.environ.get("GITHUB_RUN_ID"):
+        run["workflow"] = {"run_id": os.environ["GITHUB_RUN_ID"],
+                           "url": f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+                                  f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                           "event": os.environ.get("GITHUB_EVENT_NAME"), "ref": os.environ.get("GITHUB_REF_NAME")}
     (output_dir / "runs" / f"run_{stamp}.json").write_text(json.dumps(run, indent=2, default=str) + "\n")
     if run.get("forecasts"):
         pd.DataFrame(run["forecasts"]).to_csv(output_dir / "runs" / f"forecasts_{stamp}.csv", index=False)
@@ -569,7 +577,9 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
     by_pair = {name: {(r.home, r.away): (int(r.FTHG), int(r.FTAG)) for r in frame.itertuples()}
                for name, frame in [("wikipedia", current), *crosschecks.items()]}
     unparsed = {(u["home"], u["away"]): u["cell"] for u in wiki.unparsed}
-    settled, conflicts = [], []
+    settled, conflicts, deferred = [], [], []
+    wiki_rev_time = (datetime.fromisoformat(wiki.revision_timestamp.replace("Z", "+00:00"))
+                     if wiki.revision_timestamp else None)
     for pred in ledger.predictions():
         season, home, away = match_identity(pred["fixture_key"])
         if season != CURRENT_SEASON:
@@ -580,6 +590,22 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
             ledger.log_issue("warning", "unparsed_result_cell", unparsed[(home, away)],
                              fixture_key=pred["fixture_key"], run_id=stamp, at=now)
         if not obs:
+            continue
+        gate = timing.settlement_gate(evidence.get((home, away)), datetime.fromisoformat(pred["kickoff_at"]),
+                                      now, wiki_rev_time)
+        if not gate.allowed:
+            if ledger.effective_outcome(pred["fixture_key"]) is not None:
+                # Already settled: do not re-observe from a revision that predates full time,
+                # and do not report it as a pending deferral.
+                continue
+            deferred.append({"fixture_key": pred["fixture_key"], "reason": gate.reason,
+                             "latest_kickoff_utc": gate.latest_kickoff_utc.isoformat()
+                             if gate.latest_kickoff_utc else None, "basis": gate.basis})
+            ledger.log_issue("info", gate.reason,
+                             f"score seen but not settled; latest plausible kickoff "
+                             f"{gate.latest_kickoff_utc.isoformat() if gate.latest_kickoff_utc else 'unknown'} "
+                             f"({gate.basis}); results revision {wiki.revid}",
+                             fixture_key=pred["fixture_key"], run_id=stamp, at=now)
             continue
         if not any(o[0] == "wikipedia" for o in obs):
             ledger.log_issue("warning", "result_missing_from_primary",
@@ -599,6 +625,7 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
                              run_id=stamp, at=now)
     run["outcomes_settled"] = settled
     run["settlement_conflicts"] = conflicts
+    run["settlement_deferred"] = deferred
     run["schedule_observations_added"] = timing.record_observations(ledger, CURRENT_SEASON, evidence, now, stamp)
     run["fixture_events_added"] = timing.derive_events(ledger, CURRENT_SEASON, evidence, now, stamp)
     verdicts = {}
@@ -662,6 +689,7 @@ def _pipeline(args, now, stamp, registry, ledger: ProspectiveLedger, run: dict) 
                                                    min_lead_hours=args.min_lead_hours,
                                                    require_source=args.require_kickoff_source)
             for r in in_horizon.itertuples()}
+    run["fixtures_discovered"] = len(in_horizon)
     run["too_close_to_kickoff"] = [fixture_key(r.kickoff_utc, r.home, r.away) for r in in_horizon.itertuples()
                                    if gate[(r.home, r.away)].reason == "too_close_to_kickoff"]
     run["not_forecast"] = {fixture_key(r.kickoff_utc, r.home, r.away): gate[(r.home, r.away)].reason
