@@ -30,6 +30,7 @@ from stages.stage1.live_sources import load_openfootball_fixtures  # noqa: E402
 from stages.stage16 import fixture_timing as timing, metrics as M  # noqa: E402
 from stages.stage16.club_schedules import load_club_snapshots  # noqa: E402
 from stages.stage16.payload import payload_version  # noqa: E402
+from stages.stage17 import calibration as CAL  # noqa: E402
 from stages.stage9.prospective_ledger import ProspectiveLedger, match_identity  # noqa: E402
 
 SEASON = "2026-27"
@@ -108,6 +109,7 @@ def build(ledger_path: Path, fixtures_json: Path, club_snapshot: Path | None, no
         champ["reliability"] = M.reliability(P, outcomes)
         champ["by_max_probability"] = M.by_max_probability(P, outcomes)
         champ["by_team"] = M.by_team(P, outcomes, homes, aways)
+        champ["class_calibration"] = class_calibration(P, outcomes)
         score_rows = []
         for p, st in settled:
             extra = json.loads(p["payload_json"]).get("extra", {})
@@ -156,6 +158,25 @@ def build(ledger_path: Path, fixtures_json: Path, club_snapshot: Path | None, no
     return result
 
 
+DRAW_ALARM_P = 0.01   # Stage 17 monitoring rule (docs/STAGE17_DRAW_MONITORING.md); a flag to investigate, never an automatic model change
+
+
+def class_calibration(P, outcomes) -> dict:
+    """Stage 17: observed vs expected count per class, and the exact Poisson-binomial
+    test of the observed draw count against the forecasts' own P(D)."""
+    y = M.labels_to_index(outcomes)
+    out = {}
+    for k, name in enumerate(("home", "draw", "away")):
+        o = np.asarray(y) == k
+        out[name] = {"observed": int(o.sum()), "expected": float(P[:, k].sum()),
+                     "observed_rate_wilson95": list(CAL.wilson(int(o.sum()), len(o))),
+                     "predicted_as_argmax": int((P.argmax(1) == k).sum())}
+    t = CAL.poisson_binomial_tail(P[:, 1], out["draw"]["observed"])
+    out["draw_count_test"] = t
+    out["draw_alarm"] = bool(t["two_sided"] < DRAW_ALARM_P)
+    return out
+
+
 def fmt_ci(ci):
     return "n/a" if ci is None else f"[{ci[0]:+.4f}, {ci[1]:+.4f}]"
 
@@ -185,6 +206,16 @@ def render(res: dict, title: str) -> str:
         L.append(f"Top scoreline (n={t['n']}): top-1 hit {t['top1_hit_rate']:.2f} (model expected "
                  f"{t['top1_expected_rate']:.2f}), top-5 hit {t['top5_hit_rate']:.2f}.")
     L.append(f"Exact-score log-loss: {s.get('exact_score_log_loss', 'not available (no settled v2 rows yet)')}.")
+    cc = c.get("class_calibration")
+    if cc:
+        t = cc["draw_count_test"]
+        L += ["", "### Class-wise counts (Stage 17)", "", "| Class | Observed | Expected from forecasts | Most-likely picks |",
+              "|---|---|---|---|"]
+        L += [f"| {k} | {cc[k]['observed']} | {cc[k]['expected']:.1f} | {cc[k]['predicted_as_argmax']} |"
+              for k in ("home", "draw", "away")]
+        L += ["", f"Draw count vs the forecasts' own P(D) (exact Poisson-binomial): P(X >= observed) = "
+                  f"{t['p_at_least']:.3f}, two-sided {t['two_sided']:.3f}. Draw alarm (two-sided < {DRAW_ALARM_P}): "
+                  f"{'RAISED - investigate' if cc['draw_alarm'] else 'not raised'}."]
     L += ["", "### Calibration", "", "| Bin | n | Mean forecast | Observed |", "|---|---|---|---|"]
     for r in c["reliability"]:
         if r["n"]:

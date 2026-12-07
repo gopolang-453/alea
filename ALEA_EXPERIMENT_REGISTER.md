@@ -131,6 +131,27 @@ Each record gives the hypothesis, the change and the decision. Results are in th
 - Records updated after the run time are refused. Raw data is not written to the public ledger (the provider's terms); only the basis label `+fdorg_agreed` is stored.
 - Status: **BLOCKED on the owner adding `FOOTBALL_DATA_ORG_TOKEN`** (free registration). 8 tests.
 
+## Stage 17 records
+
+Pre-registration `experiments/stage17/E17_PREREGISTRATION.json` was committed and pushed as `ed02d3b` before `experiments/stage17/e17_draw.py` existed. It discloses everything the agent had already inspected: season-level mean P(D) against the draw rate for all six seasons, a P(D) bin table, and the fitted ρ of the 6 Dec forecasts. Split: tuning or fitting on 2020-21…2022-23; validation on 2023-24 and 2024-25 (n = 760); 2025-26 reported but not confirmatory. Acceptance needs validation ΔLL mean < 0, the upper bound of a 98.75% ISO-week block-bootstrap interval < 0 (Bonferroni over 4 candidates, seed 20261207), and ΔBrier ≤ 0. Evidence: `results/stage17/e17_draw_calibration.json`.
+
+**E17-01 — draw audit (descriptive).**
+- Historical (n = 2,280): 537 draws against 534.6 expected from the champion's own P(D), P(X ≥ 537) = 0.46. Draw calibration slope 0.77 ± 0.20. Draw was the most likely outcome in only 4 of the 2,280 matches.
+- 2025-26 (n = 380): mean P(D) 0.244, observed 0.274, P(X ≥ obs) = 0.10.
+- Prospective trial (n = 30, ledger c8db9b3): 12 draws against 7.7 expected; one-sided P = 0.060, two-sided 0.12. Over the same window the bookmaker also under-predicted draws (20 matches: 7 draws against 5.0 expected from de-vigged B365; season to date 0.285 observed against 0.245 market mean P(D), n = 130).
+- Draw recall 0 is structural, not evidence of mis-calibration: when P(D) almost never exceeds 0.32, a calibrated model rarely makes draw its top pick.
+- Evidence: `results/stage17/draw_audit.json`.
+
+**E17-02 — candidate A, fixed ρ.** ρ* ∈ {fitted, −0.10, −0.13, −0.16, −0.20}. Tuning log-loss rises steadily as ρ becomes more negative (0.9935, 0.9952, 0.9965, 0.9981, 1.0006), so "fitted" was selected. **Decision: REJECT.** The champion's fitted ρ (historical mean −0.019, range −0.086 to +0.062; −0.077 on the 6 Dec forecasts) is not effectively zero. Forcing it to −0.13 adds about 0.022 to the mean P(D) and worsens log-loss.
+
+**E17-03 — candidate B, walk-forward draw-logit shift.** The fitted c was negative in every season (−0.15 → −0.03), because the earlier seasons slightly over-predicted draws. Validation ΔLL +0.00074 [−0.0016, +0.0032]; 2025-26 +0.0008. **Decision: REJECT.**
+
+**E17-04 — candidate C, walk-forward draw Platt scaling (a, b).** Validation ΔLL +0.0020 [−0.0015, +0.0058]; 2025-26 +0.0013. **Decision: REJECT.**
+
+**E17-05 — candidate D, draw floor at the earlier seasons' draw rate.** Validation ΔLL +0.0061 [+0.00001, +0.0120], significantly worse even at 98.75%; 2025-26 −0.0003 [−0.0067, +0.0060]. **Decision: REJECT.**
+
+Conclusion: none of the four corrections improves the champion on data it did not see, and no shadow challenger is registered. Draw-rate monitoring is added to the trial report instead (`docs/STAGE17_DRAW_MONITORING.md`).
+
 ## Limitations of the holdout
 
 The 2025-26 holdout was already the Stage 9 reporting window. In Stage 15 its numbers were printed next to the development numbers for every variant, so it cannot be treated as a pristine test for V14. The only genuinely untouched window is 2026-27 (E15-19, n=130) together with the prospective ledger. That is why V14 is not promoted.
