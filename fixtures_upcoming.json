@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-06T19:15:22.382493+00:00",
+  "generated_at": "2026-12-08T16:57:31.878407+00:00",
   "window_days": 60,
   "source": {
     "name": "OpenFootball football.json (CC0)",
     "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
     "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
-    "retrieved_at": "2026-12-06T19:15:21.280835+00:00"
+    "retrieved_at": "2026-12-08T16:57:31.064400+00:00"
   },
   "licence": "CC0 1.0 (OpenFootball football.json)",
   "note": "Listed kickoff times; broadcasters can move matches.",
@@ -101,10 +101,10 @@
       "away": "crystal palace"
     },
     {
-      "fixture_key": "2026-12-19|brighton and hove albion|ipswich town",
+      "fixture_key": "2026-12-19|leeds united|fulham",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "home": "brighton and hove albion",
-      "away": "ipswich town"
+      "home": "leeds united",
+      "away": "fulham"
     },
     {
       "fixture_key": "2026-12-19|brentford|newcastle united",
@@ -119,10 +119,10 @@
       "away": "everton"
     },
     {
-      "fixture_key": "2026-12-19|leeds united|fulham",
+      "fixture_key": "2026-12-19|brighton and hove albion|ipswich town",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "home": "leeds united",
-      "away": "fulham"
+      "home": "brighton and hove albion",
+      "away": "ipswich town"
     },
     {
       "fixture_key": "2026-12-19|manchester city|hull city",
@@ -137,16 +137,16 @@
       "away": "leeds united"
     },
     {
-      "fixture_key": "2026-12-26|ipswich town|brentford",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "home": "ipswich town",
-      "away": "brentford"
-    },
-    {
       "fixture_key": "2026-12-26|tottenham|bournemouth",
       "kickoff_utc": "2026-12-26T15:00:00+00:00",
       "home": "tottenham",
       "away": "bournemouth"
+    },
+    {
+      "fixture_key": "2026-12-26|ipswich town|brentford",
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "home": "ipswich town",
+      "away": "brentford"
     },
     {
       "fixture_key": "2026-12-26|everton|sunderland",
@@ -221,6 +221,12 @@
       "away": "sunderland"
     },
     {
+      "fixture_key": "2026-12-30|newcastle united|nottingham forest",
+      "kickoff_utc": "2026-12-30T19:30:00+00:00",
+      "home": "newcastle united",
+      "away": "nottingham forest"
+    },
+    {
       "fixture_key": "2026-12-30|fulham|arsenal",
       "kickoff_utc": "2026-12-30T19:30:00+00:00",
       "home": "fulham",
@@ -231,12 +237,6 @@
       "kickoff_utc": "2026-12-30T19:30:00+00:00",
       "home": "coventry city",
       "away": "brentford"
-    },
-    {
-      "fixture_key": "2026-12-30|newcastle united|nottingham forest",
-      "kickoff_utc": "2026-12-30T19:30:00+00:00",
-      "home": "newcastle united",
-      "away": "nottingham forest"
     },
     {
       "fixture_key": "2026-12-30|aston villa|liverpool",
@@ -263,22 +263,10 @@
       "away": "manchester united"
     },
     {
-      "fixture_key": "2027-01-02|nottingham forest|fulham",
+      "fixture_key": "2027-01-02|brentford|crystal palace",
       "kickoff_utc": "2027-01-02T15:00:00+00:00",
-      "home": "nottingham forest",
-      "away": "fulham"
-    },
-    {
-      "fixture_key": "2027-01-02|liverpool|coventry city",
-      "kickoff_utc": "2027-01-02T15:00:00+00:00",
-      "home": "liverpool",
-      "away": "coventry city"
-    },
-    {
-      "fixture_key": "2027-01-02|sunderland|hull city",
-      "kickoff_utc": "2027-01-02T15:00:00+00:00",
-      "home": "sunderland",
-      "away": "hull city"
+      "home": "brentford",
+      "away": "crystal palace"
     },
     {
       "fixture_key": "2027-01-02|arsenal|ipswich town",
@@ -287,10 +275,22 @@
       "away": "ipswich town"
     },
     {
-      "fixture_key": "2027-01-02|brentford|crystal palace",
+      "fixture_key": "2027-01-02|sunderland|hull city",
       "kickoff_utc": "2027-01-02T15:00:00+00:00",
-      "home": "brentford",
-      "away": "crystal palace"
+      "home": "sunderland",
+      "away": "hull city"
+    },
+    {
+      "fixture_key": "2027-01-02|liverpool|coventry city",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "home": "liverpool",
+      "away": "coventry city"
+    },
+    {
+      "fixture_key": "2027-01-02|nottingham forest|fulham",
+      "kickoff_utc": "2027-01-02T15:00:00+00:00",
+      "home": "nottingham forest",
+      "away": "fulham"
     },
     {
       "fixture_key": "2027-01-02|bournemouth|aston villa",
@@ -383,6 +383,12 @@
       "away": "arsenal"
     },
     {
+      "fixture_key": "2027-01-16|liverpool|crystal palace",
+      "kickoff_utc": "2027-01-16T15:00:00+00:00",
+      "home": "liverpool",
+      "away": "crystal palace"
+    },
+    {
       "fixture_key": "2027-01-16|coventry city|everton",
       "kickoff_utc": "2027-01-16T15:00:00+00:00",
       "home": "coventry city",
@@ -395,22 +401,16 @@
       "away": "leeds united"
     },
     {
-      "fixture_key": "2027-01-16|liverpool|crystal palace",
+      "fixture_key": "2027-01-16|chelsea|sunderland",
       "kickoff_utc": "2027-01-16T15:00:00+00:00",
-      "home": "liverpool",
-      "away": "crystal palace"
+      "home": "chelsea",
+      "away": "sunderland"
     },
     {
       "fixture_key": "2027-01-16|brentford|brighton and hove albion",
       "kickoff_utc": "2027-01-16T15:00:00+00:00",
       "home": "brentford",
       "away": "brighton and hove albion"
-    },
-    {
-      "fixture_key": "2027-01-16|chelsea|sunderland",
-      "kickoff_utc": "2027-01-16T15:00:00+00:00",
-      "home": "chelsea",
-      "away": "sunderland"
     },
     {
       "fixture_key": "2027-01-16|manchester city|nottingham forest",
@@ -431,6 +431,12 @@
       "away": "manchester united"
     },
     {
+      "fixture_key": "2027-01-23|fulham|aston villa",
+      "kickoff_utc": "2027-01-23T15:00:00+00:00",
+      "home": "fulham",
+      "away": "aston villa"
+    },
+    {
       "fixture_key": "2027-01-23|crystal palace|tottenham",
       "kickoff_utc": "2027-01-23T15:00:00+00:00",
       "home": "crystal palace",
@@ -443,10 +449,10 @@
       "away": "manchester city"
     },
     {
-      "fixture_key": "2027-01-23|fulham|aston villa",
+      "fixture_key": "2027-01-23|manchester united|liverpool",
       "kickoff_utc": "2027-01-23T15:00:00+00:00",
-      "home": "fulham",
-      "away": "aston villa"
+      "home": "manchester united",
+      "away": "liverpool"
     },
     {
       "fixture_key": "2027-01-23|leeds united|chelsea",
@@ -455,10 +461,10 @@
       "away": "chelsea"
     },
     {
-      "fixture_key": "2027-01-23|manchester united|liverpool",
+      "fixture_key": "2027-01-23|arsenal|newcastle united",
       "kickoff_utc": "2027-01-23T15:00:00+00:00",
-      "home": "manchester united",
-      "away": "liverpool"
+      "home": "arsenal",
+      "away": "newcastle united"
     },
     {
       "fixture_key": "2027-01-23|nottingham forest|bournemouth",
@@ -485,10 +491,10 @@
       "away": "hull city"
     },
     {
-      "fixture_key": "2027-01-23|arsenal|newcastle united",
-      "kickoff_utc": "2027-01-23T15:00:00+00:00",
-      "home": "arsenal",
-      "away": "newcastle united"
+      "fixture_key": "2027-01-30|aston villa|ipswich town",
+      "kickoff_utc": "2027-01-30T15:00:00+00:00",
+      "home": "aston villa",
+      "away": "ipswich town"
     },
     {
       "fixture_key": "2027-01-30|manchester city|arsenal",
@@ -497,34 +503,10 @@
       "away": "arsenal"
     },
     {
-      "fixture_key": "2027-01-30|tottenham|sunderland",
+      "fixture_key": "2027-01-30|chelsea|nottingham forest",
       "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "tottenham",
-      "away": "sunderland"
-    },
-    {
-      "fixture_key": "2027-01-30|brentford|manchester united",
-      "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "brentford",
-      "away": "manchester united"
-    },
-    {
-      "fixture_key": "2027-01-30|newcastle united|brighton and hove albion",
-      "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "newcastle united",
-      "away": "brighton and hove albion"
-    },
-    {
-      "fixture_key": "2027-01-30|hull city|crystal palace",
-      "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "hull city",
-      "away": "crystal palace"
-    },
-    {
-      "fixture_key": "2027-01-30|coventry city|leeds united",
-      "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "coventry city",
-      "away": "leeds united"
+      "home": "chelsea",
+      "away": "nottingham forest"
     },
     {
       "fixture_key": "2027-01-30|bournemouth|fulham",
@@ -533,22 +515,100 @@
       "away": "fulham"
     },
     {
-      "fixture_key": "2027-01-30|chelsea|nottingham forest",
-      "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "chelsea",
-      "away": "nottingham forest"
-    },
-    {
       "fixture_key": "2027-01-30|liverpool|everton",
       "kickoff_utc": "2027-01-30T15:00:00+00:00",
       "home": "liverpool",
       "away": "everton"
     },
     {
-      "fixture_key": "2027-01-30|aston villa|ipswich town",
+      "fixture_key": "2027-01-30|hull city|crystal palace",
       "kickoff_utc": "2027-01-30T15:00:00+00:00",
-      "home": "aston villa",
-      "away": "ipswich town"
+      "home": "hull city",
+      "away": "crystal palace"
+    },
+    {
+      "fixture_key": "2027-01-30|newcastle united|brighton and hove albion",
+      "kickoff_utc": "2027-01-30T15:00:00+00:00",
+      "home": "newcastle united",
+      "away": "brighton and hove albion"
+    },
+    {
+      "fixture_key": "2027-01-30|brentford|manchester united",
+      "kickoff_utc": "2027-01-30T15:00:00+00:00",
+      "home": "brentford",
+      "away": "manchester united"
+    },
+    {
+      "fixture_key": "2027-01-30|tottenham|sunderland",
+      "kickoff_utc": "2027-01-30T15:00:00+00:00",
+      "home": "tottenham",
+      "away": "sunderland"
+    },
+    {
+      "fixture_key": "2027-01-30|coventry city|leeds united",
+      "kickoff_utc": "2027-01-30T15:00:00+00:00",
+      "home": "coventry city",
+      "away": "leeds united"
+    },
+    {
+      "fixture_key": "2027-02-06|manchester united|chelsea",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "manchester united",
+      "away": "chelsea"
+    },
+    {
+      "fixture_key": "2027-02-06|arsenal|liverpool",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "arsenal",
+      "away": "liverpool"
+    },
+    {
+      "fixture_key": "2027-02-06|brighton and hove albion|hull city",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "brighton and hove albion",
+      "away": "hull city"
+    },
+    {
+      "fixture_key": "2027-02-06|sunderland|aston villa",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "sunderland",
+      "away": "aston villa"
+    },
+    {
+      "fixture_key": "2027-02-06|crystal palace|coventry city",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "crystal palace",
+      "away": "coventry city"
+    },
+    {
+      "fixture_key": "2027-02-06|ipswich town|tottenham",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "ipswich town",
+      "away": "tottenham"
+    },
+    {
+      "fixture_key": "2027-02-06|everton|newcastle united",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "everton",
+      "away": "newcastle united"
+    },
+    {
+      "fixture_key": "2027-02-06|fulham|manchester city",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "fulham",
+      "away": "manchester city"
+    },
+    {
+      "fixture_key": "2027-02-06|leeds united|bournemouth",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "leeds united",
+      "away": "bournemouth"
+    },
+    {
+      "fixture_key": "2027-02-06|nottingham forest|brentford",
+      "kickoff_utc": "2027-02-06T15:00:00+00:00",
+      "home": "nottingham forest",
+      "away": "brentford"
     }
   ]
 }

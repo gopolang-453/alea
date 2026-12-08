@@ -1,34 +1,52 @@
 # ALEA prospective forecast report
 
-Generated: 2026-12-06T19:15:22.382493+00:00  
+Generated: 2026-12-08T16:57:31.878407+00:00  
 Champion: `alea-dc-v2.4.1`  
 Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84`
 
+## ALEA LIVE FORECAST REPORT
+
+| Field | Value |
+|---|---|
+| Run timestamp (UTC) | 2026-12-08T16:57:31.878407+00:00 |
+| Model version | `alea-dc-v2.4.1` (code `0e6afb912b56`) |
+| Run status | ok |
+| Upcoming fixtures discovered (in horizon, unplayed) | 10 |
+| Valid forecasts generated this run | 0 (already in ledger: 10) |
+| Fixtures skipped | 0 |
+| Pending settlements (forecast, no outcome yet) | 10 pending, 0 overdue (10 outstanding incl. postponed/void/conflict) |
+| Newly settled | 0 |
+| Settlement deferred | 0 |
+| Settlement conflicts | 0 |
+| Data-source warnings/errors logged this run | 0 |
+| Workflow | [run 48112274715](https://github.com/gopolang-453/alea/actions/runs/48112274715) (schedule, main) |
+| Preserved ledger | [https://github.com/gopolang-453/alea/tree/prospective-ledger](https://github.com/gopolang-453/alea/tree/prospective-ledger) |
+
 ## This run
 
-- Run id: `20261206T191522Z`
+- Run id: `20261208T165731Z`
 - Status: **ok**
-- forecasts recorded: 10
-- forecasts already in ledger: 0
-- challenger forecasts recorded: 30
-- outcomes settled: 10
+- forecasts recorded: 0
+- forecasts already in ledger: 10
+- challenger forecasts recorded: 0
+- outcomes settled: 0
 - too close to kickoff: 0
-- Results from Wikipedia, '2026–27 Premier League' (revision 1389954490), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1389954490
+- Results from Wikipedia, '2026–27 Premier League' (revision 1390241287), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1390241287
 
 ### Forecasts in this window
 
 | Kickoff (listed, UTC) | Home | Away | H | D | A | Status |
 |---|---|---|---|---|---|---|
-| 2026-12-12T15:00 | sunderland | nottingham forest | 0.338 | 0.321 | 0.341 | recorded |
-| 2026-12-12T15:00 | crystal palace | manchester united | 0.353 | 0.257 | 0.389 | recorded |
-| 2026-12-12T15:00 | hull city | tottenham | 0.493 | 0.280 | 0.227 | recorded |
-| 2026-12-12T15:00 | brighton and hove albion | everton | 0.523 | 0.272 | 0.205 | recorded |
-| 2026-12-12T15:00 | ipswich town | newcastle united | 0.226 | 0.229 | 0.544 | recorded |
-| 2026-12-12T15:00 | coventry city | aston villa | 0.264 | 0.240 | 0.496 | recorded |
-| 2026-12-12T15:00 | arsenal | bournemouth | 0.633 | 0.229 | 0.138 | recorded |
-| 2026-12-12T15:00 | manchester city | chelsea | 0.623 | 0.208 | 0.170 | recorded |
-| 2026-12-12T15:00 | liverpool | leeds united | 0.559 | 0.242 | 0.199 | recorded |
-| 2026-12-12T15:00 | fulham | brentford | 0.330 | 0.279 | 0.392 | recorded |
+| 2026-12-12T15:00 | sunderland | nottingham forest | 0.338 | 0.321 | 0.341 | already_in_ledger |
+| 2026-12-12T15:00 | crystal palace | manchester united | 0.353 | 0.257 | 0.389 | already_in_ledger |
+| 2026-12-12T15:00 | hull city | tottenham | 0.493 | 0.280 | 0.227 | already_in_ledger |
+| 2026-12-12T15:00 | brighton and hove albion | everton | 0.523 | 0.272 | 0.205 | already_in_ledger |
+| 2026-12-12T15:00 | ipswich town | newcastle united | 0.226 | 0.229 | 0.544 | already_in_ledger |
+| 2026-12-12T15:00 | coventry city | aston villa | 0.264 | 0.240 | 0.496 | already_in_ledger |
+| 2026-12-12T15:00 | arsenal | bournemouth | 0.633 | 0.229 | 0.138 | already_in_ledger |
+| 2026-12-12T15:00 | manchester city | chelsea | 0.623 | 0.208 | 0.170 | already_in_ledger |
+| 2026-12-12T15:00 | liverpool | leeds united | 0.559 | 0.242 | 0.199 | already_in_ledger |
+| 2026-12-12T15:00 | fulham | brentford | 0.330 | 0.279 | 0.392 | already_in_ledger |
 
 ## Ledger summary
 
