@@ -1,6 +1,6 @@
 # ALEA prospective forecast report
 
-Generated: 2026-12-09T01:28:29.553007+00:00  
+Generated: 2026-12-11T22:12:50.045676+00:00  
 Champion: `alea-dc-v2.4.1`  
 Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84`
 
@@ -8,45 +8,30 @@ Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da46
 
 | Field | Value |
 |---|---|
-| Run timestamp (UTC) | 2026-12-09T01:28:29.553007+00:00 |
+| Run timestamp (UTC) | 2026-12-11T22:12:50.045676+00:00 |
 | Model version | `alea-dc-v2.4.1` (code `0e6afb912b56`) |
 | Run status | ok |
 | Upcoming fixtures discovered (in horizon, unplayed) | 10 |
-| Valid forecasts generated this run | 0 (already in ledger: 10) |
-| Fixtures skipped | 0 |
+| Valid forecasts generated this run | 0 (already in ledger: 0) |
+| Fixtures skipped | 10 (too_close_to_kickoff: 10) |
 | Pending settlements (forecast, no outcome yet) | 10 pending, 0 overdue (10 outstanding incl. postponed/void/conflict) |
 | Newly settled | 0 |
 | Settlement deferred | 0 |
 | Settlement conflicts | 0 |
-| Data-source warnings/errors logged this run | 0 |
-| Workflow | [run 48205062650](https://github.com/gopolang-453/alea/actions/runs/48205062650) (schedule, main) |
+| Data-source warnings/errors logged this run | 1 (schedule_kickoff_disagreement) |
+| Workflow | [run 48886732934](https://github.com/gopolang-453/alea/actions/runs/48886732934) (schedule, main) |
 | Preserved ledger | [https://github.com/gopolang-453/alea/tree/prospective-ledger](https://github.com/gopolang-453/alea/tree/prospective-ledger) |
 
 ## This run
 
-- Run id: `20261209T012829Z`
+- Run id: `20261211T221250Z`
 - Status: **ok**
 - forecasts recorded: 0
-- forecasts already in ledger: 10
+- forecasts already in ledger: 0
 - challenger forecasts recorded: 0
 - outcomes settled: 0
-- too close to kickoff: 0
-- Results from Wikipedia, '2026–27 Premier League' (revision 1390241287), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1390241287
-
-### Forecasts in this window
-
-| Kickoff (listed, UTC) | Home | Away | H | D | A | Status |
-|---|---|---|---|---|---|---|
-| 2026-12-12T15:00 | sunderland | nottingham forest | 0.338 | 0.321 | 0.341 | already_in_ledger |
-| 2026-12-12T15:00 | crystal palace | manchester united | 0.353 | 0.257 | 0.389 | already_in_ledger |
-| 2026-12-12T15:00 | hull city | tottenham | 0.493 | 0.280 | 0.227 | already_in_ledger |
-| 2026-12-12T15:00 | brighton and hove albion | everton | 0.523 | 0.272 | 0.205 | already_in_ledger |
-| 2026-12-12T15:00 | ipswich town | newcastle united | 0.226 | 0.229 | 0.544 | already_in_ledger |
-| 2026-12-12T15:00 | coventry city | aston villa | 0.264 | 0.240 | 0.496 | already_in_ledger |
-| 2026-12-12T15:00 | arsenal | bournemouth | 0.633 | 0.229 | 0.138 | already_in_ledger |
-| 2026-12-12T15:00 | manchester city | chelsea | 0.623 | 0.208 | 0.170 | already_in_ledger |
-| 2026-12-12T15:00 | liverpool | leeds united | 0.559 | 0.242 | 0.199 | already_in_ledger |
-| 2026-12-12T15:00 | fulham | brentford | 0.330 | 0.279 | 0.392 | already_in_ledger |
+- too close to kickoff: 10
+- Results from Wikipedia, '2026–27 Premier League' (revision 1390928333), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1390928333
 
 ## Ledger summary
 
@@ -130,6 +115,7 @@ Differences are challenger minus champion; negative favours the challenger.
 | When | Severity | Code | Fixture | Detail |
 |---|---|---|---|---|
 | 2026-12-06T19:15 | warning | schedule_kickoff_disagreement | 2026-12-02 liverpool v sunderland | club pages disagree: [('2026–27 Liverpool F.C. season', '2026-12-02T19:30:00+00:00'), ('2026–27 Sunderland A.F.C. season', '2026-12-02T20:00 |
+| 2026-12-11T22:12 | warning | schedule_kickoff_disagreement | 2026-12-02 liverpool v sunderland | club pages disagree: [('2026–27 Liverpool F.C. season', '2026-12-02T19:30:00+00:00'), ('2026–27 Sunderland A.F.C. season', '2026-12-02T20:00 |
 
 ## Fixture events
 
