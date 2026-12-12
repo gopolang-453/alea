@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T22:12:50.045676+00:00",
+  "generated_at": "2026-12-12T07:52:14.914609+00:00",
   "window_days": 60,
   "source": {
     "name": "OpenFootball football.json (CC0)",
     "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
     "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
-    "retrieved_at": "2026-12-11T22:12:48.871791+00:00"
+    "retrieved_at": "2026-12-12T07:52:13.769875+00:00"
   },
   "licence": "CC0 1.0 (OpenFootball football.json)",
   "note": "Listed kickoff times; broadcasters can move matches.",

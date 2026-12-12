@@ -1,6 +1,6 @@
 # ALEA prospective forecast report
 
-Generated: 2026-12-11T22:12:50.045676+00:00  
+Generated: 2026-12-12T07:52:14.914609+00:00  
 Champion: `alea-dc-v2.4.1`  
 Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84`
 
@@ -8,7 +8,7 @@ Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da46
 
 | Field | Value |
 |---|---|
-| Run timestamp (UTC) | 2026-12-11T22:12:50.045676+00:00 |
+| Run timestamp (UTC) | 2026-12-12T07:52:14.914609+00:00 |
 | Model version | `alea-dc-v2.4.1` (code `0e6afb912b56`) |
 | Run status | ok |
 | Upcoming fixtures discovered (in horizon, unplayed) | 10 |
@@ -18,20 +18,20 @@ Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da46
 | Newly settled | 0 |
 | Settlement deferred | 0 |
 | Settlement conflicts | 0 |
-| Data-source warnings/errors logged this run | 1 (schedule_kickoff_disagreement) |
-| Workflow | [run 48886732934](https://github.com/gopolang-453/alea/actions/runs/48886732934) (schedule, main) |
+| Data-source warnings/errors logged this run | 0 |
+| Workflow | [run 48949197010](https://github.com/gopolang-453/alea/actions/runs/48949197010) (schedule, main) |
 | Preserved ledger | [https://github.com/gopolang-453/alea/tree/prospective-ledger](https://github.com/gopolang-453/alea/tree/prospective-ledger) |
 
 ## This run
 
-- Run id: `20261211T221250Z`
+- Run id: `20261212T075214Z`
 - Status: **ok**
 - forecasts recorded: 0
 - forecasts already in ledger: 0
 - challenger forecasts recorded: 0
 - outcomes settled: 0
 - too close to kickoff: 10
-- Results from Wikipedia, '2026–27 Premier League' (revision 1390928333), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1390928333
+- Results from Wikipedia, '2026–27 Premier League' (revision 1391042551), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1391042551
 
 ## Ledger summary
 

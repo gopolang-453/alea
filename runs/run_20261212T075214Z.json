@@ -1,0 +1,248 @@
+{
+  "run_id": "20261212T075214Z",
+  "run_at_utc": "2026-12-12T07:52:14.914609+00:00",
+  "status": "ok",
+  "champion": "alea-dc-v2.4.1",
+  "code_sha": "0e6afb912b56c762025df8d5476bb9f3b4f3f21d",
+  "parameters": {
+    "horizon_days": 7.0,
+    "min_lead_hours": 48.0,
+    "grace_hours": 60.0,
+    "max_age_hours": 240.0
+  },
+  "ledger_before": {
+    "ok": true,
+    "champion_forecasts": 40,
+    "outcomes": 30,
+    "fingerprint": "8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84"
+  },
+  "sources": {
+    "fixtures": {
+      "name": "OpenFootball football.json (CC0)",
+      "sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2",
+      "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
+      "retrieved_at": "2026-12-12T07:52:13.769875+00:00",
+      "retrieved_at_basis": "local file modification time"
+    },
+    "results": {
+      "name": "Wikipedia (CC BY-SA 4.0)",
+      "title": "2026\u201327 Premier League",
+      "revid": 1391042551,
+      "url": "https://en.wikipedia.org/w/index.php?oldid=1391042551",
+      "retrieved_at": "2026-12-12T07:52:15.047624+00:00",
+      "revision_timestamp": "2026-12-12T01:28:00Z",
+      "update_parameter": "6 December 2026",
+      "content_sha256": "bf17e3fe0c9c6602cfe920f3b5f2b032e7d6f7826257e1d903d808542c3d9c2f",
+      "results": 140
+    },
+    "wikipedia_attribution": "Results from Wikipedia, '2026\u201327 Premier League' (revision 1391042551), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1391042551",
+    "kickoff_evidence": {
+      "name": "Wikipedia club-season articles (CC BY-SA 4.0)",
+      "pages": [
+        {
+          "title": "2026\u201327 Arsenal F.C. season",
+          "revid": 1390943274,
+          "revision_timestamp": "2026-12-11T15:46:41Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390943274"
+        },
+        {
+          "title": "2026\u201327 Aston Villa F.C. season",
+          "revid": 1390945626,
+          "revision_timestamp": "2026-12-11T16:02:10Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390945626"
+        },
+        {
+          "title": "2026\u201327 AFC Bournemouth season",
+          "revid": 1390999608,
+          "revision_timestamp": "2026-12-11T21:41:30Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390999608"
+        },
+        {
+          "title": "2026\u201327 Brentford F.C. season",
+          "revid": 1390922779,
+          "revision_timestamp": "2026-12-11T13:24:02Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390922779"
+        },
+        {
+          "title": "2026\u201327 Brighton & Hove Albion F.C. season",
+          "revid": 1390934342,
+          "revision_timestamp": "2026-12-11T14:47:13Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390934342"
+        },
+        {
+          "title": "2026\u201327 Chelsea F.C. season",
+          "revid": 1391061296,
+          "revision_timestamp": "2026-12-12T03:26:18Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1391061296"
+        },
+        {
+          "title": "2026\u201327 Coventry City F.C. season",
+          "revid": 1390941631,
+          "revision_timestamp": "2026-12-11T15:35:20Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390941631"
+        },
+        {
+          "title": "2026\u201327 Everton F.C. season",
+          "revid": 1390539761,
+          "revision_timestamp": "2026-12-09T21:03:12Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390539761"
+        },
+        {
+          "title": "2026\u201327 Crystal Palace F.C. season",
+          "revid": 1390986858,
+          "revision_timestamp": "2026-12-11T20:14:20Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390986858"
+        },
+        {
+          "title": "2026\u201327 Fulham F.C. season",
+          "revid": 1390293957,
+          "revision_timestamp": "2026-12-08T17:22:35Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390293957"
+        },
+        {
+          "title": "2026\u201327 Liverpool F.C. season",
+          "revid": 1391036133,
+          "revision_timestamp": "2026-12-12T00:45:15Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1391036133"
+        },
+        {
+          "title": "2026\u201327 Leeds United F.C. season",
+          "revid": 1390986859,
+          "revision_timestamp": "2026-12-11T20:14:20Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390986859"
+        },
+        {
+          "title": "2026\u201327 Ipswich Town F.C. season",
+          "revid": 1390945129,
+          "revision_timestamp": "2026-12-11T15:59:04Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390945129"
+        },
+        {
+          "title": "2026\u201327 Manchester City F.C. season",
+          "revid": 1390941965,
+          "revision_timestamp": "2026-12-11T15:37:49Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390941965"
+        },
+        {
+          "title": "2026\u201327 Hull City A.F.C. season",
+          "revid": 1390139720,
+          "revision_timestamp": "2026-12-07T19:18:20Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390139720"
+        },
+        {
+          "title": "2026\u201327 Tottenham Hotspur F.C. season",
+          "revid": 1390951465,
+          "revision_timestamp": "2026-12-11T16:40:16Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390951465"
+        },
+        {
+          "title": "2026\u201327 Manchester United F.C. season",
+          "revid": 1390970331,
+          "revision_timestamp": "2026-12-11T18:36:02Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390970331"
+        },
+        {
+          "title": "2026\u201327 Sunderland A.F.C. season",
+          "revid": 1390941036,
+          "revision_timestamp": "2026-12-11T15:31:21Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390941036"
+        },
+        {
+          "title": "2026\u201327 Newcastle United F.C. season",
+          "revid": 1390956429,
+          "revision_timestamp": "2026-12-11T17:13:40Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390956429"
+        },
+        {
+          "title": "2026\u201327 Nottingham Forest F.C. season",
+          "revid": 1390935324,
+          "revision_timestamp": "2026-12-11T14:53:44Z",
+          "url": "https://en.wikipedia.org/w/index.php?oldid=1390935324"
+        }
+      ],
+      "attribution": "Kickoff dates/times parsed from Wikipedia club-season articles by Wikipedia contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)"
+    },
+    "football_data_org": {
+      "status": "used",
+      "matches": 380,
+      "attribution": "Football data provided by the Football-Data.org API",
+      "terms": "free tier, non-commercial; raw data not stored in the public ledger"
+    }
+  },
+  "outcomes_settled": [],
+  "settlement_conflicts": [],
+  "settlement_deferred": [],
+  "schedule_observations_added": 0,
+  "fixture_events_added": [],
+  "timing_verification": {
+    "verified": 29,
+    "unverified": 11,
+    "violated": [],
+    "min_lead_hours_verified": 77.4
+  },
+  "gates": {
+    "fixtures_due": 140,
+    "due_without_result": [],
+    "suspected_postponed": [],
+    "cross_checks": {
+      "openfootball": {
+        "compared": 50,
+        "disagreements": [],
+        "results_only_in_crosscheck": []
+      }
+    },
+    "cross_checked_results": 50,
+    "cross_check_disagreements": [],
+    "freshness": {
+      "status": "fresh",
+      "age_hours": 158.8708096136111,
+      "max_age_hours": 240.0,
+      "latest_result_available_at": "2026-12-05T17:00:00+00:00"
+    }
+  },
+  "fixtures_discovered": 10,
+  "too_close_to_kickoff": [
+    "2026-12-12|sunderland|nottingham forest",
+    "2026-12-12|crystal palace|manchester united",
+    "2026-12-12|hull city|tottenham",
+    "2026-12-12|brighton and hove albion|everton",
+    "2026-12-12|ipswich town|newcastle united",
+    "2026-12-12|coventry city|aston villa",
+    "2026-12-12|arsenal|bournemouth",
+    "2026-12-12|manchester city|chelsea",
+    "2026-12-12|liverpool|leeds united",
+    "2026-12-12|fulham|brentford"
+  ],
+  "not_forecast": {
+    "2026-12-12|sunderland|nottingham forest": "too_close_to_kickoff",
+    "2026-12-12|crystal palace|manchester united": "too_close_to_kickoff",
+    "2026-12-12|hull city|tottenham": "too_close_to_kickoff",
+    "2026-12-12|brighton and hove albion|everton": "too_close_to_kickoff",
+    "2026-12-12|ipswich town|newcastle united": "too_close_to_kickoff",
+    "2026-12-12|coventry city|aston villa": "too_close_to_kickoff",
+    "2026-12-12|arsenal|bournemouth": "too_close_to_kickoff",
+    "2026-12-12|manchester city|chelsea": "too_close_to_kickoff",
+    "2026-12-12|liverpool|leeds united": "too_close_to_kickoff",
+    "2026-12-12|fulham|brentford": "too_close_to_kickoff"
+  },
+  "training_matches": 2800,
+  "training_data_sha256": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+  "forecasts_recorded": 0,
+  "forecasts_already_in_ledger": 0,
+  "challenger_forecasts_recorded": 0,
+  "forecasts": [],
+  "ledger_after": {
+    "ok": true,
+    "champion_forecasts": 40,
+    "outcomes": 30,
+    "fingerprint": "8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84",
+    "challenger_fingerprint": "456348d958a93cc39a4a1faf135e581536f50bd8c2b7abb53842c9ae501ed973"
+  },
+  "issues_this_run": [],
+  "workflow": {
+    "run_id": "48949197010",
+    "url": "https://github.com/gopolang-453/alea/actions/runs/48949197010",
+    "event": "schedule",
+    "ref": "main"
+  }
+}
