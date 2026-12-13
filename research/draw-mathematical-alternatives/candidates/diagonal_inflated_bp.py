@@ -3,37 +3,32 @@ Candidate B — Diagonal-inflated Bivariate Poisson
 
 Research only. Does not touch the frozen champion.
 
-Mixture construction:
-
+Mixture:
     P_B(x, y) = (1 - p) * P_A(x, y) + p * Q(x, y)
 
-where:
-    P_A is a BivariatePoisson (Candidate A),
-    Q is a distribution supported only on the diagonal (x = y),
-    p ∈ [0, 1] is the inflation weight.
+Q is supported only on the diagonal. Default Q is the conditional
+distribution of the base bivariate Poisson on the diagonal, renormalised
+over the finite grid 0..max_goals.
 
-Default Q is the conditional distribution of the bivariate Poisson
-restricted to the diagonal and renormalised. Alternative diagonal
-distributions can be supplied.
+Important consequences of the mixture:
+- Marginal expected goals are no longer exactly lambda_h / lambda_a.
+  Use expected_goals_from_matrix() for the actual truncated margins.
+- Residual mass comes only from the (1-p) * base component; Q is fully
+  inside the grid by construction.
 """
 
 from __future__ import annotations
 
 import numpy as np
-from typing import Tuple, Optional, Callable
+from typing import Tuple, Optional
 from .bivariate_poisson import BivariatePoisson
 
 
 def _conditional_diagonal(bp: BivariatePoisson, max_goals: int) -> np.ndarray:
-    """
-    Q(k) proportional to P_A(k, k) for k = 0..max_goals, then renormalised.
-    Returns a vector of length max_goals+1 that sums to 1 (or near 1 if
-    the underlying BP has non-negligible tail).
-    """
+    """Q(k) ∝ P_A(k,k) for k=0..max_goals, renormalised to sum to 1."""
     diag = np.array([bp.pmf(k, k) for k in range(max_goals + 1)], dtype=float)
     s = diag.sum()
-    if s <= 0:
-        # degenerate fallback: put mass on 0-0
+    if s <= 1e-15:
         q = np.zeros(max_goals + 1)
         q[0] = 1.0
         return q
@@ -62,44 +57,36 @@ class DiagonalInflatedBP:
         if diagonal_dist is None:
             self.q = _conditional_diagonal(self.bp, max_goals)
         else:
-            q = np.asarray(diagonal_dist, dtype=float)
+            q = np.asarray(diagonal_dist, dtype=float).copy()
             if q.ndim != 1 or len(q) != max_goals + 1:
-                raise ValueError("diagonal_dist must be a vector of length max_goals+1")
+                raise ValueError("diagonal_dist must be length max_goals+1")
+            if np.any(q < -1e-15):
+                raise ValueError("diagonal_dist contains negative entries")
             s = q.sum()
-            if s <= 0:
-                raise ValueError("diagonal_dist must have positive mass")
+            if s <= 1e-15:
+                raise ValueError("diagonal_dist must have positive total mass")
             self.q = q / s
-
-    # ------------------------------------------------------------------
-    # Probability mass function
-    # ------------------------------------------------------------------
 
     def pmf(self, x: int, y: int) -> float:
         if x < 0 or y < 0:
             return 0.0
         base = self.bp.pmf(x, y)
-        if x == y and x <= self.max_goals:
-            extra = self.q[x]
-        else:
-            extra = 0.0
+        extra = self.q[x] if (x == y and 0 <= x <= self.max_goals) else 0.0
         return (1.0 - self.p) * base + self.p * extra
 
     def score_matrix(self) -> Tuple[np.ndarray, float]:
         """
-        Return (matrix, residual_mass).
+        Returns (matrix, residual).
 
-        residual_mass accounts for probability outside the 0..max_goals grid
-        coming from the base bivariate Poisson (the diagonal component Q is
-        fully contained inside the grid by construction).
+        residual = 1 - sum(matrix).
+        Because Q lives entirely inside the grid, residual originates only
+        from the truncated base bivariate Poisson scaled by (1-p).
         """
         n = self.max_goals + 1
         mat = np.zeros((n, n), dtype=float)
         for x in range(n):
             for y in range(n):
                 mat[x, y] = self.pmf(x, y)
-
-        # The mixture can put slightly more than 1 on the grid if the base
-        # BP has tail; we report the shortfall/excess honestly.
         total = float(mat.sum())
         residual = 1.0 - total
         return mat, residual
@@ -118,13 +105,16 @@ class DiagonalInflatedBP:
         }
 
     def expected_goals(self) -> Tuple[float, float]:
-        """
-        Marginal expected goals are *not* exactly lambda_h / lambda_a
-        once diagonal inflation is applied, because Q can shift mass.
-        We return the base BP expectations for reference; callers that
-        need exact inflated margins should compute them from the matrix.
-        """
+        """Base (un-inflated) expectations — for reference only."""
         return self.bp.expected_goals()
+
+    def expected_goals_from_matrix(self) -> Tuple[float, float]:
+        """Actual truncated marginal expectations after diagonal inflation."""
+        mat, _ = self.score_matrix()
+        xs = np.arange(self.max_goals + 1)
+        eh = float(np.sum(mat.sum(axis=1) * xs))
+        ea = float(np.sum(mat.sum(axis=0) * xs))
+        return eh, ea
 
     def __repr__(self) -> str:
         return (
