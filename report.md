@@ -1,62 +1,77 @@
 # ALEA prospective forecast report
 
-Generated: 2026-12-12T07:52:14.914609+00:00  
+Generated: 2026-12-14T13:58:48.605020+00:00  
 Champion: `alea-dc-v2.4.1`  
-Ledger fingerprint (champion forecasts): `8505ed7b582d48a2eb9a70bc02528fd724da462649ed8fd3c0dfbffa9da0bd84`
+Ledger fingerprint (champion forecasts): `2da6eecae7fdba0d9b8cd71a8fd8316159babc2e2ac4f4d8b63237e17916be08`
 
 ## ALEA LIVE FORECAST REPORT
 
 | Field | Value |
 |---|---|
-| Run timestamp (UTC) | 2026-12-12T07:52:14.914609+00:00 |
-| Model version | `alea-dc-v2.4.1` (code `0e6afb912b56`) |
+| Run timestamp (UTC) | 2026-12-14T13:58:48.605020+00:00 |
+| Model version | `alea-dc-v2.4.1` (code `4b63699b24b2`) |
 | Run status | ok |
-| Upcoming fixtures discovered (in horizon, unplayed) | 10 |
-| Valid forecasts generated this run | 0 (already in ledger: 0) |
-| Fixtures skipped | 10 (too_close_to_kickoff: 10) |
-| Pending settlements (forecast, no outcome yet) | 10 pending, 0 overdue (10 outstanding incl. postponed/void/conflict) |
-| Newly settled | 0 |
+| Upcoming fixtures discovered (in horizon, unplayed) | 11 |
+| Valid forecasts generated this run | 10 (already in ledger: 0) |
+| Fixtures skipped | 1 (too_close_to_kickoff: 1) |
+| Pending settlements (forecast, no outcome yet) | 11 pending, 0 overdue (11 outstanding incl. postponed/void/conflict) |
+| Newly settled | 9 |
 | Settlement deferred | 0 |
 | Settlement conflicts | 0 |
 | Data-source warnings/errors logged this run | 0 |
-| Workflow | [run 48949197010](https://github.com/gopolang-453/alea/actions/runs/48949197010) (schedule, main) |
+| Workflow | [run 49303078821](https://github.com/gopolang-453/alea/actions/runs/49303078821) (workflow_dispatch, main) |
 | Preserved ledger | [https://github.com/gopolang-453/alea/tree/prospective-ledger](https://github.com/gopolang-453/alea/tree/prospective-ledger) |
 
 ## This run
 
-- Run id: `20261212T075214Z`
+- Run id: `20261214T135848Z`
 - Status: **ok**
-- forecasts recorded: 0
+- forecasts recorded: 10
 - forecasts already in ledger: 0
-- challenger forecasts recorded: 0
-- outcomes settled: 0
-- too close to kickoff: 10
-- Results from Wikipedia, '2026–27 Premier League' (revision 1391042551), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1391042551
+- challenger forecasts recorded: 30
+- outcomes settled: 9
+- too close to kickoff: 1
+- Results from Wikipedia, '2026–27 Premier League' (revision 1391434528), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1391434528
+
+### Forecasts in this window
+
+| Kickoff (listed, UTC) | Home | Away | H | D | A | Status |
+|---|---|---|---|---|---|---|
+| 2026-12-19T15:00 | leeds united | fulham | 0.438 | 0.296 | 0.266 | recorded |
+| 2026-12-19T15:00 | brighton and hove albion | ipswich town | 0.729 | 0.171 | 0.100 | recorded |
+| 2026-12-19T15:00 | nottingham forest | everton | 0.418 | 0.303 | 0.279 | recorded |
+| 2026-12-19T15:00 | brentford | newcastle united | 0.474 | 0.252 | 0.273 | recorded |
+| 2026-12-19T15:00 | manchester city | hull city | 0.537 | 0.264 | 0.198 | recorded |
+| 2026-12-19T15:00 | sunderland | crystal palace | 0.400 | 0.298 | 0.302 | recorded |
+| 2026-12-19T15:00 | bournemouth | coventry city | 0.687 | 0.184 | 0.130 | recorded |
+| 2026-12-19T15:00 | arsenal | manchester united | 0.677 | 0.204 | 0.119 | recorded |
+| 2026-12-19T15:00 | liverpool | tottenham | 0.579 | 0.230 | 0.191 | recorded |
+| 2026-12-19T15:00 | chelsea | aston villa | 0.450 | 0.241 | 0.308 | recorded |
 
 ## Ledger summary
 
-- Champion forecasts: 40 (challenger rows: 90)
-- By status: pending 10, settled 30
-- Scored (settled, champion version): 30
+- Champion forecasts: 50 (challenger rows: 120)
+- By status: pending 11, settled 39
+- Scored (settled, champion version): 39
 
 ## Champion performance (settled forecasts only)
 
 | Metric | Value | 95% CI (ISO-week block bootstrap) |
 |---|---|---|
-| log_loss | 1.0452 | [1.0114, 1.1127] |
-| brier | 0.6302 | [0.6042, 0.6821] |
-| rps | 0.1888 | [0.1666, 0.2331] |
-| accuracy | 0.3333 | [0.2000, 0.4000] |
+| log_loss | 1.0225 | [0.9467, 1.1127] |
+| brier | 0.6155 | [0.5665, 0.6821] |
+| rps | 0.1843 | [0.1666, 0.2331] |
+| accuracy | 0.3846 | [0.2000, 0.5556] |
 
-n = 30, week blocks = 2, mean p(draw) 0.257 vs draw rate 0.400
+n = 39, week blocks = 3, mean p(draw) 0.256 vs draw rate 0.385
 
 ## Registered challengers (paired, settled fixtures)
 
 | Challenger | n paired | LL diff | LL diff 95% CI | Brier diff | RPS diff | Decision |
 |---|---|---|---|---|---|---|
-| elo_ordered_logit | 30 | +0.0744 | [0.0695, 0.0769] | +0.0560 | +0.0217 | insufficient data (30 of 300 paired settled fixtures) |
-| dc_elo_equal_average | 30 | +0.0343 | [0.0328, 0.0350] | +0.0262 | +0.0101 | insufficient data (30 of 300 paired settled fixtures) |
-| promoted_offset_d005_k10 | 0 | n/a | n/a | n/a | n/a | insufficient data (0 of 300 paired settled fixtures) |
+| elo_ordered_logit | 39 | +0.0689 | [0.0507, 0.0769] | +0.0513 | +0.0198 | insufficient data (39 of 300 paired settled fixtures) |
+| dc_elo_equal_average | 39 | +0.0319 | [0.0242, 0.0350] | +0.0242 | +0.0092 | insufficient data (39 of 300 paired settled fixtures) |
+| promoted_offset_d005_k10 | 9 | +0.0000 | n/a | n/a | -0.0000 | insufficient data (9 of 300 paired settled fixtures) |
 
 Differences are challenger minus champion; negative favours the challenger.
 
@@ -64,16 +79,17 @@ Differences are challenger minus champion; negative favours the challenger.
 
 | Fixture | Kickoff (listed) | Status | Note |
 |---|---|---|---|
-| 2026-12-12 fulham v brentford | 2026-12-12T15:00 | pending |  |
-| 2026-12-12 ipswich town v newcastle united | 2026-12-12T15:00 | pending |  |
-| 2026-12-12 liverpool v leeds united | 2026-12-12T15:00 | pending |  |
-| 2026-12-12 manchester city v chelsea | 2026-12-12T17:30 | pending |  |
-| 2026-12-12 arsenal v bournemouth | 2026-12-13T14:00 | pending |  |
-| 2026-12-12 brighton and hove albion v everton | 2026-12-13T14:00 | pending |  |
-| 2026-12-12 sunderland v nottingham forest | 2026-12-13T14:00 | pending |  |
-| 2026-12-12 coventry city v aston villa | 2026-12-13T16:30 | pending |  |
-| 2026-12-12 crystal palace v manchester united | 2026-12-13T19:00 | pending |  |
 | 2026-12-12 hull city v tottenham | 2026-12-14T20:00 | pending |  |
+| 2026-12-19 brentford v newcastle united | 2026-12-19T12:30 | pending |  |
+| 2026-12-19 bournemouth v coventry city | 2026-12-19T15:00 | pending |  |
+| 2026-12-19 leeds united v fulham | 2026-12-19T15:00 | pending |  |
+| 2026-12-19 manchester city v hull city | 2026-12-19T15:00 | pending |  |
+| 2026-12-19 sunderland v crystal palace | 2026-12-19T15:00 | pending |  |
+| 2026-12-19 liverpool v tottenham | 2026-12-19T17:30 | pending |  |
+| 2026-12-19 brighton and hove albion v ipswich town | 2026-12-20T14:00 | pending |  |
+| 2026-12-19 nottingham forest v everton | 2026-12-20T14:00 | pending |  |
+| 2026-12-19 arsenal v manchester united | 2026-12-20T16:30 | pending |  |
+| 2026-12-19 chelsea v aston villa | 2026-12-21T20:00 | pending |  |
 
 ## Settled forecasts
 
@@ -109,6 +125,15 @@ Differences are challenger minus champion; negative favours the challenger.
 | 2026-12-05 newcastle united v sunderland | 0.538 | 0.260 | 0.202 | 0-1 | A |
 | 2026-12-05 nottingham forest v brighton and hove albion | 0.325 | 0.275 | 0.400 | 0-0 | D |
 | 2026-12-05 tottenham v arsenal | 0.192 | 0.253 | 0.555 | 1-1 | D |
+| 2026-12-12 fulham v brentford | 0.330 | 0.279 | 0.392 | 0-2 | A |
+| 2026-12-12 ipswich town v newcastle united | 0.226 | 0.229 | 0.545 | 0-3 | A |
+| 2026-12-12 liverpool v leeds united | 0.559 | 0.242 | 0.199 | 0-0 | D |
+| 2026-12-12 manchester city v chelsea | 0.623 | 0.208 | 0.170 | 3-3 | D |
+| 2026-12-12 arsenal v bournemouth | 0.633 | 0.229 | 0.138 | 4-1 | H |
+| 2026-12-12 brighton and hove albion v everton | 0.523 | 0.272 | 0.205 | 2-1 | H |
+| 2026-12-12 sunderland v nottingham forest | 0.338 | 0.321 | 0.341 | 2-2 | D |
+| 2026-12-12 coventry city v aston villa | 0.264 | 0.240 | 0.496 | 0-6 | A |
+| 2026-12-12 crystal palace v manchester united | 0.353 | 0.257 | 0.389 | 2-1 | H |
 
 ## Data-quality issues
 

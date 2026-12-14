@@ -1,0 +1,14 @@
+2026-12-14 13:58:48,674 INFO fetched Wikipedia revision 1391434528 (2026-12-14T06:56:06Z)
+2026-12-14 13:58:49,053 INFO fetched 20 club-season article revisions
+2026-12-14 13:58:51,063 INFO champion fitted on 2809 matches (sha256 dbce3602e7c4)
+2026-12-14 13:58:52,208 INFO 2026-12-19T15:00 leeds united v fulham H 0.438 D 0.296 A 0.266 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 brighton and hove albion v ipswich town H 0.729 D 0.171 A 0.100 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 nottingham forest v everton H 0.418 D 0.303 A 0.279 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 brentford v newcastle united H 0.474 D 0.252 A 0.273 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 manchester city v hull city H 0.537 D 0.264 A 0.198 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 sunderland v crystal palace H 0.400 D 0.298 A 0.302 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 bournemouth v coventry city H 0.687 D 0.184 A 0.130 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 arsenal v manchester united H 0.677 D 0.204 A 0.119 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 liverpool v tottenham H 0.579 D 0.230 A 0.191 [recorded]
+2026-12-14 13:58:52,209 INFO 2026-12-19T15:00 chelsea v aston villa H 0.450 D 0.241 A 0.308 [recorded]
+2026-12-14 13:58:52,303 INFO status=ok recorded=10 settled=['2026-12-12|fulham|brentford', '2026-12-12|ipswich town|newcastle united', '2026-12-12|liverpool|leeds united', '2026-12-12|manchester city|chelsea', '2026-12-12|arsenal|bournemouth', '2026-12-12|brighton and hove albion|everton', '2026-12-12|sunderland|nottingham forest', '2026-12-12|coventry city|aston villa', '2026-12-12|crystal palace|manchester united']
