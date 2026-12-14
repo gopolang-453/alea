@@ -1,0 +1,12 @@
+{
+  "note": "Subsample fit for computational speed; gamma near zero indicates little positive covariance to capture beyond champion rates.",
+  "tuning_subsample_n": 400,
+  "fitted_gamma": 5.44e-07,
+  "fitted_delta": 0.00545,
+  "validation_sample_n": 300,
+  "obs_draw_rate": 0.2267,
+  "champion": {"log_loss": 0.9814, "mean_p_draw": 0.2239},
+  "bp": {"log_loss": 0.9821, "mean_p_draw": 0.2244, "ll_diff_vs_champion": 0.00071},
+  "dibp": {"log_loss": 0.9820, "mean_p_draw": 0.2287, "ll_diff_vs_champion": 0.00064},
+  "interpretation": "Neither alternative improves log-loss on the validation sample. Fitted gamma ≈ 0 means the shared-component BP collapses toward independent Poissons given the champion's rates. Small delta produces only a minor draw inflation that does not reduce loss."
+}

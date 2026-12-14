@@ -1,0 +1,30 @@
+{
+  "experiment_id": "three-model-math-bp-dibp",
+  "declared_at_note": "Committed on research/three-model-math before comparative historical results are generated or inspected.",
+  "date": "2026-12-14",
+  "motivation": "Investigate whether a generative Bivariate Poisson or Diagonal-inflated Bivariate Poisson score distribution improves 1X2 and especially draw calibration relative to the frozen Dixon-Coles champion, using identical pre-match expected-goal rates.",
+  "design": "Conditional score-distribution experiment. Team attack/defence strengths and therefore pre-match expected goals (lam, mu) are taken from the frozen champion's walk-forward fits (results/stage15/variants/V00.csv). Only the dependence / inflation parameters of Models B and C are estimated. This is explicitly NOT a fully independent team-strength model.",
+  "baseline": "Champion alea-dc-v2.4.1 rates and probabilities from Stage 9 / Stage 15 V00.",
+  "dataset": "2280 Stage 9 walk-forward fixtures. Same chronological folds and cutoffs as V00.",
+  "split": {
+    "tuning": ["2020-21", "2021-22", "2022-23"],
+    "validation": ["2023-24", "2024-25"],
+    "reported_not_confirmatory": ["2025-26"],
+    "confirmation": "prospective only after historical acceptance; min 300 paired settled fixtures"
+  },
+  "model_B": {
+    "name": "Bivariate Poisson (shared-component)",
+    "definition": "H=X+Z, A=Y+Z; alpha=lam-gamma, beta=mu-gamma; 0<=gamma<=min(lam,mu). gamma global MLE on chronological cutoffs."
+  },
+  "model_C": {
+    "name": "Diagonal-inflated Bivariate Poisson",
+    "definition": "(1-delta)*P_BP + delta*q on diagonal; q truncated Poisson mean (lam+mu)/2; 0<=delta<=1."
+  },
+  "acceptance_rule": "On validation seasons, paired candidate-minus-champion mean log-loss < 0 AND ISO-week block-bootstrap 95% CI upper bound < 0 AND mean Brier difference <= 0. Accepted models become research shadow challengers only. No automatic promotion.",
+  "protections": [
+    "Never modify alea_predictor_v2_4_1.py or its SHA-256",
+    "Never write to the official prospective-ledger",
+    "No future-data leakage",
+    "No invented test results"
+  ]
+}
