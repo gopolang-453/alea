@@ -21,24 +21,31 @@ def _log_fact(n: int) -> float:
 
 def bp_joint_pmf(h: int, a: int, alpha: float, beta: float, gamma: float) -> float:
     """P(H=h, A=a) under shared-component Bivariate Poisson."""
+    if isinstance(h, bool) or isinstance(a, bool) or int(h) != h or int(a) != a:
+        raise ValueError("goal counts must be non-negative integers")
     if h < 0 or a < 0:
         return 0.0
-    if alpha < 0 or beta < 0 or gamma < 0:
-        raise ValueError("latent rates must be non-negative")
-    log_base = -(alpha + beta + gamma)
-    m = min(h, a)
-    s = 0.0
-    for k in range(m + 1):
-        log_term = (
-            (h - k) * math.log(alpha + 1e-300)
-            + (a - k) * math.log(beta + 1e-300)
-            + k * math.log(gamma + 1e-300)
-            - _log_fact(h - k)
-            - _log_fact(a - k)
-            - _log_fact(k)
-        )
-        s += math.exp(log_base + log_term)
-    return float(s)
+    rates = (alpha, beta, gamma)
+    if not all(math.isfinite(x) and x >= 0 for x in rates):
+        raise ValueError("latent rates must be finite and non-negative")
+    log_terms = []
+    for k in range(min(h, a) + 1):
+        x, y, z = h - k, a - k, k
+        if (alpha == 0 and x > 0) or (beta == 0 and y > 0) or (gamma == 0 and z > 0):
+            continue
+        log_term = -(alpha + beta + gamma)
+        if x:
+            log_term += x * math.log(alpha)
+        if y:
+            log_term += y * math.log(beta)
+        if z:
+            log_term += z * math.log(gamma)
+        log_term -= _log_fact(x) + _log_fact(y) + _log_fact(z)
+        log_terms.append(log_term)
+    if not log_terms:
+        return 0.0
+    peak = max(log_terms)
+    return float(math.exp(peak) * sum(math.exp(x - peak) for x in log_terms))
 
 
 def bp_score_matrix(
@@ -127,8 +134,10 @@ def predict_bp(
     """Full prediction dict for one fixture under Model B."""
     mat = bp_score_matrix(lam, mu, gamma, max_goals=max_goals)
     p_h, p_d, p_a = matrix_to_1x2(mat)
-    eh, ea = expected_goals_from_matrix(mat)
-    tail = 1.0 - float(mat.sum())
+    # The score grid is truncated, but the BP marginal means are exact.
+    # Do not report grid-truncated moments as expected goals.
+    eh, ea = float(lam), float(mu)
+    tail = max(0.0, 1.0 - float(mat.sum()))
     return {
         "model_id": "bivariate_poisson",
         "model_version": "research-bp-v0.1",
