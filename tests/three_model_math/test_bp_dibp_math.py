@@ -110,3 +110,25 @@ def test_no_negative_probabilities():
         for d in (0.0, 0.2, 0.8):
             mat = dibp_score_matrix(1.6, 1.3, g, d, max_goals=12)
             assert (mat >= -1e-15).all()
+
+
+def test_bp_zero_latent_rate_is_exact_not_epsilon_approximated():
+    # alpha=0 forces H=Z; only k=H contributes.
+    expected = math.exp(-1.5) * 0.5
+    assert bp_joint_pmf(1, 2, 0.0, 1.0, 0.5) == pytest.approx(expected, abs=1e-14)
+    assert bp_joint_pmf(2, 1, 0.0, 1.0, 0.5) == 0.0
+
+
+def test_prediction_expected_goals_are_not_truncated_grid_moments():
+    out = predict_bp(1.4, 1.1, 0.2, max_goals=8)
+    assert out["expected_home_goals"] == pytest.approx(1.4)
+    assert out["expected_away_goals"] == pytest.approx(1.1)
+
+
+def test_dibp_expected_goals_use_exact_truncated_diagonal_mixture_mean():
+    lam, mu, delta, cap = 1.4, 1.1, 0.2, 8
+    q = diagonal_q(cap, (lam + mu) / 2.0)
+    q_mean = float(np.dot(np.arange(cap + 1), q))
+    out = predict_dibp(lam, mu, 0.2, delta, max_goals=cap)
+    assert out["expected_home_goals"] == pytest.approx((1-delta)*lam + delta*q_mean)
+    assert out["expected_away_goals"] == pytest.approx((1-delta)*mu + delta*q_mean)
