@@ -96,8 +96,14 @@ def predict_dibp(
 ) -> Dict:
     mat = dibp_score_matrix(lam, mu, gamma, delta, max_goals=max_goals)
     p_h, p_d, p_a = matrix_to_1x2(mat)
-    eh, ea = expected_goals_from_matrix(mat)
-    tail = 1.0 - float(mat.sum())
+    # q is a normalized truncated-Poisson distribution on 0..max_goals.
+    # Use its exact finite-support mean plus the BP component's exact means;
+    # matrix moments would be biased downward by the omitted BP tail.
+    q = diagonal_q(max_goals, mean=(lam + mu) / 2.0)
+    q_mean = float(np.dot(np.arange(max_goals + 1), q))
+    eh = (1.0 - delta) * float(lam) + delta * q_mean
+    ea = (1.0 - delta) * float(mu) + delta * q_mean
+    tail = max(0.0, 1.0 - float(mat.sum()))
     return {
         "model_id": "diagonal_inflated_bp",
         "model_version": "research-dibp-v0.1",
