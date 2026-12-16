@@ -44,6 +44,8 @@ class BivariatePoisson:
         lambda_c: float = 0.0,
         max_goals: int = 15,
     ):
+        if not all(np.isfinite(v) for v in (lambda_h, lambda_a, lambda_c)):
+            raise ValueError("Poisson rates must be finite")
         if lambda_h < 0 or lambda_a < 0:
             raise ValueError("lambda_h and lambda_a must be non-negative")
         if lambda_c < 0:
@@ -60,6 +62,8 @@ class BivariatePoisson:
         self.lambda_c = float(max(0.0, min(lambda_c, upper)))
         self.mu_h = self.lambda_h - self.lambda_c
         self.mu_a = self.lambda_a - self.lambda_c
+        if isinstance(max_goals, bool) or int(max_goals) != max_goals or max_goals < 0:
+            raise ValueError("max_goals must be a non-negative integer")
         self.max_goals = int(max_goals)
 
         if self.mu_h < -1e-15 or self.mu_a < -1e-15:
