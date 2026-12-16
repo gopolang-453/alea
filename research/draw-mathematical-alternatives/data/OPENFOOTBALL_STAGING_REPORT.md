@@ -23,7 +23,7 @@ The source identifies the dataset as CC0 1.0 Universal. Source files are archive
 | 2025-26 | 380 | 353 | 27 |
 | **Total** | **2,660** | **2,633** | **27** |
 
-The current retrieved 2019-20 raw file contains no dates before the season window, so the date-correction function produced **zero corrections on this copy**. This differs from the earlier Stage 15 audit, which documented 66 corrections in the historical SQLite store. Do not apply those 66 corrections blindly to this newer raw copy: reconcile source revisions and fixture identities first.
+The importer now supports a reproducible offline build from the committed archive: `python scripts/fetch_openfootball.py --offline --database data/alea_openfootball.sqlite`. The current retrieved 2019-20 raw file contains no dates before the season window, so the date-correction function produced **zero corrections on this copy**. This differs from the earlier Stage 15 audit, which documented 66 corrections in the historical SQLite store. Do not apply those 66 corrections blindly to this newer raw copy: reconcile source revisions and fixture identities first.
 
 The 27 2025-26 bare score arrays are all represented as `[0,0]`, without the documented `score.ft` object. They are ambiguous and are now excluded by the ingestion parser pending independent result verification. They are not silently treated as 0-0 results.
 
