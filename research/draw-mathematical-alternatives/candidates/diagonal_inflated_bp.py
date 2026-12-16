@@ -11,8 +11,9 @@ distribution of the base bivariate Poisson on the diagonal, renormalised
 over the finite grid 0..max_goals.
 
 Important consequences of the mixture:
-- Marginal expected goals are no longer exactly lambda_h / lambda_a.
-  Use expected_goals_from_matrix() for the actual truncated margins.
+- Marginal expected goals are changed by the diagonal mixture. `expected_goals()`
+  returns the exact infinite-support mixture expectations; `expected_goals_from_matrix()`
+  returns truncated-grid expectations.
 - Residual mass comes only from the (1-p) * base component; Q is fully
   inside the grid by construction.
 """
@@ -60,8 +61,11 @@ class DiagonalInflatedBP:
             q = np.asarray(diagonal_dist, dtype=float).copy()
             if q.ndim != 1 or len(q) != max_goals + 1:
                 raise ValueError("diagonal_dist must be length max_goals+1")
+            if not np.all(np.isfinite(q)):
+                raise ValueError("diagonal_dist must contain only finite values")
             if np.any(q < -1e-15):
                 raise ValueError("diagonal_dist contains negative entries")
+            q = np.maximum(q, 0.0)
             s = q.sum()
             if s <= 1e-15:
                 raise ValueError("diagonal_dist must have positive total mass")
@@ -105,8 +109,19 @@ class DiagonalInflatedBP:
         }
 
     def expected_goals(self) -> Tuple[float, float]:
-        """Base (un-inflated) expectations — for reference only."""
-        return self.bp.expected_goals()
+        """Exact infinite-support expectations of the mixture distribution.
+
+        The base component retains its Poisson marginal means. The diagonal
+        component Q has equal home and away scores with distribution self.q.
+        Since Q is normalised and supported on 0..max_goals, its mean is
+        sum(k * q[k]) for both teams.
+        """
+        base_h, base_a = self.bp.expected_goals()
+        diagonal_mean = float(np.dot(np.arange(self.max_goals + 1), self.q))
+        return (
+            (1.0 - self.p) * base_h + self.p * diagonal_mean,
+            (1.0 - self.p) * base_a + self.p * diagonal_mean,
+        )
 
     def expected_goals_from_matrix(self) -> Tuple[float, float]:
         """Actual truncated marginal expectations after diagonal inflation."""
