@@ -1,15 +1,18 @@
-# OpenFootball source staging report
+# OpenFootball source staging and validation report
 
 **Branch:** `research/draw-mathematical-alternatives`  
-**Purpose:** raw source archive for research; not yet a validated training database.
+**Purpose:** source archive and strict parsing preparation. No backtest has been run.
 
 ## Source and licence
 
-Copied without modification from https://github.com/openfootball/football.json, using its raw season files. The source repository identifies the data as CC0 1.0 Universal (public-domain dedication): https://github.com/openfootball/football.json/blob/master/LICENSE.md.
+The seven raw JSON files were copied without modification from the OpenFootball repository:
+https://github.com/openfootball/football.json
 
-## Inventory at retrieval
+The source identifies the dataset as CC0 1.0 Universal. Source files are archived under `data/raw/openfootball/`.
 
-| Season | Fixture rows | Documented full-time results | Ambiguous bare [0,0] fields |
+## Retrieved source inventory
+
+| Season | Fixture rows | Documented `score.ft` results | Bare score arrays excluded |
 |---|---:|---:|---:|
 | 2019-20 | 380 | 380 | 0 |
 | 2020-21 | 380 | 380 | 0 |
@@ -18,19 +21,38 @@ Copied without modification from https://github.com/openfootball/football.json, 
 | 2023-24 | 380 | 380 | 0 |
 | 2024-25 | 380 | 380 | 0 |
 | 2025-26 | 380 | 353 | 27 |
+| **Total** | **2,660** | **2,633** | **27** |
 
-Total: 2,660 fixture rows across seven seasons. The 2025-26 source contains 353 results in the documented `score.ft` structure and 27 bare `[0,0]` arrays. Those 27 records are not accepted as confirmed 0-0 results; they require independent verification.
+The current retrieved 2019-20 raw file contains no dates before the season window, so the date-correction function produced **zero corrections on this copy**. This differs from the earlier Stage 15 audit, which documented 66 corrections in the historical SQLite store. Do not apply those 66 corrections blindly to this newer raw copy: reconcile source revisions and fixture identities first.
 
-## Validation still required
+The 27 2025-26 bare score arrays are all represented as `[0,0]`, without the documented `score.ft` object. They are ambiguous and are now excluded by the ingestion parser pending independent result verification. They are not silently treated as 0-0 results.
 
-1. Apply ALEA-A01's documented 66-date correction to the 2019-20 post-restart rows. These raw files are deliberately unmodified.
-2. Resolve the 27 ambiguous 2025-26 score arrays against an independent authoritative source.
-3. Apply ALEA team-name canonicalisation and fail-closed validation.
-4. Verify unique fixtures, no self-matches, no missing final scores, and correct season assignment.
-5. Reconcile against the previous audit's independent cross-check and reproduce the expected store fingerprint if possible.
+## Parser hardening committed
 
-## Backtesting limitation
+`scripts/fetch_openfootball.py` now:
+- includes all seven seasons in its default import list;
+- records and excludes ambiguous bare score arrays in each season manifest;
+- retains the explicit 2019-20 date-window correction rule and records any corrections.
 
-These files are raw JSON, not the missing `data/alea_openfootball.sqlite` store. The champion's per-match pre-kickoff expected-goal values (lambda H/A) were never archived in GitHub and must be regenerated with the frozen champion using the exact chronological folds. The research branch's data adapter and Track 1/Track 2 execution are still outstanding.
+Regression tests were added in `tests/test_fetch_openfootball.py` for ambiguous-score exclusion and the observed date-correction rule.
 
-No backtest has been run and no performance result is claimed by this data-staging work.
+## Current validation from the archived raw files
+
+- 2,633 rows have the documented full-time score structure.
+- All 2,633 have non-negative integer full-time scores.
+- All 2,633 fixture keys are unique after applying the current parser's date rule.
+- No duplicate fixture keys or self-matches were observed in the staged rows.
+- 27 score records remain quarantined and unresolved.
+
+These are source-structure checks performed against the archived JSON. They are **not** a substitute for the prior Stage 15 cross-source validation, and no claim is made that the historical SQLite fingerprint has been reproduced.
+
+## Remaining work before model evaluation
+
+1. Independently verify the 27 quarantined 2025-26 results using an authoritative source; do not redistribute data with unclear terms.
+2. Reconcile the raw 2019-20 dates against the 66-correction manifest used by the original store.
+3. Rebuild the SQLite store through ALEA's fail-closed data-store layer.
+4. Compare fixture identities, results, and the store fingerprint with the previous audited store.
+5. Build the missing adapter for the research evaluation harness. Track 1 also needs each historical champion pre-match lambda H/A value; these values are not present in the raw match files and must be regenerated from the frozen champion on chronological folds.
+6. Run and document the walk-forward comparisons only after the data gates pass.
+
+**No model performance results are claimed. The production champion remains frozen.**
