@@ -2,135 +2,135 @@
   "challengers": {
     "dc_elo_equal_average": {
       "challenger": {
-        "accuracy": 0.41025641025641024,
-        "actual_draw_rate": 0.38461538461538464,
-        "brier": 0.6396476751075943,
-        "log_loss": 1.0544012267923015,
-        "mean_p_draw": 0.2510725634061038,
-        "n": 39,
-        "rps": 0.19356226609831606
+        "accuracy": 0.425,
+        "actual_draw_rate": 0.375,
+        "brier": 0.6338887630892897,
+        "log_loss": 1.0465058586088951,
+        "mean_p_draw": 0.2515940238162086,
+        "n": 40,
+        "rps": 0.19291501865329336
       },
       "champion_same_fixtures": {
-        "accuracy": 0.38461538461538464,
-        "actual_draw_rate": 0.38461538461538464,
-        "brier": 0.6154824406529082,
-        "log_loss": 1.0224579364075017,
-        "mean_p_draw": 0.25570240842916697,
-        "n": 39,
-        "rps": 0.18434874476844698
+        "accuracy": 0.4,
+        "actual_draw_rate": 0.375,
+        "brier": 0.6097553097037867,
+        "log_loss": 1.0145594967423697,
+        "mean_p_draw": 0.2562966893066019,
+        "n": 40,
+        "rps": 0.18359367221501116
       },
-      "decision": "insufficient data (39 of 300 paired settled fixtures)",
+      "decision": "insufficient data (40 of 300 paired settled fixtures)",
       "forecasts_recorded": 50,
       "model_version": "stage9-dc-elo-equal-average-v1",
-      "n_paired": 39,
+      "n_paired": 40,
       "paired": {
         "brier_ci95": [
-          0.01729993548922332,
+          0.017859341109037304,
           0.027164832062082644
         ],
-        "brier_diff": 0.024165234454686036,
+        "brier_diff": 0.02413345338550297,
         "log_loss_ci95": [
-          0.02421819880228406,
+          0.02500299388743739,
           0.03499813992145997
         ],
-        "log_loss_diff": 0.03194329038480001,
+        "log_loss_diff": 0.03194636186652544,
         "n_week_blocks": 3
       },
-      "rps_diff": 0.009213521329869079,
+      "rps_diff": 0.009321346438282196,
       "settled_but_not_paired": {}
     },
     "elo_ordered_logit": {
       "challenger": {
-        "accuracy": 0.38461538461538464,
-        "actual_draw_rate": 0.38461538461538464,
-        "brier": 0.6668242732173401,
-        "log_loss": 1.0914042273711326,
-        "mean_p_draw": 0.24644271838304052,
-        "n": 39,
-        "rps": 0.20411121252715084
+        "accuracy": 0.4,
+        "actual_draw_rate": 0.375,
+        "brier": 0.6609999682836045,
+        "log_loss": 1.083411997890718,
+        "mean_p_draw": 0.24689135832581544,
+        "n": 40,
+        "rps": 0.20355781839123313
       },
       "champion_same_fixtures": {
-        "accuracy": 0.38461538461538464,
-        "actual_draw_rate": 0.38461538461538464,
-        "brier": 0.6154824406529082,
-        "log_loss": 1.0224579364075017,
-        "mean_p_draw": 0.25570240842916697,
-        "n": 39,
-        "rps": 0.18434874476844698
+        "accuracy": 0.4,
+        "actual_draw_rate": 0.375,
+        "brier": 0.6097553097037867,
+        "log_loss": 1.0145594967423697,
+        "mean_p_draw": 0.2562966893066019,
+        "n": 40,
+        "rps": 0.18359367221501116
       },
-      "decision": "insufficient data (39 of 300 paired settled fixtures)",
+      "decision": "insufficient data (40 of 300 paired settled fixtures)",
       "forecasts_recorded": 50,
       "model_version": "stage9-elo-ordered-logit-v1",
-      "n_paired": 39,
+      "n_paired": 40,
       "paired": {
         "brier_ci95": [
-          0.0358267905408476,
+          0.03698959880475094,
           0.0582483170795896
         ],
-        "brier_diff": 0.05134183256443157,
+        "brier_diff": 0.05124465857981782,
         "log_loss_ci95": [
-          0.05065072982072936,
+          0.05210512667389006,
           0.07688636336317377
         ],
-        "log_loss_diff": 0.06894629096363075,
+        "log_loss_diff": 0.06885250114834837,
         "n_week_blocks": 3
       },
-      "rps_diff": 0.019762467758703856,
+      "rps_diff": 0.01996414617622197,
       "settled_but_not_paired": {}
     },
     "promoted_offset_d005_k10": {
       "challenger": {
-        "accuracy": 0.5555555555555556,
-        "actual_draw_rate": 0.3333333333333333,
-        "brier": 0.5664608849867753,
-        "log_loss": 0.9467482375415764,
-        "mean_p_draw": 0.25300753408504073,
-        "n": 9,
-        "rps": 0.16964991652025183
+        "accuracy": 0.6,
+        "actual_draw_rate": 0.3,
+        "brier": 0.5484545167569018,
+        "log_loss": 0.9227254487676404,
+        "mean_p_draw": 0.2556541450291928,
+        "n": 10,
+        "rps": 0.16809950913132804
       },
       "champion_same_fixtures": {
-        "accuracy": 0.5555555555555556,
-        "actual_draw_rate": 0.3333333333333333,
-        "brier": 0.5664608849867753,
-        "log_loss": 0.9467482375415764,
-        "mean_p_draw": 0.2530075340850408,
-        "n": 9,
-        "rps": 0.16964991652025185
+        "accuracy": 0.6,
+        "actual_draw_rate": 0.3,
+        "brier": 0.5484545167569018,
+        "log_loss": 0.9227254487676404,
+        "mean_p_draw": 0.2556541450291928,
+        "n": 10,
+        "rps": 0.16809950913132804
       },
-      "decision": "insufficient data (9 of 300 paired settled fixtures)",
+      "decision": "insufficient data (10 of 300 paired settled fixtures)",
       "forecasts_recorded": 20,
       "model_version": "stage16-r14-promoted-offset-d0.05-k10-v1",
-      "n_paired": 9,
+      "n_paired": 10,
       "paired": {
         "log_loss_ci95": null,
         "log_loss_diff": 0.0,
         "note": "fewer than two ISO-week blocks"
       },
-      "rps_diff": -2.7755575615628914e-17,
+      "rps_diff": 0.0,
       "settled_but_not_paired": {}
     }
   },
   "champion": {
-    "accuracy": 0.38461538461538464,
+    "accuracy": 0.4,
     "accuracy_ci95": [
       0.2,
-      0.5555555555555556
+      0.6
     ],
-    "actual_draw_rate": 0.38461538461538464,
-    "brier": 0.6154824406529084,
+    "actual_draw_rate": 0.375,
+    "brier": 0.6097553097037867,
     "brier_ci95": [
-      0.5664608849867754,
+      0.5484545167569018,
       0.6821280000570572
     ],
-    "log_loss": 1.022457936407502,
+    "log_loss": 1.0145594967423697,
     "log_loss_ci95": [
-      0.9467482375415764,
+      0.9227254487676405,
       1.1126681431741343
     ],
-    "mean_p_draw": 0.25570240842916697,
-    "n": 39,
+    "mean_p_draw": 0.2562966893066019,
+    "n": 40,
     "n_week_blocks": 3,
-    "rps": 0.18434874476844698,
+    "rps": 0.18359367221501116,
     "rps_ci95": [
       0.16660776251808534,
       0.23305965469254586
@@ -139,12 +139,12 @@
   "champion_model_version": "alea-dc-v2.4.1",
   "counts": {
     "by_status": {
-      "pending": 11,
-      "settled": 39
+      "pending": 10,
+      "settled": 40
     },
     "challenger_forecasts": 120,
     "champion_forecasts": 50,
-    "scored": 39
+    "scored": 40
   },
   "data_quality_issues": [
     {
@@ -163,6 +163,15 @@
       "issue_id": 2,
       "recorded_at": "2026-12-11T22:12:50.045676+00:00",
       "run_id": "20261211T221250Z",
+      "severity": "warning"
+    },
+    {
+      "code": "schedule_kickoff_disagreement",
+      "detail": "club pages disagree: [('2026\u201327 Crystal Palace F.C. season', '2026-12-19T15:00:00+00:00'), ('2026\u201327 Sunderland A.F.C. season', '2026-12-20T14:00:00+00:00'), ('football-data.org', '2026-12-20T14:00:00+00:00')]",
+      "fixture_key": "2026-12-19|sunderland|crystal palace",
+      "issue_id": 3,
+      "recorded_at": "2026-12-16T01:25:02.749152+00:00",
+      "run_id": "20261216T012502Z",
       "severity": "warning"
     }
   ],
@@ -385,24 +394,9 @@
     }
   ],
   "foreign_model_versions_in_champion_table": [],
-  "generated_at_utc": "2026-12-14T13:58:48.605020+00:00",
+  "generated_at_utc": "2026-12-16T01:25:02.749152+00:00",
   "ledger_fingerprint": "2da6eecae7fdba0d9b8cd71a8fd8316159babc2e2ac4f4d8b63237e17916be08",
   "outstanding": [
-    {
-      "away": "tottenham",
-      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
-      "date": "2026-12-12",
-      "fixture_key": "2026-12-12|hull city|tottenham",
-      "home": "hull city",
-      "kickoff_at": "2026-12-14T20:00:00+00:00",
-      "model_version": "alea-dc-v2.4.1",
-      "p_away": 0.22716842932276088,
-      "p_draw": 0.2794736435265616,
-      "p_home": 0.49335792715067756,
-      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
-      "reason": "",
-      "status": "pending"
-    },
     {
       "away": "newcastle united",
       "data_snapshot_hash": "dbce3602e7c401484c8a98bb3df77f0b0683f29cbb1ce9dbded57e64f2be72d7",
@@ -1259,6 +1253,24 @@
       "p_away": 0.3893549527331507,
       "p_draw": 0.25738985268733217,
       "p_home": 0.35325519457951715,
+      "predicted_at": "2026-12-06T19:15:22.382493+00:00",
+      "reason": "",
+      "status": "settled"
+    },
+    {
+      "away": "tottenham",
+      "away_goals": 0,
+      "data_snapshot_hash": "9a6051c2858897b8b3852c36e609e839438ce36fd79768377300f8968f9e3c51",
+      "date": "2026-12-12",
+      "fixture_key": "2026-12-12|hull city|tottenham",
+      "home": "hull city",
+      "home_goals": 2,
+      "kickoff_at": "2026-12-14T20:00:00+00:00",
+      "model_version": "alea-dc-v2.4.1",
+      "outcome": "H",
+      "p_away": 0.22716842932276088,
+      "p_draw": 0.2794736435265616,
+      "p_home": 0.49335792715067756,
       "predicted_at": "2026-12-06T19:15:22.382493+00:00",
       "reason": "",
       "status": "settled"
