@@ -74,7 +74,7 @@ def test_zero_shared_component_matches_independent():
 def test_outcome_probs_sum_close_to_one_minus_tail():
     bp = BivariatePoisson(1.8, 1.0, lambda_c=0.1, max_goals=10)
     out = bp.outcome_probs()
-    assert abs(out["sum_1x2"] + out["tail"] - 1.0) < 1e-6
+    assert abs(out["sum_1x2"] + out["residual"] - 1.0) < 1e-6
     assert out["home"] >= 0 and out["draw"] >= 0 and out["away"] >= 0
 
 
@@ -132,3 +132,30 @@ def test_outcome_consistency():
     assert abs(out["home"] - np.tril(mat, -1).sum()) < 1e-12
     assert abs(out["draw"] - np.trace(mat)) < 1e-12
     assert abs(out["away"] - np.triu(mat, 1).sum()) < 1e-12
+
+
+def test_diagonal_inflated_exact_expected_goals_include_diagonal_component():
+    q = np.array([0.0, 0.25, 0.75])
+    model = DiagonalInflatedBP(
+        1.8, 1.2, lambda_c=0.2, p=0.4, max_goals=2, diagonal_dist=q
+    )
+    q_mean = 0.25 * 1 + 0.75 * 2
+    expected_h = 0.6 * 1.8 + 0.4 * q_mean
+    expected_a = 0.6 * 1.2 + 0.4 * q_mean
+    eh, ea = model.expected_goals()
+    assert eh == pytest.approx(expected_h)
+    assert ea == pytest.approx(expected_a)
+
+
+def test_diagonal_inflated_expected_goals_match_large_grid_moments():
+    model = DiagonalInflatedBP(1.6, 1.1, lambda_c=0.15, p=0.2, max_goals=25)
+    exact = model.expected_goals()
+    truncated = model.expected_goals_from_matrix()
+    assert truncated[0] == pytest.approx(exact[0], abs=1e-8)
+    assert truncated[1] == pytest.approx(exact[1], abs=1e-8)
+
+
+def test_diagonal_distribution_rejects_non_finite_values():
+    with pytest.raises(ValueError):
+        DiagonalInflatedBP(1.2, 1.0, p=0.2, max_goals=2,
+                           diagonal_dist=np.array([0.5, np.nan, 0.5]))
