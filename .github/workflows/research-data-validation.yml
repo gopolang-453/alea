@@ -10,6 +10,7 @@ on:
       - "tests/test_fetch_openfootball.py"
       - "research/draw-mathematical-alternatives/candidates/**"
       - "research/draw-mathematical-alternatives/tests/**"
+      - "research/draw-mathematical-alternatives/experiments/**"
       - ".github/workflows/research-data-validation.yml"
   workflow_dispatch:
 
