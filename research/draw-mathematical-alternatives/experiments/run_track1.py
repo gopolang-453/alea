@@ -126,11 +126,11 @@ def _paired_block_ci(rows: list[dict], key_a: str, key_b: str, seed: int = 20261
         "log_loss_A_minus_B_ci95": np.quantile(diffs_log, [0.025, 0.975]).tolist(),
         "brier_A_minus_B_ci95": np.quantile(diffs_brier, [0.025, 0.975]).tolist(),
         "bootstrap_samples": 1000,
-        "unit": "14-day chronological fold",
+        "unit": "7-day chronological fold",
     }
 
 
-def run(database: str, output: str, min_train_matches: int = 380, step_days: int = 14) -> dict:
+def run(database: str, output: str, min_train_matches: int = 380, step_days: int = 7) -> dict:
     data = load_results(database)
     days = data["Date"].dt.normalize()
     unique_days = sorted(days.unique())
@@ -266,7 +266,7 @@ def main() -> int:
     parser.add_argument("--database", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--min-train-matches", type=int, default=380)
-    parser.add_argument("--step-days", type=int, default=14)
+    parser.add_argument("--step-days", type=int, default=7)
     args = parser.parse_args()
     report = run(args.database, args.output, args.min_train_matches, args.step_days)
     print(json.dumps({
