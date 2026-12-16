@@ -25,8 +25,9 @@ def test_candidate_probabilities_are_valid(model):
 
 
 def test_dependence_estimator_uses_documented_warmup_defaults():
-    kappa, p = _fit_dependence([])
-    assert kappa == pytest.approx(0.05)
+    kappa_a, kappa_b, p = _fit_dependence([])
+    assert kappa_a == pytest.approx(0.05)
+    assert kappa_b == pytest.approx(0.05)
     assert p == pytest.approx(0.05)
 
 
