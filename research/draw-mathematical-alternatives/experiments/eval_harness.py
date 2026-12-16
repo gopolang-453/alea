@@ -24,7 +24,7 @@ import numpy as np
 from typing import Dict, Optional, Iterator, Tuple
 import pandas as pd
 
-from research.draw_mathematical_alternatives.candidates import (
+from candidates import (
     BivariatePoisson,
     DiagonalInflatedBP,
 )
