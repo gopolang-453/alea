@@ -169,7 +169,8 @@ def fetch_season(season: str, destination: Path) -> tuple[Path, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seasons", nargs="+", default=DEFAULT_SEASONS)
-    parser.add_argument("--data-dir", default="data/raw/openfootball")
+    parser.add_argument("--data-dir", default="research/draw-mathematical-alternatives/data/raw/openfootball")
+    parser.add_argument("--offline", action="store_true", help="use archived raw JSON files without fetching")
     parser.add_argument("--database", default="data/alea_openfootball.sqlite")
     args = parser.parse_args()
 
@@ -179,7 +180,13 @@ def main() -> int:
     total_added = 0
     with PersistentDataStore(database) as store:
         for season in args.seasons:
-            path, url = fetch_season(season, data_dir / f"{season}.json")
+            path = data_dir / f"{season}.json"
+            if args.offline:
+                if not path.is_file():
+                    raise FileNotFoundError(f"offline source file not found: {path}")
+                url = f"{BASE_URL}/{season}/en.1.json"
+            else:
+                path, url = fetch_season(season, path)
             corrections: list = []
             ambiguous_scores: list = []
             frame = parse_openfootball_file(
@@ -188,7 +195,18 @@ def main() -> int:
             )
             if corrections or ambiguous_scores:
                 manifest_path = path.with_suffix(".manifest.json")
-                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if manifest_path.is_file():
+                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                else:
+                    raw_bytes = path.read_bytes()
+                    manifest = {
+                        "season": season,
+                        "source_url": url,
+                        "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+                        "match_rows": len(json.loads(raw_bytes).get("matches", [])),
+                        "licence": "CC0 1.0 Universal",
+                        "source_mode": "committed_offline_archive",
+                    }
                 manifest["date_corrections"] = corrections
                 manifest["ambiguous_scores_excluded"] = ambiguous_scores
                 manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
