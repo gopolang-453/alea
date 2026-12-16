@@ -260,6 +260,22 @@ def run(database: str, output: str, min_train_matches: int = 380, step_days: int
     return report
 
 
+
+class SQLiteResearchDataAdapter:
+    """Concrete read-only adapter over the validated ALEA SQLite result store."""
+
+    def __init__(self, database_path: str):
+        self.database_path = str(database_path)
+
+    def run_track1(
+        self, output: str, min_train_matches: int = 380, step_days: int = 14
+    ) -> dict:
+        return run(
+            self.database_path, output,
+            min_train_matches=min_train_matches, step_days=step_days,
+        )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True)
