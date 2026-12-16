@@ -22,7 +22,7 @@ This is **not** an attempt to artificially raise the number of draws selected as
 | Path | Description |
 |------|-------------|
 | `RESEARCH_REPORT.md` | Full research report: literature, hypotheses, candidates, evaluation protocol, recommendations |
-| `candidates/` | Isolated experimental model implementations (to be developed) |
+| `candidates/` | Implemented isolated Candidate A and Candidate B model implementations |
 | `experiments/` | Walk-forward evaluation scripts and result registers |
 | `docs/` | Mathematical derivations and notes |
 
