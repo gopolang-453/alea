@@ -23,9 +23,9 @@ The source identifies the dataset as CC0 1.0 Universal. Source files are archive
 | 2025-26 | 380 | 353 | 27 |
 | **Total** | **2,660** | **2,633** | **27** |
 
-The importer now supports a reproducible offline build from the committed archive: `python scripts/fetch_openfootball.py --offline --database data/alea_openfootball.sqlite`. The current retrieved 2019-20 raw file contains no dates before the season window, so the date-correction function produced **zero corrections on this copy**. This differs from the earlier Stage 15 audit, which documented 66 corrections in the historical SQLite store. Do not apply those 66 corrections blindly to this newer raw copy: reconcile source revisions and fixture identities first.
+The importer now supports a reproducible offline build from the committed archive: `python scripts/fetch_openfootball.py --offline --database data/alea_openfootball.sqlite`. The current retrieved 2019-20 raw file contains no dates before the season window, so the date-correction function produces **zero corrections on this copy**. The final rebuilt 2,660-row DataStore now exactly matches the historical Stage 15 fingerprint `37afdac1f532b27ec0009e1c754957b400a380f816b4e48adc23f165cf746f9b`. The older audit's 66 corrections are therefore not to be reapplied to this already-correct current copy; see `reports/2019_20_DATE_RECONCILIATION_REPORT.md`.
 
-The 27 2025-26 bare score arrays are all represented as `[0,0]`, without the documented `score.ft` object. They are ambiguous and are now excluded by the ingestion parser pending independent result verification. They are not silently treated as 0-0 results.
+The 27 2025-26 bare score arrays are all represented as `[0,0]`, without the documented `score.ft` object. All 27 were independently matched by exact date and team identity to the dated 2025–26 results archive and recorded in an evidence-backed sidecar. The importer now applies these overrides only after exact fixture/raw-value validation; the raw archive remains unchanged.
 
 ## Parser hardening committed
 
@@ -48,11 +48,10 @@ These are source-structure checks performed against the archived JSON. They are 
 
 ## Remaining work before model evaluation
 
-1. Rebuild the SQLite store through ALEA's fail-closed data-store layer, applying the 27 verified sidecar overrides and recording them in the import manifest.
-2. Reconcile the raw 2019–20 dates against the historical 66-correction manifest/source revision. The original audit claims the manifest was committed, but it has not yet been recovered from the current branch tree.
-3. Compare fixture identities, results and the final store fingerprint with the previous audited store.
-4. Build the missing adapter for the research evaluation harness. Track 1 also needs each historical champion pre-match lambda H/A value; these values are not present in the raw match files and must be regenerated from the frozen champion on chronological folds.
-5. Run and document the walk-forward comparisons only after the data gates pass.
+1. The final SQLite rebuild and integrity checks have passed; see `reports/SQLITE_DATASET_REBUILD_AND_VALIDATION.md`.
+2. The historical 66-date concern is resolved at the DataStore content level by an exact fingerprint match. The original individual correction manifest remains unavailable.
+3. Build the concrete research adapter and connect it to chronological champion lambda generation.
+4. Run and document the walk-forward comparisons only after the adapter has leakage tests and reproducibility checks.
 
 **No model performance results are claimed. The production champion remains frozen.**
 
