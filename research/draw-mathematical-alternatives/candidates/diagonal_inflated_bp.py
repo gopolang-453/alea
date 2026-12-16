@@ -123,6 +123,17 @@ class DiagonalInflatedBP:
             (1.0 - self.p) * base_a + self.p * diagonal_mean,
         )
 
+    def covariance(self) -> float:
+        """Exact covariance of the full mixture distribution."""
+        base_h, base_a = self.bp.expected_goals()
+        mean_h, mean_a = self.expected_goals()
+        base_cross_moment = base_h * base_a + self.bp.covariance()
+        diagonal_second_moment = float(
+            np.dot(np.arange(self.max_goals + 1, dtype=float) ** 2, self.q)
+        )
+        cross_moment = (1.0 - self.p) * base_cross_moment + self.p * diagonal_second_moment
+        return cross_moment - mean_h * mean_a
+
     def expected_goals_from_matrix(self) -> Tuple[float, float]:
         """Actual truncated marginal expectations after diagonal inflation."""
         mat, _ = self.score_matrix()
