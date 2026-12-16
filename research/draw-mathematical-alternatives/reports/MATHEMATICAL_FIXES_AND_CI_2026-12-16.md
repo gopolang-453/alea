@@ -29,7 +29,7 @@ The workflow completed these steps successfully:
 - Ran `PYTHONPATH=research/draw-mathematical-alternatives python -m pytest -q research/draw-mathematical-alternatives/tests/test_bivariate_poisson.py`.
 - Ran `sha256sum -c SHA256SUMS.txt`.
 
-The mathematical test file now contains 21 test functions (15 original plus 6 added regression/property checks). The first successful workflow run (#2) tested the initial 18-test version. The subsequent three-test extension and covariance/finite-rate changes are committed after that run and are awaiting the next CI run; they are not yet claimed as passing.
+The mathematical test file now contains 21 test functions (15 original plus 6 added regression/property checks). A subsequent successful workflow run tested the 21-test version, including finite-rate/grid guards and exact Candidate B covariance: [run 49826682151](https://github.com/gopolang-453/alea/actions/runs/49826682151). The parser/data-sidecar changes were committed after that model run and have their own CI run pending/completing separately.
 
 ## Still not established
 
