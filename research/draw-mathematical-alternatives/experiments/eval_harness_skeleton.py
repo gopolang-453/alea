@@ -18,7 +18,7 @@ import numpy as np
 from typing import Dict, List, Tuple
 
 # Local experimental models only — never import the production champion here.
-from research.draw_mathematical_alternatives.candidates import (
+from candidates import (
     BivariatePoisson,
     DiagonalInflatedBP,
 )
