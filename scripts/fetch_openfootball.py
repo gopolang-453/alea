@@ -26,7 +26,7 @@ if str(ROOT) not in sys.path:
 from stages.stage1.data_store import PersistentDataStore, ingest_results_frame
 
 BASE_URL = "https://raw.githubusercontent.com/openfootball/football.json/master"
-DEFAULT_SEASONS = ["2019-20", "2020-21", "2021-22", "2022-23", "2023-24"]
+DEFAULT_SEASONS = ["2019-20", "2020-21", "2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 
 
 def season_window(season: str) -> tuple[date, date]:
@@ -80,11 +80,13 @@ def _checked_match_date(raw, season: str, index: int, corrections: list) -> str:
 
 
 def parse_openfootball_file(
-    path: str | Path, season: str, *, corrections: list | None = None
+    path: str | Path, season: str, *, corrections: list | None = None,
+    ambiguous_scores: list | None = None,
 ) -> pd.DataFrame:
     """Parse completed matches. ``corrections`` (if given) receives date repairs."""
     file_path = Path(path)
     corrections = [] if corrections is None else corrections
+    ambiguous_scores = [] if ambiguous_scores is None else ambiguous_scores
     try:
         document = json.loads(file_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -100,10 +102,22 @@ def parse_openfootball_file(
         if score_block is None:
             score_block = {}
         if isinstance(score_block, list):
-            # From 2025-26 upstream writes some results (observed: only 0-0)
-            # as a bare two-element list instead of {"ft": [h, a]}. Treat a
-            # bare list as the full-time score; anything else stays malformed.
-            score_block = {"ft": score_block}
+            # A bare [0, 0] has appeared in the 2025-26 feed without the
+            # documented {"ft": [...]} wrapper. It may be a placeholder or
+            # a genuine score: never guess. Record and exclude pending an
+            # independent result-source reconciliation.
+            if len(score_block) == 2 and all(
+                isinstance(value, int) and value >= 0 for value in score_block
+            ):
+                ambiguous_scores.append({
+                    "index": index,
+                    "date": match.get("date"),
+                    "home": match.get("team1"),
+                    "away": match.get("team2"),
+                    "raw_score": score_block,
+                })
+                continue
+            raise ValueError(f"match {index} has malformed bare score list")
         if not isinstance(score_block, dict):
             raise ValueError(f"match {index} has malformed score object")
         score = score_block.get("ft")
@@ -167,13 +181,21 @@ def main() -> int:
         for season in args.seasons:
             path, url = fetch_season(season, data_dir / f"{season}.json")
             corrections: list = []
-            frame = parse_openfootball_file(path, season, corrections=corrections)
-            if corrections:
+            ambiguous_scores: list = []
+            frame = parse_openfootball_file(
+                path, season, corrections=corrections,
+                ambiguous_scores=ambiguous_scores,
+            )
+            if corrections or ambiguous_scores:
                 manifest_path = path.with_suffix(".manifest.json")
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 manifest["date_corrections"] = corrections
+                manifest["ambiguous_scores_excluded"] = ambiguous_scores
                 manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            if corrections:
                 print(f"{season}: corrected {len(corrections)} upstream year-typo dates (see manifest)")
+            if ambiguous_scores:
+                print(f"{season}: excluded {len(ambiguous_scores)} ambiguous score rows (see manifest)")
             added = ingest_results_frame(
                 store, frame, source=url, available_offset_hours=36.0
             )
