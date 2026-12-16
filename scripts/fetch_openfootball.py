@@ -232,7 +232,7 @@ def main() -> int:
             corrections: list = []
             ambiguous_scores: list = []
             reconciled_scores: list = []
-            override_path = data_dir.parent / f"{season}.verified_score_overrides.json"
+            override_path = data_dir.parent.parent / f"{season}.verified_score_overrides.json"
             score_overrides = {}
             if override_path.is_file():
                 override_doc = json.loads(override_path.read_text(encoding="utf-8"))
