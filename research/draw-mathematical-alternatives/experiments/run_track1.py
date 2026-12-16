@@ -39,7 +39,7 @@ def load_results(database: str) -> pd.DataFrame:
     records = [json.loads(row[0]) for row in rows]
     frame = pd.DataFrame(records).rename(columns={
         "date": "Date", "home": "HomeTeam", "away": "AwayTeam",
-        "fthg": "FTHG", "ftag": "FTAG",
+        "fthg": "FTHG", "ftag": "FTAG", "season": "Season",
     })
     frame["Date"] = pd.to_datetime(frame["Date"], errors="raise")
     return frame.sort_values(["Date", "HomeTeam", "AwayTeam"]).reset_index(drop=True)
