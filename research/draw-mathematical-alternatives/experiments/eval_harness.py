@@ -113,18 +113,19 @@ def probs_from_lambdas(
 # Walk-forward entry points (require a data adapter)
 # ------------------------------------------------------------------
 
-def run_track1(adapter, lambda_c: float = 0.1, p_inflate: float = 0.05):
+def run_track1(adapter, output: str, min_train_matches: int = 380, step_days: int = 14):
     """
-    Track 1: fixed champion lambdas, only the joint distribution changes.
+    Run Track 1 through a concrete SQLiteResearchDataAdapter.
 
-    adapter must supply fixtures with columns
-        lambda_h_champion, lambda_a_champion, result (0/1/2)
-    for every test match.
+    The adapter generates frozen-champion pre-match lambdas on chronological
+    folds and fits candidate dependence parameters using earlier out-of-fold
+    forecasts only. Results are written to the requested JSON/CSV paths.
     """
-    raise NotImplementedError(
-        "Track 1 requires a concrete ResearchDataAdapter that supplies "
-        "historical fixtures and the champion’s pre-match λ values. "
-        "See data/README.md. The mathematical core and metric suite are ready."
+    method = getattr(adapter, "run_track1", None)
+    if method is None:
+        raise TypeError("adapter must implement run_track1(output, min_train_matches, step_days)")
+    return method(
+        output=output, min_train_matches=min_train_matches, step_days=step_days
     )
 
 
