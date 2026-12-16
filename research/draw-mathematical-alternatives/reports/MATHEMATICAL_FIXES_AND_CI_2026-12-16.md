@@ -12,6 +12,8 @@
 3. Corrected Candidate A test assertions to use the public `residual` result key returned by `outcome_probs()`; the previous test expected a nonexistent `tail` key.
 4. Corrected test imports to match the documented test invocation with `PYTHONPATH=research/draw-mathematical-alternatives`.
 5. Extended GitHub Actions to run the mathematical candidate tests whenever candidate or test files change.
+6. Added finite-rate and score-grid validation to Candidate A.
+7. Added exact full-mixture covariance calculation to Candidate B, including the diagonal component's second moment.
 
 ## Automated verification
 
@@ -27,7 +29,7 @@ The workflow completed these steps successfully:
 - Ran `PYTHONPATH=research/draw-mathematical-alternatives python -m pytest -q research/draw-mathematical-alternatives/tests/test_bivariate_poisson.py`.
 - Ran `sha256sum -c SHA256SUMS.txt`.
 
-The mathematical test file contains 18 test functions after these changes. The workflow's successful pytest step confirms the command passed; this report does not claim a local execution or provide an unobserved local console transcript.
+The mathematical test file now contains 21 test functions (15 original plus 6 added regression/property checks). The first successful workflow run (#2) tested the initial 18-test version. The subsequent three-test extension and covariance/finite-rate changes are committed after that run and are awaiting the next CI run; they are not yet claimed as passing.
 
 ## Still not established
 
@@ -46,3 +48,6 @@ The frozen champion checksum check passed in the same Actions run. No production
 - `4df124195b644297c527e97971c0f506281e729c` — fix residual assertions and add mixture moment tests.
 - `d655c63aa628363eb1a423fa52dd348b68efb7e3` — correct test import path.
 - `b88ad40112acb87de42bcd11dea43072daebe5e8` — run model tests in CI.
+- `1b1a97b023cebec04042c629818fb2b0b9598fc1` — reject non-finite rates and invalid score-grid bounds.
+- `f75f8dd89a1efe79aceb0c942a5b0f732072b68c` — add exact Candidate B mixture covariance.
+- `de9229a0f8b6631e1346f83f06a02dd8c03f9ae9` — extend finite-input and mixture-covariance tests.
