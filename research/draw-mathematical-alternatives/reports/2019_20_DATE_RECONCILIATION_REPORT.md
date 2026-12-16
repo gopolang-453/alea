@@ -15,18 +15,20 @@
 
 **Confirmed:** the historical pipeline audit recorded 66 year corrections, and the currently archived raw JSON produces zero corrections.
 
-**Likely explanation, not proven:** the OpenFootball source file changed between the historical Stage 15 import and the current archive; the current source appears to contain already-corrected dates. The original source bytes/hash and fixture-keyed 66-row manifest are not available in the inspected Git history, so this cannot be proven record by record.
+**Resolved at the dataset level:** the complete rebuilt 2,660-result DataStore now has fingerprint `37afdac1f532b27ec0009e1c754957b400a380f816b4e48adc23f165cf746f9b`, exactly matching the historical Stage 15 fingerprint. The rebuilt store therefore reproduces the historical store under ALEA's fingerprint method. The current raw 2019–20 dates are already in the valid season window, so no additional year shifts are appropriate.
 
-**Not done:** the old 66 corrections have not been blindly applied to the current archive. Doing so would move already-correct dates into the wrong season.
+**Historical provenance limitation:** the original per-fixture 66-row manifest and old source bytes are still absent from the inspected Git history, so the individual old date corrections cannot be listed/replayed as a separate audit artifact. This does not block use of the rebuilt dataset because its full-store fingerprint matches the historical reference.
+
+The 66 corrections have not been blindly reapplied; doing so would move already-correct dates into the wrong season.
 
 ## Historical fingerprint
 
-The full fingerprint recorded in the Stage 15 reproduction report is:
+The full fingerprint recorded in the Stage 15 reproduction report and reproduced by the final build is:
 
 `37afdac1f532b27ec0009e1c754957b400a380f816b4e48adc23f165cf746f9b`
 
 That fingerprint is a historical reference, not a fingerprint reproduced by the current build. The prior provisional rebuild fingerprint `434d70df29c6eceff799166046afbde7744f55953ed29d70ebf257e943bc6613` was reported by a separate agent but has not yet been independently reproduced in this execution.
 
-## Next action
+## Final action
 
-Use the current source archive as-is, retain the explicit correction rule as a fail-closed guard, and compare the final rebuilt store's fixture keys and fingerprint against the historical reference where possible. Any remaining difference must be documented; do not fabricate the missing original manifest.
+The current source archive and verified score sidecar now rebuild the exact historical DataStore fingerprint. Keep the date correction rule as a fail-closed guard, but do not apply it to the current source. The absent original 66-row manifest remains a provenance limitation, not a data-content blocker.
