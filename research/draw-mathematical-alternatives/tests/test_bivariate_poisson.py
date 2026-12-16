@@ -9,10 +9,10 @@ historical data. They verify the pure probability constructions.
 import numpy as np
 import pytest
 
-from research.draw_mathematical_alternatives.candidates.bivariate_poisson import (
+from candidates.bivariate_poisson import (
     BivariatePoisson,
 )
-from research.draw_mathematical_alternatives.candidates.diagonal_inflated_bp import (
+from candidates.diagonal_inflated_bp import (
     DiagonalInflatedBP,
 )
 
