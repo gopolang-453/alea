@@ -34,3 +34,18 @@ def test_dependence_estimator_uses_documented_warmup_defaults():
 def test_sqlite_adapter_requires_database_path():
     adapter = SQLiteResearchDataAdapter("/tmp/alea.sqlite")
     assert adapter.database_path == "/tmp/alea.sqlite"
+
+
+def test_evaluation_harness_delegates_to_sqlite_adapter():
+    from experiments.eval_harness import run_track1
+
+    class FakeAdapter:
+        def run_track1(self, **kwargs):
+            return kwargs
+
+    result = run_track1(FakeAdapter(), output="report.json", min_train_matches=400, step_days=7)
+    assert result == {
+        "output": "report.json",
+        "min_train_matches": 400,
+        "step_days": 7,
+    }
