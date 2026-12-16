@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "season": "2025-26",
+  "purpose": "Auditable reconciliation of bare [0,0] score arrays; raw OpenFootball archive is not modified.",
+  "verified_at": "2026-12-16",
+  "primary_source": "https://bonuscodepoker.com/2025-26-premier-league-results",
+  "primary_source_note": "Full 380-match results archive; states that scores and played dates follow the Premier League official match record.",
+  "aggregate_cross_check": "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026",
+  "records": [
+    {
+      "index": 1,
+      "date": "2025-08-16",
+      "home": "Aston Villa FC",
+      "away": "Newcastle United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 7,
+      "date": "2025-08-17",
+      "home": "Chelsea FC",
+      "away": "Crystal Palace FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 25,
+      "date": "2025-08-30",
+      "home": "Leeds United FC",
+      "away": "Newcastle United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 32,
+      "date": "2025-09-13",
+      "home": "Crystal Palace FC",
+      "away": "Sunderland AFC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 33,
+      "date": "2025-09-13",
+      "home": "Everton FC",
+      "away": "Aston Villa FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 47,
+      "date": "2025-09-21",
+      "home": "AFC Bournemouth",
+      "away": "Newcastle United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 106,
+      "date": "2025-11-09",
+      "home": "Crystal Palace FC",
+      "away": "Brighton & Hove Albion FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 141,
+      "date": "2025-12-06",
+      "home": "AFC Bournemouth",
+      "away": "Chelsea FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 162,
+      "date": "2025-12-20",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Sunderland AFC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 174,
+      "date": "2025-12-27",
+      "home": "Burnley FC",
+      "away": "Everton FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 187,
+      "date": "2026-01-01",
+      "home": "Liverpool FC",
+      "away": "Leeds United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 188,
+      "date": "2026-01-01",
+      "home": "Sunderland AFC",
+      "away": "Manchester City FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 189,
+      "date": "2026-01-01",
+      "home": "Brentford FC",
+      "away": "Tottenham Hotspur FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 202,
+      "date": "2026-01-07",
+      "home": "Crystal Palace FC",
+      "away": "Aston Villa FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 209,
+      "date": "2026-01-08",
+      "home": "Arsenal FC",
+      "away": "Liverpool FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 216,
+      "date": "2026-01-17",
+      "home": "Nottingham Forest FC",
+      "away": "Arsenal FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 217,
+      "date": "2026-01-18",
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Newcastle United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 256,
+      "date": "2026-02-11",
+      "home": "Nottingham Forest FC",
+      "away": "Wolverhampton Wanderers FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 264,
+      "date": "2026-02-21",
+      "home": "West Ham United FC",
+      "away": "AFC Bournemouth",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 281,
+      "date": "2026-03-03",
+      "home": "AFC Bournemouth",
+      "away": "Brentford FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 292,
+      "date": "2026-03-14",
+      "home": "Burnley FC",
+      "away": "AFC Bournemouth",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 296,
+      "date": "2026-03-15",
+      "home": "Crystal Palace FC",
+      "away": "Leeds United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 298,
+      "date": "2026-03-15",
+      "home": "Nottingham Forest FC",
+      "away": "Fulham FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 305,
+      "date": "2026-03-21",
+      "home": "Leeds United FC",
+      "away": "Brentford FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 319,
+      "date": "2026-04-18",
+      "home": "Brentford FC",
+      "away": "Fulham FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 328,
+      "date": "2026-04-20",
+      "home": "Crystal Palace FC",
+      "away": "West Ham United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    },
+    {
+      "index": 350,
+      "date": "2026-05-09",
+      "home": "Sunderland AFC",
+      "away": "Manchester United FC",
+      "raw_score": [
+        0,
+        0
+      ],
+      "verified_ft": [
+        0,
+        0
+      ],
+      "status": "VERIFIED",
+      "source_urls": [
+        "https://bonuscodepoker.com/2025-26-premier-league-results",
+        "https://statz.ai/competitions/premier-league/fixtures?season=2025-2026"
+      ]
+    }
+  ]
+}
