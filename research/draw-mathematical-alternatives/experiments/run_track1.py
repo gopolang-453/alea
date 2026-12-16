@@ -58,10 +58,10 @@ def _candidate_probs(lambda_h: float, lambda_a: float, kappa: float, model: str,
     return probs / total
 
 
-def _fit_dependence(history: list[dict]) -> tuple[float, float]:
+def _fit_dependence(history: list[dict]) -> tuple[float, float, float]:
     """Fit kappa and p from prior out-of-fold score observations only."""
     if len(history) < 100:
-        return 0.05, 0.05
+        return 0.05, 0.05, 0.05
 
     def nll_a(kappa: float) -> float:
         total = 0.0
@@ -93,7 +93,7 @@ def _fit_dependence(history: list[dict]) -> tuple[float, float]:
         kappa_b, p_b = map(float, fit_b.x)
     else:
         kappa_b, p_b = kappa_a, 0.05
-    return kappa_a, float(np.clip(p_b, 0.0, 1.0))
+    return kappa_a, float(np.clip(kappa_b, 0.0, 0.999)), float(np.clip(p_b, 0.0, 1.0))
 
 
 def _paired_block_ci(rows: list[dict], key_a: str, key_b: str, seed: int = 20261216) -> dict:
@@ -149,27 +149,7 @@ def run(database: str, output: str, min_train_matches: int = 380, step_days: int
             params = champion.fit_model(
                 train, xi=0.0018, reg=1.0, verbose=False, as_of_date=cut
             )
-            kappa_a, p_b = _fit_dependence(prior_forecasts)
-            # Candidate B uses its own kappa fit on the same past-only history.
-            # Refit the two parameters jointly when sufficient history exists.
-            kappa_b = kappa_a
-            if len(prior_forecasts) >= 100:
-                def nll_b(theta):
-                    kappa, p = map(float, theta)
-                    total = 0.0
-                    for r in prior_forecasts:
-                        shared = kappa * min(r["lambda_h"], r["lambda_a"])
-                        pmf = DiagonalInflatedBP(
-                            r["lambda_h"], r["lambda_a"], shared, p=p, max_goals=15
-                        ).pmf(r["hg"], r["ag"])
-                        total -= np.log(max(pmf, 1e-300))
-                    return total
-                # _fit_dependence already optimises p; use its p and the A kappa
-                # as a stable initial point. A separate joint fit is performed below.
-                opt = minimize(nll_b, np.array([kappa_a, p_b]), method="L-BFGS-B",
-                               bounds=((0.0, 0.999), (0.0, 1.0)))
-                if opt.success:
-                    kappa_b, p_b = map(float, opt.x)
+            kappa_a, kappa_b, p_b = _fit_dependence(prior_forecasts)
 
             fold_rows = []
             for row in test.itertuples(index=False):
