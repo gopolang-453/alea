@@ -113,7 +113,7 @@ def probs_from_lambdas(
 # Walk-forward entry points (require a data adapter)
 # ------------------------------------------------------------------
 
-def run_track1(adapter, output: str, min_train_matches: int = 380, step_days: int = 14):
+def run_track1(adapter, output: str, min_train_matches: int = 380, step_days: int = 7):
     """
     Run Track 1 through a concrete SQLiteResearchDataAdapter.
 
