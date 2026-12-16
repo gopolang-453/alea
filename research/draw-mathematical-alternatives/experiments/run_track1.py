@@ -168,7 +168,7 @@ def run(database: str, output: str, min_train_matches: int = 380, step_days: int
                 rec = {
                     "fold": fold_no, "cutoff": cut.date().isoformat(),
                     "date": pd.Timestamp(row.Date).date().isoformat(),
-                    "season": str(row.Season), "home": row.HomeTeam, "away": row.AwayTeam,
+                    "season": str(getattr(row, "Season", getattr(row, "season", "unknown")) ), "home": row.HomeTeam, "away": row.AwayTeam,
                     "hg": int(row.FTHG), "ag": int(row.FTAG), "y": y,
                     "lambda_h": float(lam_h), "lambda_a": float(lam_a),
                     "champion": np.asarray(champ_p, dtype=float).tolist(),
