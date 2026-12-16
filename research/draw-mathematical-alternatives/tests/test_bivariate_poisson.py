@@ -159,3 +159,27 @@ def test_diagonal_distribution_rejects_non_finite_values():
     with pytest.raises(ValueError):
         DiagonalInflatedBP(1.2, 1.0, p=0.2, max_goals=2,
                            diagonal_dist=np.array([0.5, np.nan, 0.5]))
+
+
+def test_bivariate_poisson_rejects_non_finite_rates():
+    with pytest.raises(ValueError):
+        BivariatePoisson(float("nan"), 1.0)
+    with pytest.raises(ValueError):
+        BivariatePoisson(1.0, float("inf"))
+
+
+def test_bivariate_poisson_rejects_invalid_grid_size():
+    with pytest.raises(ValueError):
+        BivariatePoisson(1.0, 1.0, max_goals=-1)
+
+
+def test_diagonal_inflated_covariance_matches_mixture_moments():
+    q = np.array([0.1, 0.2, 0.7])
+    model = DiagonalInflatedBP(
+        1.7, 1.1, lambda_c=0.25, p=0.3, max_goals=2, diagonal_dist=q
+    )
+    mean_h, mean_a = model.expected_goals()
+    base_cross = 1.7 * 1.1 + 0.25
+    q_second = float(np.dot(np.arange(3) ** 2, q))
+    expected = 0.7 * base_cross + 0.3 * q_second - mean_h * mean_a
+    assert model.covariance() == pytest.approx(expected)
