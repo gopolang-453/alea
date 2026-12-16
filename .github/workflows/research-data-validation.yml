@@ -6,6 +6,7 @@ on:
       - "research/draw-mathematical-alternatives"
     paths:
       - "scripts/fetch_openfootball.py"
+      - "research/draw-mathematical-alternatives/data/*.json"
       - "tests/test_fetch_openfootball.py"
       - "research/draw-mathematical-alternatives/candidates/**"
       - "research/draw-mathematical-alternatives/tests/**"
@@ -35,5 +36,48 @@ jobs:
         env:
           PYTHONPATH: research/draw-mathematical-alternatives
         run: python -m pytest -q research/draw-mathematical-alternatives/tests/test_bivariate_poisson.py
+      - name: Build and validate complete offline historical dataset
+        run: |
+          python scripts/fetch_openfootball.py --offline --database /tmp/alea_openfootball.sqlite
+          python - <<'PY'
+          import json, sqlite3
+          from collections import Counter
+          from stages.stage1.data_store import PersistentDataStore
+
+          path = "/tmp/alea_openfootball.sqlite"
+          conn = sqlite3.connect(path)
+          integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+          foreign_key_errors = conn.execute("PRAGMA foreign_key_check").fetchall()
+          rows = conn.execute(
+              "SELECT fixture_key, payload_json FROM records WHERE kind='result'"
+          ).fetchall()
+          assert integrity == "ok", integrity
+          assert not foreign_key_errors, foreign_key_errors
+          assert len(rows) == 2660, f"expected 2660 results, got {len(rows)}"
+          keys = [r[0] for r in rows]
+          assert len(keys) == len(set(keys)), "duplicate fixture keys"
+          seasons = Counter()
+          for key, payload_json in rows:
+              p = json.loads(payload_json)
+              assert p["fthg"] >= 0 and p["ftag"] >= 0
+              assert p["home"] != p["away"]
+              seasons[p["season"]] += 1
+          expected = {s: 380 for s in (
+              "2019-20", "2020-21", "2021-22", "2022-23",
+              "2023-24", "2024-25", "2025-26"
+          )}
+          assert dict(seasons) == expected, dict(seasons)
+          with PersistentDataStore(path) as store:
+              fingerprint = store.fingerprint()
+          print(json.dumps({
+              "integrity_check": integrity,
+              "foreign_key_errors": len(foreign_key_errors),
+              "result_rows": len(rows),
+              "season_counts": dict(sorted(seasons.items())),
+              "duplicate_fixture_keys": 0,
+              "database_fingerprint": fingerprint,
+              "status": "PASS"
+          }, indent=2))
+          PY
       - name: Verify frozen champion checksum
         run: sha256sum -c SHA256SUMS.txt
