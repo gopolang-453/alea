@@ -82,11 +82,16 @@ def _checked_match_date(raw, season: str, index: int, corrections: list) -> str:
 def parse_openfootball_file(
     path: str | Path, season: str, *, corrections: list | None = None,
     ambiguous_scores: list | None = None,
+    score_overrides: dict | None = None,
+    reconciled_scores: list | None = None,
 ) -> pd.DataFrame:
     """Parse completed matches. ``corrections`` (if given) receives date repairs."""
     file_path = Path(path)
     corrections = [] if corrections is None else corrections
     ambiguous_scores = [] if ambiguous_scores is None else ambiguous_scores
+    score_overrides = {} if score_overrides is None else score_overrides
+    reconciled_scores = [] if reconciled_scores is None else reconciled_scores
+    used_overrides = set()
     try:
         document = json.loads(file_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -107,15 +112,49 @@ def parse_openfootball_file(
             # a genuine score: never guess. Record and exclude pending an
             # independent result-source reconciliation.
             if len(score_block) == 2 and all(
-                isinstance(value, int) and value >= 0 for value in score_block
+                isinstance(value, int) and not isinstance(value, bool) and value >= 0
+                for value in score_block
             ):
-                ambiguous_scores.append({
-                    "index": index,
+                override = score_overrides.get(str(index))
+                if override is None:
+                    ambiguous_scores.append({
+                        "index": index,
+                        "date": match.get("date"),
+                        "home": match.get("team1"),
+                        "away": match.get("team2"),
+                        "raw_score": score_block,
+                    })
+                    continue
+                expected_identity = {
                     "date": match.get("date"),
                     "home": match.get("team1"),
                     "away": match.get("team2"),
                     "raw_score": score_block,
+                }
+                for key, value in expected_identity.items():
+                    if override.get(key) != value:
+                        raise ValueError(
+                            f"score override identity mismatch at match {index}: {key}"
+                        )
+                verified = override.get("verified_ft")
+                if override.get("status") != "VERIFIED" or not (
+                    isinstance(verified, list) and len(verified) == 2
+                    and all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in verified)
+                ):
+                    raise ValueError(f"invalid verified score override at match {index}")
+                rows.append({
+                    "Date": _checked_match_date(match.get("date"), season, index, corrections),
+                    "Season": season,
+                    "HomeTeam": match.get("team1"),
+                    "AwayTeam": match.get("team2"),
+                    "FTHG": verified[0],
+                    "FTAG": verified[1],
                 })
+                reconciled_scores.append({
+                    "index": index, **expected_identity, "verified_ft": verified,
+                    "source_urls": override.get("source_urls", []),
+                })
+                used_overrides.add(str(index))
                 continue
             raise ValueError(f"match {index} has malformed bare score list")
         if not isinstance(score_block, dict):
@@ -133,6 +172,9 @@ def parse_openfootball_file(
             "FTHG": score[0],
             "FTAG": score[1],
         })
+    unused_overrides = set(score_overrides) - used_overrides
+    if unused_overrides:
+        raise ValueError(f"unused or mismatched score override indices: {sorted(unused_overrides)}")
     if not rows:
         raise ValueError(f"no completed matches found in {file_path}")
     return pd.DataFrame(rows)
@@ -189,12 +231,23 @@ def main() -> int:
                 path, url = fetch_season(season, path)
             corrections: list = []
             ambiguous_scores: list = []
+            reconciled_scores: list = []
+            override_path = data_dir / f"{season}.verified_score_overrides.json"
+            score_overrides = {}
+            if override_path.is_file():
+                override_doc = json.loads(override_path.read_text(encoding="utf-8"))
+                if override_doc.get("season") != season:
+                    raise ValueError(f"score override season mismatch in {override_path}")
+                score_overrides = {
+                    str(item["index"]): item for item in override_doc.get("records", [])
+                }
             frame = parse_openfootball_file(
                 path, season, corrections=corrections,
-                ambiguous_scores=ambiguous_scores,
+                ambiguous_scores=ambiguous_scores, score_overrides=score_overrides,
+                reconciled_scores=reconciled_scores,
             )
             manifest_path = path.with_suffix(".manifest.json")
-            if corrections or ambiguous_scores or (args.offline and not manifest_path.is_file()):
+            if corrections or ambiguous_scores or reconciled_scores or (args.offline and not manifest_path.is_file()):
                 if manifest_path.is_file():
                     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 else:
@@ -209,11 +262,14 @@ def main() -> int:
                     }
                 manifest["date_corrections"] = corrections
                 manifest["ambiguous_scores_excluded"] = ambiguous_scores
+                manifest["verified_score_overrides_applied"] = reconciled_scores
                 manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             if corrections:
                 print(f"{season}: corrected {len(corrections)} upstream year-typo dates (see manifest)")
             if ambiguous_scores:
                 print(f"{season}: excluded {len(ambiguous_scores)} ambiguous score rows (see manifest)")
+            if reconciled_scores:
+                print(f"{season}: applied {len(reconciled_scores)} evidence-backed score overrides (see manifest)")
             added = ingest_results_frame(
                 store, frame, source=url, available_offset_hours=36.0
             )
