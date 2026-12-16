@@ -39,4 +39,15 @@ The historical records must be identical (or a verified superset) of those used 
 
 ## Current status
 
-A concrete adapter that loads OpenFootball / football-data files is **not yet connected** in this environment because the raw historical files and the champion’s cached λ estimates are not present. The interface and the evaluation harness are ready; connecting the adapter is the remaining data-engineering step that must be performed in an environment that has the files.
+The validated SQLite store is now reproducibly rebuilt from the committed OpenFootball archive and verified score sidecar. A concrete read-only adapter is implemented in `experiments/run_track1.py` as `SQLiteResearchDataAdapter`. It generates the frozen champion's pre-match expected-goal rates on strict chronological folds; it does not depend on a pre-existing lambda cache. Candidate dependence parameters are fitted only from earlier out-of-fold predictions. The Track 1 runner writes a JSON report and prediction CSV and never reads or writes the prospective ledger.
+
+Run it with:
+
+```bash
+PYTHONPATH=research/draw-mathematical-alternatives \\
+python research/draw-mathematical-alternatives/experiments/run_track1.py \\
+  --database /path/to/alea_openfootball.sqlite \\
+  --output /path/to/track1_report.json
+```
+
+The full run is now part of the research GitHub Actions workflow. Track 2 (independent team-strength estimation) remains separate and is not yet implemented.
