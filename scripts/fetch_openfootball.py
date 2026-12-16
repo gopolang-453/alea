@@ -193,8 +193,8 @@ def main() -> int:
                 path, season, corrections=corrections,
                 ambiguous_scores=ambiguous_scores,
             )
-            if corrections or ambiguous_scores:
-                manifest_path = path.with_suffix(".manifest.json")
+            manifest_path = path.with_suffix(".manifest.json")
+            if corrections or ambiguous_scores or (args.offline and not manifest_path.is_file()):
                 if manifest_path.is_file():
                     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 else:
