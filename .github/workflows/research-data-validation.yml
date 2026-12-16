@@ -35,7 +35,7 @@ jobs:
       - name: Run research model mathematical tests
         env:
           PYTHONPATH: research/draw-mathematical-alternatives
-        run: python -m pytest -q research/draw-mathematical-alternatives/tests/test_bivariate_poisson.py
+        run: python -m pytest -q research/draw-mathematical-alternatives/tests
       - name: Build and validate complete offline historical dataset
         run: |
           python scripts/fetch_openfootball.py --offline --database /tmp/alea_openfootball.sqlite
