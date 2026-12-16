@@ -79,5 +79,20 @@ jobs:
               "status": "PASS"
           }, indent=2))
           PY
+      - name: Run chronological Track 1 model comparison
+        env:
+          PYTHONPATH: research/draw-mathematical-alternatives
+        run: |
+          python research/draw-mathematical-alternatives/experiments/run_track1.py \
+            --database /tmp/alea_openfootball.sqlite \
+            --output /tmp/alea_track1_report.json
+      - name: Upload reproducible Track 1 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: alea-track1-results
+          path: |
+            /tmp/alea_track1_report.json
+            /tmp/alea_track1_report.predictions.csv
+          if-no-files-found: error
       - name: Verify frozen champion checksum
         run: sha256sum -c SHA256SUMS.txt
