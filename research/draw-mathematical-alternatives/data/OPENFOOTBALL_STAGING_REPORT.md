@@ -42,18 +42,17 @@ Regression tests were added in `tests/test_fetch_openfootball.py` for ambiguous-
 - All 2,633 have non-negative integer full-time scores.
 - All 2,633 fixture keys are unique after applying the current parser's date rule.
 - No duplicate fixture keys or self-matches were observed in the staged rows.
-- 27 score records remain quarantined and unresolved.
+- 27 score records remain ambiguous in the immutable raw JSON, but all 27 have now been independently matched to a dated 2025–26 results archive and recorded as evidence-backed 0–0 overrides. See `OPENFOOTBALL_27_FIXTURE_VERIFICATION.md` and `2025-26.verified_score_overrides.json`. The parser supports strict fixture-keyed override application; the final SQLite rebuild using these overrides is still pending.
 
 These are source-structure checks performed against the archived JSON. They are **not** a substitute for the prior Stage 15 cross-source validation, and no claim is made that the historical SQLite fingerprint has been reproduced.
 
 ## Remaining work before model evaluation
 
-1. Independently verify the 27 quarantined 2025-26 results using an authoritative source; do not redistribute data with unclear terms.
-2. Reconcile the raw 2019-20 dates against the 66-correction manifest used by the original store.
-3. Rebuild the SQLite store through ALEA's fail-closed data-store layer.
-4. Compare fixture identities, results, and the store fingerprint with the previous audited store.
-5. Build the missing adapter for the research evaluation harness. Track 1 also needs each historical champion pre-match lambda H/A value; these values are not present in the raw match files and must be regenerated from the frozen champion on chronological folds.
-6. Run and document the walk-forward comparisons only after the data gates pass.
+1. Rebuild the SQLite store through ALEA's fail-closed data-store layer, applying the 27 verified sidecar overrides and recording them in the import manifest.
+2. Reconcile the raw 2019–20 dates against the historical 66-correction manifest/source revision. The original audit claims the manifest was committed, but it has not yet been recovered from the current branch tree.
+3. Compare fixture identities, results and the final store fingerprint with the previous audited store.
+4. Build the missing adapter for the research evaluation harness. Track 1 also needs each historical champion pre-match lambda H/A value; these values are not present in the raw match files and must be regenerated from the frozen champion on chronological folds.
+5. Run and document the walk-forward comparisons only after the data gates pass.
 
 **No model performance results are claimed. The production champion remains frozen.**
 
