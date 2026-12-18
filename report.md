@@ -1,6 +1,6 @@
 # ALEA prospective forecast report
 
-Generated: 2026-12-18T11:29:59.083962+00:00  
+Generated: 2026-12-18T20:06:20.263142+00:00  
 Champion: `alea-dc-v2.4.1`  
 Ledger fingerprint (champion forecasts): `2da6eecae7fdba0d9b8cd71a8fd8316159babc2e2ac4f4d8b63237e17916be08`
 
@@ -8,7 +8,7 @@ Ledger fingerprint (champion forecasts): `2da6eecae7fdba0d9b8cd71a8fd8316159babc
 
 | Field | Value |
 |---|---|
-| Run timestamp (UTC) | 2026-12-18T11:29:59.083962+00:00 |
+| Run timestamp (UTC) | 2026-12-18T20:06:20.263142+00:00 |
 | Model version | `alea-dc-v2.4.1` (code `836ea2dc54b2`) |
 | Run status | ok |
 | Upcoming fixtures discovered (in horizon, unplayed) | 10 |
@@ -19,12 +19,12 @@ Ledger fingerprint (champion forecasts): `2da6eecae7fdba0d9b8cd71a8fd8316159babc
 | Settlement deferred | 0 |
 | Settlement conflicts | 0 |
 | Data-source warnings/errors logged this run | 0 |
-| Workflow | [run 50286031747](https://github.com/gopolang-453/alea/actions/runs/50286031747) (schedule, main) |
+| Workflow | [run 50378182155](https://github.com/gopolang-453/alea/actions/runs/50378182155) (schedule, main) |
 | Preserved ledger | [https://github.com/gopolang-453/alea/tree/prospective-ledger](https://github.com/gopolang-453/alea/tree/prospective-ledger) |
 
 ## This run
 
-- Run id: `20261218T112959Z`
+- Run id: `20261218T200620Z`
 - Status: **ok**
 - forecasts recorded: 0
 - forecasts already in ledger: 0
