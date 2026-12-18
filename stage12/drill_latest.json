@@ -1,6 +1,6 @@
 {
   "store": "ledger-data/ledger.sqlite",
-  "ran_at_utc": "2026-12-16T07:28:57.621230+00:00",
+  "ran_at_utc": "2026-12-18T11:30:06.739088+00:00",
   "checks": {
     "source_integrity": true,
     "backup_created_and_verified": true,
@@ -29,8 +29,8 @@
       "sqlite_integrity_check": "ok"
     },
     "backup_manifest": {
-      "backup": "ledger_20261216T072854508177Z_1f9af7719bb3583c.sqlite",
-      "sha256": "1f9af7719bb3583ccb646a7ff2a2e5b0e8460d5893313b9e406511075210b39e",
+      "backup": "ledger_20261218T113004140952Z_027b6be4588036c1.sqlite",
+      "sha256": "027b6be4588036c192808aecf189767f73398c74a5cbb4c0cb6bd951e4f6974d",
       "fingerprint": "2da6eecae7fdba0d9b8cd71a8fd8316159babc2e2ac4f4d8b63237e17916be08",
       "champion_forecasts": 50
     },

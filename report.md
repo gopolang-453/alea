@@ -1,6 +1,6 @@
 # ALEA prospective forecast report
 
-Generated: 2026-12-16T07:28:48.053686+00:00  
+Generated: 2026-12-18T11:29:59.083962+00:00  
 Champion: `alea-dc-v2.4.1`  
 Ledger fingerprint (champion forecasts): `2da6eecae7fdba0d9b8cd71a8fd8316159babc2e2ac4f4d8b63237e17916be08`
 
@@ -8,45 +8,30 @@ Ledger fingerprint (champion forecasts): `2da6eecae7fdba0d9b8cd71a8fd8316159babc
 
 | Field | Value |
 |---|---|
-| Run timestamp (UTC) | 2026-12-16T07:28:48.053686+00:00 |
-| Model version | `alea-dc-v2.4.1` (code `dfb26bc9f0d1`) |
+| Run timestamp (UTC) | 2026-12-18T11:29:59.083962+00:00 |
+| Model version | `alea-dc-v2.4.1` (code `836ea2dc54b2`) |
 | Run status | ok |
 | Upcoming fixtures discovered (in horizon, unplayed) | 10 |
-| Valid forecasts generated this run | 0 (already in ledger: 10) |
-| Fixtures skipped | 0 |
+| Valid forecasts generated this run | 0 (already in ledger: 0) |
+| Fixtures skipped | 10 (too_close_to_kickoff: 10) |
 | Pending settlements (forecast, no outcome yet) | 10 pending, 0 overdue (10 outstanding incl. postponed/void/conflict) |
 | Newly settled | 0 |
 | Settlement deferred | 0 |
 | Settlement conflicts | 0 |
 | Data-source warnings/errors logged this run | 0 |
-| Workflow | [run 49744034427](https://github.com/gopolang-453/alea/actions/runs/49744034427) (schedule, main) |
+| Workflow | [run 50286031747](https://github.com/gopolang-453/alea/actions/runs/50286031747) (schedule, main) |
 | Preserved ledger | [https://github.com/gopolang-453/alea/tree/prospective-ledger](https://github.com/gopolang-453/alea/tree/prospective-ledger) |
 
 ## This run
 
-- Run id: `20261216T072848Z`
+- Run id: `20261218T112959Z`
 - Status: **ok**
 - forecasts recorded: 0
-- forecasts already in ledger: 10
+- forecasts already in ledger: 0
 - challenger forecasts recorded: 0
 - outcomes settled: 0
-- too close to kickoff: 0
-- Results from Wikipedia, '2026–27 Premier League' (revision 1391538536), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1391538536
-
-### Forecasts in this window
-
-| Kickoff (listed, UTC) | Home | Away | H | D | A | Status |
-|---|---|---|---|---|---|---|
-| 2026-12-19T15:00 | leeds united | fulham | 0.438 | 0.296 | 0.266 | already_in_ledger |
-| 2026-12-19T15:00 | brighton and hove albion | ipswich town | 0.729 | 0.171 | 0.100 | already_in_ledger |
-| 2026-12-19T15:00 | nottingham forest | everton | 0.418 | 0.303 | 0.279 | already_in_ledger |
-| 2026-12-19T15:00 | brentford | newcastle united | 0.474 | 0.252 | 0.273 | already_in_ledger |
-| 2026-12-19T15:00 | manchester city | hull city | 0.537 | 0.264 | 0.198 | already_in_ledger |
-| 2026-12-19T15:00 | sunderland | crystal palace | 0.400 | 0.298 | 0.302 | already_in_ledger |
-| 2026-12-19T15:00 | bournemouth | coventry city | 0.687 | 0.184 | 0.130 | already_in_ledger |
-| 2026-12-19T15:00 | arsenal | manchester united | 0.677 | 0.204 | 0.119 | already_in_ledger |
-| 2026-12-19T15:00 | liverpool | tottenham | 0.579 | 0.230 | 0.191 | already_in_ledger |
-| 2026-12-19T15:00 | chelsea | aston villa | 0.450 | 0.241 | 0.308 | already_in_ledger |
+- too close to kickoff: 10
+- Results from Wikipedia, '2026–27 Premier League' (revision 1391949693), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1391949693
 
 ## Ledger summary
 
